@@ -120,7 +120,7 @@ footer{font-size:14px}
 .flash{animation:flash .6s ease-out}
 @keyframes flash{0%{box-shadow:0 0 0 4px var(--red)}100%{box-shadow:0 0 0 0 transparent}}
 @media(prefers-reduced-motion:reduce){.hint .arr,.flash{animation:none}}
-#finder{--bg:#fffbe0;--ink:#1b1d24;--mute:#5a5f6b;--card:#ffffff;--line:#eadfb0;--sunsoft:#fff6c8;--red:#e8432a;--blue:#2457d6;--grid:rgba(214,160,0,.12);color-scheme:light;background-color:#ffe75a;color:var(--ink);position:relative;overflow:hidden}
+#finder,.hero{--bg:#fffbe0;--ink:#1b1d24;--mute:#5a5f6b;--card:#ffffff;--line:#eadfb0;--sunsoft:#fff6c8;--red:#e8432a;--blue:#2457d6;--grid:rgba(214,160,0,.12);color-scheme:light;background-color:#ffe75a;color:var(--ink);position:relative;overflow:hidden}
 #finder>.in{position:relative;z-index:1}
 #finder.band{padding-bottom:clamp(80px,7vw,96px)}
 @media(max-width:1100px){.c5{display:none}}
