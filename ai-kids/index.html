@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261202b">
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -201,23 +201,13 @@
 </div>
 </div></section>
 
-<section class="band soft" id="ops"><div class="in">
-<h2>운영자용: 도입 전 검증 항목</h2>
-<p>판정은 적합, 수정 후 적합, 부적합 중 하나로 매깁니다. 현재 상태는 2026년 12월 2일 기준입니다.</p>
-<div id="opsBox"></div>
-</div></section>
 
-<section class="band" id="refs"><div class="in">
-<h2>참고문헌</h2>
-<ul class="refs" id="refList"></ul>
-<p class="ok">표기 기준: <span class="tag t-src">자료 근거</span> 첨부 자료나 공식 문헌에서 확인한 내용 · <span class="tag t-gen">일반 지식</span> 원문과 대조하지 않은 내용 · <span class="tag t-sug">추론·제안</span> 과정 설계자의 제안 · <span class="chk">확인 필요</span> 배포 전에 원문 확인이 필요한 내용</p>
-</div></section>
 
 <footer class="band sun"><div class="in">
 <p style="margin:0"><b>커리어캐쳐</b> 학부모 AI 자녀교육 워크숍 1회기 자료 · 2026년 12월 2일 기준. AI 도구의 이용 연령과 기능은 자주 바뀌므로, 사용 전에 각 서비스의 최신 약관을 확인하세요.</p>
 </div></footer>
 
-<script src="check.js"></script>
+<script src="check.js?v=20261202b"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -315,27 +305,6 @@ function revOut(){$('revOut').textContent=rv.length===7?'7개 모두 확인했�
 $('rev').addEventListener('change',e=>{const i=+e.target.dataset.i;rv=e.target.checked?[...rv,i]:rv.filter(x=>x!==i);store.set('aik-rev',rv);revOut()});
 $('revClr').addEventListener('click',()=>{rv=[];store.set('aik-rev',rv);$('rev').querySelectorAll('input').forEach(x=>x.checked=false);revOut()});revOut();
 
-const O={'A. 근거·출처':[['A1','인용한 OECD 자료 2종이 실제로 있고 서지정보가 맞는가?','확인됨'],['A2','OECD 주장의 원문 쪽수를 표시했는가?','확인 필요'],['A3','AI 리터러시 프레임워크 표기가 확정본 기준인가?','한국어 명칭 확인 필요'],['A4','강연 내용을 원 영상 출처로 표기했고 직접 인용을 대조했는가?','영상 대조 필요'],['A5','도구 약관과 연령 기준이 운영일 기준 최신인가?','운영 1주 전 확인'],['A6','다른 도구가 남긴 인용 태그나 개인 경로가 없는가?','정리 완료'],['A7','미션 카드 참고자료 4건이 실제로 있고 인용 위치가 맞는가?','d.school, 한국과학창의재단 본문 94쪽 확인됨. PISA 문항 대응, UNICEF 쪽수 확인 필요'],['A8','배포용 링크가 공식 출처인가?','개인 Drive 링크를 d.school 공식 페이지로 교체함'],['A9','유네스코 13세 기준의 원문 위치가 맞는가?','확인됨: 지침 21쪽(3.3.1절), 23쪽(3.3.3절)']],
-'B. 연령 적합성·안전':[['B1','연령 구분을 한국 만 나이와 학제로 다시 적었는가?','반영'],['B2','만 13세 미만 활동에서 아이가 AI를 직접 쓰는 장면이 없는가?','반영'],['B3','연령별 금지선을 1개 이상 안내하는가?','반영'],['B4','개인정보 안내가 실습 전에 나오는가?','운영 시 확인'],['B5','국내 법 기준을 확인해 반영했는가?','조문 확인 필요'],['B6','독립 평가 기관의 위험 경고를 함께 안내하는가?','반영'],['B7','미션 카드의 시험 대상이 안전한가?','가족·아는 친구로 한정']],
-'C. 설계 정합성':[['C1','학습목표, 활동, 결과물, 평가가 서로 이어지는가?','반영'],['C2','분석 단계 사례가 설계 문장 첫 칸으로 이어지는가?','반영'],['C3','관찰 기준이 관찰 가능한 행동으로 쓰였는가?','반영'],['C4','제작물의 형식·용어가 연령별 기준과 맞는가?','중등 단답형 통일, 8칸 대응'],['C5','1회기 기록이 2회기 시작 자료로 정의되었는가?','2회기 모형 확정 후']],
-'D. 운영 가능성':[['D1','개발 35분에 필요한 기기, 와이파이, 성인 계정이 준비되는가?','사전 안내 필요'],['D2','AI를 처음 쓰는 부모를 위한 대안이 있는가?','예시 출력본 준비'],['D3','단계별 시간이 실제로 충분한가?','리허설에서 측정'],['D4','활동지가 8개 조합과 미션 카드 양식을 모두 담는가?','반영'],['D5','미션 카드 실습 준비물이 있는가?','종이, 필기구, 빈 양식']],
-'E. 시범 운영과 평가':[['E1','학부모 2~3명과 축약 리허설을 했는가?','운영 전'],['E2','반응 평가와 완료 기준 확인 도구가 있는가?','준비 필요'],['E3','회기 사이 가정 적용을 확인할 방법이 있는가?','제출 방식 결정 필요']]};
-$('opsBox').innerHTML=Object.entries(O).map(([t,r],i)=>`<details ${i===0?'open':''}><summary>${t}</summary><div class="scroll"><table class="stack"><thead><tr><th>번호</th><th>검증 질문</th><th>현재 상태</th></tr></thead><tbody>${r.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${/필요|전|후|결정/.test(x[2])?`<span class="chk">${x[2]}</span>`:x[2]}</td></tr>`).join('')}</tbody></table></div></details>`).join('');
-
-const R=[['Branson, R. K., Rayner, G. T., Cox, J. L., Furman, J. P., King, F. J., & Hannum, W. H. (1975). <i>Interservice procedures for instructional systems development</i> (TRADOC Pam 350-30). U.S. Army Training and Doctrine Command. (서지 세부 사항 확인 권장)'],
-['Council on Communications and Media. (2016). Media and young minds. <i>Pediatrics, 138</i>(5), Article e20162591.','https://doi.org/10.1542/peds.2016-2591'],
-['Miao, F., & Holmes, W. (2023). <i>Guidance for generative AI in education and research</i>. UNESCO.','https://doi.org/10.54675/EWZM9535'],
-['National Association for the Education of Young Children. (2020). <i>Developmentally appropriate practice</i> [Position statement].','https://www.naeyc.org/resources/position-statements/dap/principles'],
-['OECD. (2024). <i>PISA 2022 results (Volume III): Creative minds, creative schools</i>. OECD Publishing.','https://www.oecd.org/en/publications/pisa-2022-results-volume-iii_765ee8c2-en/full-report/component-8.html'],
-['OECD. (2026). <i>OECD digital education outlook 2026</i>. OECD Publishing.','https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html'],
-['OECD & European Commission. (2026). <i>Empowering learners for the age of AI: An AI literacy framework for primary and secondary education</i>. OECD Publishing.','https://doi.org/10.1787/65cd27d4-en'],
-['Pashler, H., Bain, P. M., Bottge, B. A., Graesser, A., Koedinger, K., McDaniel, M., & Metcalfe, J. (2007). <i>Organizing instruction and study to improve student learning</i> (NCER 2007-2004). Institute of Education Sciences.','https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/20072004.pdf'],
-['Stanford d.school. (n.d.). <i>The gift-giving project</i> [Facilitation guide and worksheets].','https://dschool.stanford.edu/tools/the-gift-giving-project'],
-['UNICEF Office of Innovation. (n.d.). <i>UPSHIFT facilitation guides</i>. (해당 쪽 확인 필요)','https://www.unicef.org/innovation/UPSHIFTcurriculum'],
-['김가현의 슬기로운 AI생활. (2026, January 5). <i>김덕진 교수가 요약해주는 2026년 AI 교육 트렌드 (AI 자녀교육법)</i> [Video]. YouTube.','https://www.youtube.com/watch?v=X5TqG6mHs7c'],
-['한국과학창의재단. (2024). <i>2024년 융합교육(STEAM) 프로그램 개발: 꿈과 미래를 준비하는 지속가능한 중학교 융합교육(STEAM) 프로그램 개발</i> [결과보고서, 과제번호 25-B552111-000007-01].','https://cdn.kosac.re.kr/files/cms/attach/202502/77ea1b96e0404fd4a944d794d09a5177_1739322402318.pdf'],
-['보조 자료: 커리어캐쳐. (2026). <i>AI 활용 아동 학습자료 제작: 연령대별 비교 매트릭스</i> [내부 자료]. Common Sense Media <a href="https://institute.commonsensemedia.org/risk-assessments">AI risk assessments</a>(평가별 연도 확인 필요), European Commission <a href="https://education.ec.europa.eu/node/3537">AI 리터러시 프레임워크 발표</a>.']];
-$('refList').innerHTML=R.map(r=>`<li>${r[0]}${r[1]?` <a href="${r[1]}">${r[1]}</a>`:''}</li>`).join('');
 
 const MY=[['문제 정의','이 일을 왜 하는지, 누가 결과를 쓰는지, 어디까지 하면 완료인지 설명할 수 있는가?'],['역할 분담','AI를 쓸 가치가 있는 단계는 어디인가? 어떤 자료를 줄 수 있고, 어떤 판단이나 실행은 내가 맡아야 하는가?'],['맥락 전달','AI가 참고할 원문, 예시, 제약과 결과물의 기준을 줬는가?'],['검증과 책임','중요한 사실과 수치를 원문에 대조했는가? 틀린 부분을 고치고, 최종 결과를 채택한 이유를 설명할 수 있는가?'],['실제 개선','결과가 실제로 쓰였는가? 검토와 수정 시간을 포함해 시간이 줄었거나, 누락이 줄었거나, 판단의 근거가 좋아졌는가?']];
 let my=store.get('aik-my',[]);

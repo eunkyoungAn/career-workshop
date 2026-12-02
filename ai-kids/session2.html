@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261202b">
 <style>
 /* 2회기 전용: 디자인 씽킹 다섯 정거장 노선도. 1회기와 같은 공책 테마 */
 .route{background:var(--card);border-radius:16px;padding:24px 20px 18px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(0,0,0,.06)}
@@ -159,22 +159,7 @@
 <p class="ok">출력해서 쓰는 표입니다. 화면에서는 칸이 비어 보이는 것이 정상입니다.</p>
 </div></section>
 
-<section class="band soft" id="ops"><div class="in">
-<h2>운영자용: 2회기 도입 전 검증 항목</h2>
-<div class="scroll"><table class="stack"><thead><tr><th>번호</th><th>검증 질문</th><th>판정 기준</th></tr></thead><tbody id="opsT"></tbody></table></div>
-</div></section>
 
-<section class="band" id="refs"><div class="in">
-<h2>참고문헌</h2>
-<ul class="refs">
-<li>Brown, T. (2008). Design thinking. <i>Harvard Business Review, 86</i>(6), 84–92.</li>
-<li>Hasso Plattner Institute of Design at Stanford. (2010). <i>An introduction to design thinking: Process guide</i>. <span class="chk">서지 세부 사항 확인 필요</span></li>
-<li>Stanford d.school. (n.d.). <i>The gift-giving project</i> [Facilitation guide and worksheets]. <a href="https://dschool.stanford.edu/tools/the-gift-giving-project">https://dschool.stanford.edu/tools/the-gift-giving-project</a></li>
-<li>김가현의 슬기로운 AI생활. (2026, January 5). <i>김덕진 교수가 요약해주는 2026년 AI 교육 트렌드 (AI 자녀교육법)</i> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=X5TqG6mHs7c">https://www.youtube.com/watch?v=X5TqG6mHs7c</a></li>
-<li>커리어캐쳐. (2026). <i>AI 활용 아동 학습자료 제작: 연령대별 비교 매트릭스</i> [내부 자료].</li>
-<li>그 밖의 문헌은 <a href="index.html#refs">1회기 참고문헌</a>을 따릅니다.</li>
-</ul>
-</div></section>
 
 <footer class="band sun"><div class="in">
 <p style="margin:0"><b>커리어캐쳐</b> 학부모 AI 자녀교육 워크숍 2회기 자료 · 2026년 12월 2일 초안. <a href="index.html" style="color:inherit">1회기 자료로 돌아가기</a></p>
@@ -238,8 +223,6 @@ let fb=store.get('aik2-fb',['','','','']);
 $('fb').innerHTML=FB.map((f,i)=>`<div class="cell"><h4>${f[0]}</h4><textarea id="fb${i}" aria-label="${f[0]}" placeholder="${f[1]}">${esc(fb[i]||'')}</textarea></div>`).join('');
 $('fb').addEventListener('input',e=>{fb[+e.target.id.slice(2)]=e.target.value;store.set('aik2-fb',fb)});
 
-const O=[['S1','1회기 기록이 없는 부모도 참여할 수 있는가?','연령별 예시 기록 카드 4종 준비, 예시임을 표시'],['S2','공감 지도에서 사실과 짐작을 구분하게 하는가?','말·행동은 사실, 생각·느낌은 짐작으로 안내'],['S3','AI 아이디어 단계가 1회기 원칙과 맞는가?','혼자 먼저 생각한 뒤 AI 사용, 아이 실명·학교 입력 금지 안내'],['S4','선택한 개선안이 연령 기준을 벗어나지 않는가?','기준표의 "연령 기준 안" 항목 확인'],['S5','약속 카드가 연령에 맞게 나뉘는가?','유아, 만 13세 미만, 만 13세 이상 문장 구분'],['S6','약속 카드의 정신건강 문장이 안전한가?','AI 대신 사람·전문가에게 말하도록 안내. 위기 상황 연락처 안내는 운영 기관과 협의 <span class="chk">확인 필요</span>'],['S7','디자인 씽킹 출처 표기가 정확한가?','d.school 공식 자료 서지 <span class="chk">확인 필요</span>'],['S8','2주 가정 테스트 기록을 받을 방법이 있는가?','제출 방식 결정 <span class="chk">확인 필요</span>']];
-$('opsT').innerHTML=O.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
 
 document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;const el=$(b.dataset.t),msg=b.nextElementSibling,txt=el.innerText;
 const sel=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='선택했어요. 복사 단축키로 복사하세요.'};
