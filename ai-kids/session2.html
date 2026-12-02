@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI로 만드는 우리 아이 학습자료 2회기</title>
+<meta name="description" content="학부모 AI 자녀교육 워크숍 2회기: 아이의 반응으로 다시 만드는 우리 집 AI 활동(디자인 씽킹)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* 2회기 전용: 디자인 씽킹 다섯 정거장 노선도. 1회기와 같은 공책 테마 */
+.route{background:var(--card);border-radius:16px;padding:24px 20px 18px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(0,0,0,.06)}
+.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.stops::before{content:"";position:absolute;left:10%;right:10%;top:38px;height:8px;border-radius:8px;background:var(--sun)}
+.stops li{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.stops a{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--card);border:4px solid var(--ink);font-family:Jua,sans-serif;font-size:17px;color:var(--ink);text-decoration:none;position:relative;z-index:1;width:84px;height:84px}
+.stops li:nth-child(odd) a{background:var(--sun)}
+.stops a:hover,.stops a:focus-visible{border-color:var(--red)}
+.stops b{font-family:Jua,sans-serif;font-weight:400;font-size:19px}
+.stops span{font-size:14px;color:var(--mute)}
+.loop{max-width:none;display:flex;align-items:center;gap:10px;margin:16px 10% 0;padding-top:12px;border-top:3px dashed var(--red);color:var(--red);font-size:15px;justify-content:center;text-align:center}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cell{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.cell h4{margin:0 0 6px;font-family:Jua,sans-serif;font-weight:400;font-size:19px}
+.cell small{color:var(--mute);font-size:13px;margin-left:6px}
+.cell textarea{width:100%;min-height:84px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pick{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px}
+.score td,.score th{text-align:center}
+.score td:first-child,.score th:first-child{text-align:left}
+.score input[type=text]{width:100%;min-width:9em;font:inherit;font-size:16px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.score input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
+.score tr.best td{background:var(--sunsoft)}
+.score .n{font-family:Jua,sans-serif;font-size:20px;white-space:nowrap}
+.exdl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 14px;margin:0}
+@media(max-width:600px){.exdl{grid-template-columns:minmax(0,1fr);gap:2px}}
+.promise{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:20px 22px}
+.promise h3{margin-top:0}
+.promise ol{margin:0;padding-left:1.3em;line-height:1.8}
+@media(max-width:700px){.stops{grid-template-columns:minmax(0,1fr);gap:10px}.stops::before{left:37px;right:auto;top:10px;bottom:10px;width:8px;height:auto}.stops li{flex-direction:row;text-align:left;gap:14px}.stops a{width:74px;height:74px;flex:none;font-size:15px}.loop{margin:14px 0 0}.grid4{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav aria-label="섹션"><div class="in">
+<span class="brand">우리 아이 AI 학습자료</span>
+<a href="#top">흐름</a><a href="#look">돌아보기</a><a href="#empathize">공감</a><a href="#define">정의</a><a href="#ideate">아이디어</a><a href="#prototype">시제품</a><a href="#test">테스트</a><a href="#ops">운영자용</a><a href="#refs">참고문헌</a>
+<span class="sw"><a href="index.html">1회기</a><a href="session2.html" aria-current="page">2회기</a></span>
+</div></nav>
+
+<header class="band sun paper" id="top"><div class="in">
+<h1>아이의 반응으로 다시 만드는 우리 집 AI 활동</h1>
+<p class="lead">1회기에 집에서 해 본 활동의 세 줄 기록을 가져옵니다. 디자인 씽킹 다섯 단계로 아이의 실제 반응에서 필요를 다시 찾고, 개선한 활동(2판)과 우리 집 AI 사용 약속을 만듭니다.</p>
+<div class="route">
+<ol class="stops">
+<li><a href="#empathize" aria-label="공감 단계로 이동">공감</a><div><b>아이 말 듣기</b><br><span>30분 · 공감 지도</span></div></li>
+<li><a href="#define" aria-label="정의 단계로 이동">정의</a><div><b>필요 한 문장</b><br><span>25분 · 관점 문장</span></div></li>
+<li><a href="#ideate" aria-label="아이디어 단계로 이동">아이디어</a><div><b>나 먼저, AI 다음</b><br><span>30분 · 비교표</span></div></li>
+<li><a href="#prototype" aria-label="시제품 단계로 이동">시제품</a><div><b>활동 2판</b><br><span>35분 · 약속 카드</span></div></li>
+<li><a href="#test" aria-label="테스트 단계로 이동">테스트</a><div><b>짝이 아이 역할</b><br><span>25분 · 피드백 4칸</span></div></li>
+</ol>
+<p class="loop">테스트에서 배운 것은 다시 공감의 출발점이 됩니다. 2주 동안 집에서 2판을 해 보고 3판으로 이어 갑니다.</p>
+</div>
+</div></header>
+
+<section class="band" id="flow"><div class="in">
+<h2>180분 흐름</h2>
+<p>설계 모형은 디자인 씽킹(공감, 정의, 아이디어, 시제품, 테스트)입니다. 1회기는 ADDIE로 활동을 처음 설계했고, 2회기는 실제로 써 본 결과를 바탕으로 아이 중심으로 다시 만듭니다.</p>
+<ol class="sched" id="sched"></ol>
+<h3>학습목표 <span class="tag t-sug">추론·제안</span></h3>
+<ol>
+<li>가정 적용 기록에서 아이의 말과 행동을 근거로 아이의 필요를 관점 문장 한 개로 정의할 수 있다.</li>
+<li>같은 질문에 대해 자기 아이디어와 AI 제안을 비교하고, 연령 기준과 학습 목표에 맞는 개선안을 고를 수 있다.</li>
+<li>개선한 활동(2판)과 우리 집 AI 사용 약속을 만들고, 짝 테스트 피드백을 한 곳 이상 반영할 수 있다.</li>
+</ol>
+<p class="ok">준비물: 1회기 세 줄 기록(또는 예시 기록 카드), AI 도구에 로그인된 개인 기기, 포스트잇, 필기구 · 이 페이지에 입력한 내용은 이 브라우저에만 저장됩니다.</p>
+</div></section>
+
+<section class="band soft" id="look"><div class="in">
+<h2>돌아보기: 가져온 기록 한 장</h2>
+<p>1회기 세 줄 기록(아이의 말이나 행동, 부모가 준 힌트, 다시 바꾸고 싶은 점)을 짝과 나눕니다. 가정 적용을 못 했다면 아래 예시 기록 카드 하나를 고르세요.</p>
+<div class="seg cards" id="exSeg"></div>
+<div class="pick" id="exOut" aria-live="polite"></div>
+<p class="ok" style="margin-top:8px">예시 기록 카드는 실제 사례가 아니라 과정 설계자가 만든 예시입니다. <span class="tag t-sug">추론·제안</span></p>
+</div></section>
+
+<section class="band" id="empathize"><div class="in">
+<h2>공감: 그때 아이는 무엇을 말하고 느꼈을까</h2>
+<div class="two">
+<div><h3 style="margin-top:0">짝 인터뷰 질문</h3>
+<p class="ok">10분씩 역할을 바꿉니다. Stanford d.school Gift-Giving Project의 인터뷰 방식을 부모 상황에 맞게 바꿨습니다. <span class="tag t-src">자료 근거</span> <span class="tag t-sug">추론·제안</span></p>
+<ol>
+<li>그 활동을 할 때 아이가 처음 한 말은 무엇이었나요?</li>
+<li>아이가 가장 오래 머문 순간, 또는 그만두려 한 순간은 언제였나요?</li>
+<li>그때 아이는 왜 그랬을 것 같나요?</li>
+<li>아이가 AI나 부모의 힌트를 어떻게 받아들였나요?</li>
+<li>아이가 그 활동에서 진짜 원했던 것은 무엇이었을까요?</li>
+</ol></div>
+<div><h3 style="margin-top:0">우리 아이 공감 지도</h3>
+<div class="grid4" id="emp"></div>
+<div class="row" style="margin-top:10px"><button class="btn" type="button" id="empEx">고른 예시 카드로 채우기</button><button class="btn" type="button" id="empClr">비우기</button></div></div>
+</div>
+</div></section>
+
+<section class="band soft" id="define"><div class="in">
+<h2>정의: 아이의 필요를 한 문장으로</h2>
+<div class="two">
+<form class="form" id="def" onsubmit="return false">
+<label>만 나이<input id="d1" inputmode="numeric"></label>
+<label>아이에게 필요한 것<input id="d2"></label>
+<label>공감 지도에서 발견한 점<textarea id="d3" rows="3"></textarea></label>
+<label>어떻게 하면 우리 아이가 …<input id="d4"></label>
+</form>
+<div><div class="out" id="defOut"></div>
+<div class="row" style="margin-top:10px"><button class="btn" type="button" id="defCopy">문장 복사</button><button class="btn" type="button" id="defEx">예시로 되돌리기</button><span class="ok" id="defMsg" aria-live="polite"></span></div>
+<h3>좋은 "어떻게 하면" 질문</h3>
+<ul><li>답이 하나로 정해져 있지 않습니다.</li><li>아이가 주인공입니다. "내가 어떻게 가르칠까"가 아니라 "아이가 어떻게 할까"로 씁니다.</li><li>1회기 학습목표나 지원 방향과 이어집니다.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="ideate"><div class="in">
+<h2>아이디어: 나 먼저, AI는 그다음</h2>
+<p>AI를 열기 전에 아이디어를 4개 이상 적습니다. 그다음 같은 질문을 AI에 물어 서로 다른 방식의 아이디어 3개를 받습니다. 질문 전 30초 생각하기, 답 여러 개 비교하기 원칙을 부모가 먼저 실천하는 단계입니다(김덕진 강연 요약 PDF 3~4쪽). <span class="tag t-src">자료 근거</span></p>
+<h3>부모용 AI 요청</h3>
+<p class="ok">정의 단계에서 쓴 나이와 질문이 자동으로 들어갑니다. 아이의 실명, 학교, 사진은 넣지 마세요.</p>
+<pre id="idPrompt"></pre>
+<div class="row"><button class="btn cp" type="button" data-t="idPrompt">AI 요청 복사</button><span class="ok" aria-live="polite"></span></div>
+<h3>아이디어 고르기 기준표 <span class="tag t-sug">추론·제안</span></h3>
+<p class="ok">내 아이디어와 AI 아이디어를 섞어 적고, 기준에 맞으면 체크하세요. 점수가 가장 높은 줄이 표시됩니다.</p>
+<div class="scroll"><table class="score" style="min-width:720px"><thead><tr><th>아이디어</th><th>아이가 먼저 생각</th><th>아이 반응에서 나옴</th><th>연령 기준 안</th><th>10~15분</th><th>사람과 이어짐</th><th>점수</th></tr></thead><tbody id="sc"></tbody></table></div>
+<p class="ok" id="scOut" aria-live="polite" style="margin-top:8px"></p>
+</div></section>
+
+<section class="band soft" id="prototype"><div class="in">
+<h2>시제품: 활동 2판과 우리 집 AI 사용 약속</h2>
+<div class="two">
+<div><h3 style="margin-top:0">활동 2판 만들기(20분)</h3>
+<ul>
+<li>1판 활동지 위에 바뀐 부분만 다른 색으로 표시합니다.</li>
+<li>AI로 자료를 다시 만들었다면 1회기 검토 체크리스트 7항목으로 다시 점검합니다: 정확성, 연령 적합성, 편향과 고정관념, 개인정보, 학습 목표, 사람과의 연결, 중대한 결정 제외. <span class="tag t-src">자료 근거</span></li>
+<li>1회기 관찰 기준을 그대로 둘지, 2판에 맞게 바꿀지 정합니다.</li>
+</ul>
+<p><a href="index.html#review">1회기 검토 체크리스트 열기</a></p>
+<h3>약속 카드 만들기(15분)</h3>
+<form class="form" onsubmit="return false">
+<label>아이의 만 나이<input id="pAge" inputmode="numeric"></label>
+<label>하루 AI 사용 시간(분)<input id="pMin" inputmode="numeric"></label>
+<label>아낀 시간에 함께할 활동<input id="pAct"></label>
+</form>
+<p class="ok" style="margin-top:8px">질문 전 30초와 아낀 시간 활용은 강연 요약 PDF 3~4쪽, 금지선과 감독 수준은 연령별 비교 매트릭스, "말해도 사용 권한을 빼앗지 않는다"는 매트릭스 중학교 감독 지침을 따랐습니다. 문장 구성은 과정 설계자 제안입니다.</p></div>
+<div><div class="promise" id="promise" aria-live="polite"></div>
+<div class="row" style="margin-top:10px"><button class="btn cp" type="button" data-t="promise">약속 카드 복사</button><span class="ok" aria-live="polite"></span></div>
+<p class="ok">아이와 함께 읽고 고쳐 쓰는 초안입니다. 아이가 직접 한 줄을 더하게 해 보세요.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="test"><div class="in">
+<h2>테스트: 짝이 아이가 되어 본다</h2>
+<p>짝이 아이 역할을 맡아 2판을 시연합니다(15분). 예시 기록 카드의 아이 반응을 참고해 실제 아이처럼 반응합니다. 그다음 피드백을 네 칸으로 나눠 받고, 하나를 골라 2판에서 바로 고칩니다(10분).</p>
+<div class="grid4" id="fb"></div>
+<p class="ok" style="margin-top:8px">피드백 네 칸은 Stanford d.school에서 널리 쓰는 피드백 정리 방식을 바탕으로 했습니다. <span class="tag t-gen">일반 지식</span></p>
+<h3>2주 가정 테스트 계획</h3>
+<p>2판은 2주 안에 두 번 해 봅니다. 1판과 같은 기준으로 비교하세요.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>비교 항목</th><th>1판(1회기)</th><th>2판(2회기)</th></tr></thead><tbody>
+<tr><td>아이가 먼저 생각한 시간</td><td></td><td></td></tr>
+<tr><td>부모가 준 힌트 수</td><td></td><td></td></tr>
+<tr><td>아이의 말이나 행동</td><td></td><td></td></tr>
+<tr><td>관찰 기준 달성 여부</td><td></td><td></td></tr>
+</tbody></table></div>
+<p class="ok">출력해서 쓰는 표입니다. 화면에서는 칸이 비어 보이는 것이 정상입니다.</p>
+</div></section>
+
+<section class="band soft" id="ops"><div class="in">
+<h2>운영자용: 2회기 도입 전 검증 항목</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>번호</th><th>검증 질문</th><th>판정 기준</th></tr></thead><tbody id="opsT"></tbody></table></div>
+</div></section>
+
+<section class="band" id="refs"><div class="in">
+<h2>참고문헌</h2>
+<ul class="refs">
+<li>Brown, T. (2008). Design thinking. <i>Harvard Business Review, 86</i>(6), 84–92.</li>
+<li>Hasso Plattner Institute of Design at Stanford. (2010). <i>An introduction to design thinking: Process guide</i>. <span class="chk">서지 세부 사항 확인 필요</span></li>
+<li>Stanford d.school. (n.d.). <i>The gift-giving project</i> [Facilitation guide and worksheets]. <a href="https://dschool.stanford.edu/tools/the-gift-giving-project">https://dschool.stanford.edu/tools/the-gift-giving-project</a></li>
+<li>김가현의 슬기로운 AI생활. (2026, January 5). <i>김덕진 교수가 요약해주는 2026년 AI 교육 트렌드 (AI 자녀교육법)</i> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=X5TqG6mHs7c">https://www.youtube.com/watch?v=X5TqG6mHs7c</a></li>
+<li>커리어캐쳐. (2026). <i>AI 활용 아동 학습자료 제작: 연령대별 비교 매트릭스</i> [내부 자료].</li>
+<li>그 밖의 문헌은 <a href="index.html#refs">1회기 참고문헌</a>을 따릅니다.</li>
+</ul>
+</div></section>
+
+<footer class="band sun"><div class="in">
+<p style="margin:0"><b>커리어캐쳐</b> 학부모 AI 자녀교육 워크숍 2회기 자료 · 2026년 12월 2일 초안. <a href="index.html" style="color:inherit">1회기 자료로 돌아가기</a></p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+const S=[['15분','돌아보기','1회기 세 줄 기록을 짝과 나눈다. 가정 적용을 못 한 부모는 예시 기록 카드 하나를 고른다.','가져온 기록 한 장'],
+['30분','공감','짝 인터뷰를 서로 하고, 아이의 말·행동·생각·느낌을 나눠 적는다.','우리 아이 공감 지도'],
+['25분','정의','공감 지도에서 가장 의외였던 점을 골라 관점 문장을 쓰고 "어떻게 하면" 질문으로 바꾼다.','관점 문장, "어떻게 하면" 질문'],
+['10분','','휴식',''],
+['30분','아이디어','혼자 4개 이상 낸 뒤 AI에 3개를 더 받아 기준표로 비교하고 하나를 고른다.','아이디어 비교표, 선택한 개선안'],
+['35분','시제품','고른 개선안으로 활동 2판을 만들어 검토하고, 연령에 맞는 AI 사용 약속 카드를 쓴다.','활동 2판, 약속 카드'],
+['25분','테스트','짝이 아이 역할로 2판을 시연하고, 피드백 네 칸을 받아 한 곳을 고친다.','피드백 기록, 고친 2판'],
+['10분','마무리','2주 동안 집에서 2판을 해 볼 계획을 세우고 1판과 비교할 기준을 정한다.','2주 가정 테스트 계획']];
+$('sched').innerHTML=S.map(s=>`<li><span class="t">${s[0]}</span><span class="p" style="font-size:18px">${s[1]}</span><span class="d${s[1]?'':' br'}">${s[2]}</span><span class="o">${s[3]}</span></li>`).join('')+'<li><span class="t">180분</span><span class="p"></span><span class="d"><b>휴식 포함 3시간</b></span><span class="o"></span></li>';
+
+const EX=[
+{k:'유아',age:5,act:'선택형 동화',say:'감정 카드를 고르지 않고 "토끼가 배고파서 그래"라며 다른 이야기를 지어냈다.',hint:'"토끼 얼굴을 봐 봐. 어떤 기분 같아?"',chg:'정해진 감정 카드보다 아이가 이야기를 이어 가는 쪽을 살리고 싶다.',emp:['"토끼가 배고파서 그래."','감정 카드를 밀어 두고 이야기를 지어냄','정답 고르기보다 내 이야기를 하고 싶어','이야기를 만들 때 신남'],need:'자기 이야기를 이어 가면서 감정 낱말을 만나는 기회',find:'감정 카드를 고르라고 하자 카드 대신 자기 이야기를 지어냈다',hmw:'자기 이야기를 이어 가면서 주인공의 기분에도 이름을 붙일'},
+{k:'초등',age:8,act:'이야기 지문과 후속 질문',say:'첫 번째 방법을 말하고 "이게 제일 좋아"라며 두 번째 방법은 떠올리지 않았다.',hint:'"다른 친구라면 어떻게 했을까?"',chg:'두 번째 방법을 떠올리게 하는 장치가 필요하다.',emp:['"이게 제일 좋아."','첫 방법을 말한 뒤 다음 질문에서 고개를 저음','다른 걸 말하면 내 생각이 틀린 게 되는 걸까','첫 생각을 지키고 싶음'],need:'첫 생각을 인정받은 뒤에 다음 생각으로 넘어갈 계기',find:'첫 번째 방법을 "제일 좋다"고 지키려 했고, 다른 방법을 물으면 첫 생각이 틀렸다고 느끼는 것 같았다',hmw:'첫 생각을 지키면서도 두 번째 방법을 즐겁게 떠올릴'},
+{k:'중등',age:13,act:'게임형 단답 퀴즈',say:'퀴즈는 빨리 풀었지만 틀린 문항의 이유를 묻자 "그냥 헷갈렸어"라고 했다.',hint:'"교과서 몇 쪽에 나왔는지 찾아볼래?"',chg:'맞힌 개수보다 고친 생각을 말하게 하고 싶다.',emp:['"그냥 헷갈렸어."','빨리 풀고 점수부터 확인함','틀린 이유를 말하면 더 못해 보일 것 같아','점수에는 신나지만 설명은 귀찮음'],need:'틀린 생각을 부담 없이 꺼내 볼 수 있는 방식',find:'점수에는 관심이 많았지만 틀린 이유를 묻자 대답을 피했다',hmw:'틀린 문항에서 자기가 고친 생각을 부담 없이 말할'},
+{k:'고등',age:16,act:'심화 학습 가이드',say:'요약을 쓰기 전에 AI에게 먼저 요약을 받아 고쳐 쓰려 했다.',hint:'"네가 먼저 다섯 줄만 써 보고 비교하자."',chg:'AI를 쓰는 순서를 아이와 합의하고 싶다.',emp:['"AI한테 먼저 받으면 더 빠르잖아."','AI 요약을 받아 문장만 바꿔 쓰려 함','시간이 없으니 효율적으로 하고 싶어','과제가 많아 조급함'],need:'시간을 아끼면서도 자기 생각을 먼저 쓰는 순서',find:'시간 부족을 이유로 AI 요약부터 받으려 했다',hmw:'시간을 아끼면서도 자기 요약을 먼저 쓰고 AI로 점검할'}];
+let ex=store.get('aik2-ex',1);
+function exRender(){$('exSeg').innerHTML=EX.map((e,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===ex}">${e.k} 예시</button>`).join('');
+const e=EX[ex];$('exOut').innerHTML=`<h3 style="margin-top:0">${e.k}(만 ${e.age}세) · ${e.act}</h3><dl class="exdl"><dt class="ok">아이의 말이나 행동</dt><dd style="margin:0">${e.say}</dd><dt class="ok">부모가 준 힌트</dt><dd style="margin:0">${e.hint}</dd><dt class="ok">바꾸고 싶은 점</dt><dd style="margin:0">${e.chg}</dd></dl>`}
+$('exSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ex=+b.dataset.i;store.set('aik2-ex',ex);exRender()}});exRender();
+
+const EM=[['말','사실','아이가 실제로 한 말을 그대로'],['행동','사실','아이가 실제로 한 행동'],['생각','짐작','속으로 했을 것 같은 생각'],['느낌','짐작','느꼈을 것 같은 기분']];
+let emp=store.get('aik2-emp',['','','','']);
+$('emp').innerHTML=EM.map((m,i)=>`<div class="cell"><h4>${m[0]}<small>${m[1]}</small></h4><textarea id="em${i}" aria-label="${m[0]}" placeholder="${m[2]}">${esc(emp[i]||'')}</textarea></div>`).join('');
+$('emp').addEventListener('input',e=>{const i=+e.target.id.slice(2);emp[i]=e.target.value;store.set('aik2-emp',emp)});
+$('empEx').addEventListener('click',()=>{emp=[...EX[ex].emp];emp.forEach((v,i)=>$('em'+i).value=v);store.set('aik2-emp',emp)});
+$('empClr').addEventListener('click',()=>{emp=['','','',''];emp.forEach((v,i)=>$('em'+i).value='');store.set('aik2-emp',emp)});
+
+const dEx=()=>({d1:String(EX[ex].age),d2:EX[ex].need,d3:EX[ex].find,d4:EX[ex].hmw});
+let df=store.get('aik2-def',dEx());
+const g=k=>df[k]?.trim()?esc(df[k].trim()):'___';
+function defRender(){$('defOut').innerHTML=`우리 아이(<b>만 ${g('d1')}세</b>)는 <b>${g('d2')}</b>이(가) 필요하다. 왜냐하면 <b>${g('d3')}</b> 때문이다.<br><br>어떻게 하면 우리 아이가 <b>${g('d4')}</b> 수 있을까?`;promptRender();promiseRender()}
+function defFill(){['d1','d2','d3','d4'].forEach(k=>$(k).value=df[k]||'');defRender()}
+$('def').addEventListener('input',e=>{df[e.target.id]=e.target.value;store.set('aik2-def',df);defRender()});
+$('defEx').addEventListener('click',()=>{df=dEx();store.set('aik2-def',df);defFill();$('defMsg').textContent='고른 예시 카드로 채웠어요.'});
+$('defCopy').addEventListener('click',()=>{const t=$('defOut').innerText;try{navigator.clipboard.writeText(t).then(()=>$('defMsg').textContent='복사했어요.',()=>$('defMsg').textContent='문장을 직접 선택해 복사하세요.')}catch(e){$('defMsg').textContent='문장을 직접 선택해 복사하세요.'}});
+
+const band=a=>a<=5?'유아':a<=11?'초등학생':a<=14?'중학생':'고등학생';
+function promptRender(){const a=parseInt(df.d1)||8,h=(df.d4||'').trim()||'___';
+$('idPrompt').textContent=`우리 아이는 ${band(a)}(만 ${a}세)야. ${(df.d3||'').trim()||'지난 활동에서 이런 반응을 보였어'}.\n"어떻게 하면 우리 아이가 ${h} 수 있을까?"에 대해, 집에서 10~15분 안에 할 수 있는 활동 아이디어를\n서로 다른 방식으로 3개 제안해 줘. 정답을 바로 알려 주는 방식은 빼 줘.${a<13?' 아이가 AI를 직접 쓰는 방식도 빼 줘.':' 아이가 AI를 쓴다면 먼저 스스로 생각한 뒤 학습 모드로 쓰는 방식만 넣어 줘.'}`}
+
+const CR=5;let sc=store.get('aik2-sc',[{t:'',c:[]},{t:'',c:[]},{t:'',c:[]},{t:'',c:[]},{t:'',c:[]},{t:'',c:[]},{t:'',c:[]}]);
+const ph=['내 아이디어 1','내 아이디어 2','내 아이디어 3','내 아이디어 4','AI 아이디어 1','AI 아이디어 2','AI 아이디어 3'];
+$('sc').innerHTML=sc.map((r,i)=>`<tr data-r="${i}"><td><input type="text" aria-label="${ph[i]}" placeholder="${ph[i]}" value="${esc(r.t)}"></td>${Array.from({length:CR},(_,j)=>`<td><input type="checkbox" data-j="${j}" aria-label="${ph[i]} 기준 ${j+1}" ${r.c.includes(j)?'checked':''}></td>`).join('')}<td class="n">0</td></tr>`).join('');
+function scRender(){const rows=[...$('sc').rows];let best=-1,bi=-1;sc.forEach((r,i)=>{const n=r.c.length;rows[i].querySelector('.n').textContent=n+'/'+CR;if(r.t.trim()&&n>best){best=n;bi=i}});rows.forEach((tr,i)=>tr.classList.toggle('best',i===bi&&best>0));
+const filled=sc.filter(r=>r.t.trim()).length;$('scOut').textContent=!filled?'아이디어를 적고 기준에 맞으면 체크하세요.':bi<0||best===0?`아이디어 ${filled}개를 적었어요. 기준을 체크해 보세요.`:`아이디어 ${filled}개 중 "${sc[bi].t.trim()}"이(가) ${best}/${CR}점으로 가장 높아요.`}
+$('sc').addEventListener('input',e=>{const i=+e.target.closest('tr').dataset.r;if(e.target.type==='text')sc[i].t=e.target.value;else{const j=+e.target.dataset.j;sc[i].c=e.target.checked?[...sc[i].c,j]:sc[i].c.filter(x=>x!==j)}store.set('aik2-sc',sc);scRender()});scRender();
+
+let pr=store.get('aik2-pr',{age:'',min:'20',act:'함께 산책하기'});
+$('pAge').value=pr.age;$('pMin').value=pr.min;$('pAct').value=pr.act;
+function promiseRender(){const a=parseInt(pr.age)||parseInt(df.d1)||8,m=esc((pr.min||'').trim()||'___'),act=esc((pr.act||'').trim()||'함께하는 활동');
+const common=['AI를 쓰기 전에 30초 동안 먼저 내 생각을 말한다(또는 적는다).','AI에 이름, 학교, 사진, 사는 곳을 넣지 않는다.','AI가 알려 준 것은 책이나 사람에게 한 번 더 확인한다.','이상하거나 불편한 내용을 보면 바로 말한다. 말해도 혼나지 않고 사용 권한을 빼앗기지 않는다.',`AI로 아낀 시간은 ${act}에 쓴다.`];
+const young=['AI는 엄마(아빠)가 옆에서 함께 쓴다.','화면은 같은 공간에서 함께 본다.',`하루 AI 사용 시간은 ${m}분으로 한다.`,'걱정이나 속상한 일은 AI가 아니라 가족에게 말한다.'];
+const teen=['보호자 관리 기능을 켠 계정으로, 학습 모드를 먼저 쓴다.','대화 기록은 지우지 않고, 원하면 함께 본다.',`공부할 때 AI 사용은 하루 ${m}분 안에서, 공부 시간대와 쉬는 시간대를 함께 정한다.`,'정서·정신건강 고민은 AI가 아니라 믿을 만한 어른이나 전문가에게 말한다.','AI가 쓴 글을 내 글로 내지 않는다. 학교 규정을 따른다.'];
+const list=a<=5?['AI는 엄마(아빠)만 쓰고, 나는 엄마(아빠)가 보여 주는 그림과 이야기로 함께 논다.','화면은 엄마(아빠)와 함께 본다.','궁금한 건 먼저 엄마(아빠)에게 물어본다.',`AI로 만든 이야기를 읽은 뒤에는 ${act}을(를) 한다.`]:[...common,...(a<13?young:teen)];
+$('promise').innerHTML=`<h3>우리 집 AI 사용 약속 <span class="ok" style="font-family:'Noto Sans KR',sans-serif;font-size:14px">만 ${a}세용</span></h3><ol>${list.map(x=>`<li>${x}</li>`).join('')}<li>아이가 더하는 약속: ________________</li></ol>`}
+['pAge','pMin','pAct'].forEach(id=>$(id).addEventListener('input',()=>{pr={age:$('pAge').value,min:$('pMin').value,act:$('pAct').value};store.set('aik2-pr',pr);promiseRender()}));
+
+const FB=[['좋았던 점','아이 역할을 해 보니 좋았던 순간'],['아쉬운 점','막히거나 지루했던 순간'],['질문','진행하며 생긴 궁금한 점'],['새 아이디어','이렇게 바꾸면 어떨까']];
+let fb=store.get('aik2-fb',['','','','']);
+$('fb').innerHTML=FB.map((f,i)=>`<div class="cell"><h4>${f[0]}</h4><textarea id="fb${i}" aria-label="${f[0]}" placeholder="${f[1]}">${esc(fb[i]||'')}</textarea></div>`).join('');
+$('fb').addEventListener('input',e=>{fb[+e.target.id.slice(2)]=e.target.value;store.set('aik2-fb',fb)});
+
+const O=[['S1','1회기 기록이 없는 부모도 참여할 수 있는가?','연령별 예시 기록 카드 4종 준비, 예시임을 표시'],['S2','공감 지도에서 사실과 짐작을 구분하게 하는가?','말·행동은 사실, 생각·느낌은 짐작으로 안내'],['S3','AI 아이디어 단계가 1회기 원칙과 맞는가?','혼자 먼저 생각한 뒤 AI 사용, 아이 실명·학교 입력 금지 안내'],['S4','선택한 개선안이 연령 기준을 벗어나지 않는가?','기준표의 "연령 기준 안" 항목 확인'],['S5','약속 카드가 연령에 맞게 나뉘는가?','유아, 만 13세 미만, 만 13세 이상 문장 구분'],['S6','약속 카드의 정신건강 문장이 안전한가?','AI 대신 사람·전문가에게 말하도록 안내. 위기 상황 연락처 안내는 운영 기관과 협의 <span class="chk">확인 필요</span>'],['S7','디자인 씽킹 출처 표기가 정확한가?','d.school 공식 자료 서지 <span class="chk">확인 필요</span>'],['S8','2주 가정 테스트 기록을 받을 방법이 있는가?','제출 방식 결정 <span class="chk">확인 필요</span>']];
+$('opsT').innerHTML=O.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+
+document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;const el=$(b.dataset.t),msg=b.nextElementSibling,txt=el.innerText;
+const sel=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='선택했어요. 복사 단축키로 복사하세요.'};
+try{navigator.clipboard.writeText(txt).then(()=>msg.textContent='복사했어요.',sel)}catch(err){sel()}});
+
+defFill();
+}
+</script>
+</body>
+</html>

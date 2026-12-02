@@ -61,3 +61,12 @@ GitHub Pages 설정에서 `main` 브랜치의 `/ (root)`를 배포 소스로 지
 외부 글꼴, 분석 추적, 광고, 카메라·마이크 권한 요청은 없습니다.
 
 공식 참고: [PeerJS 문서](https://peerjs.com/docs/), [GitHub Pages 배포 안내](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+## 학부모 AI 자녀교육 워크숍 자료 (`ai-kids/`)
+
+커리어캐쳐 학부모 워크숍 1·2회기 자료 사이트입니다. 기존 커리어 워크숍 앱과 독립된 정적 페이지이며, 같은 GitHub Pages에서 `/ai-kids/` 경로로 열립니다.
+
+- `ai-kids/index.html`: 1회기, 내 자녀에게 맞는 AI 활용 활동 만들기(ADDIE)
+- `ai-kids/session2.html`: 2회기, 아이의 반응으로 다시 만드는 우리 집 AI 활동(디자인 씽킹)
+- `ai-kids/curriculum-session1.md`, `ai-kids/curriculum-session2.md`: 사이트 내용의 원고
+- 입력 내용은 방문자 브라우저의 로컬 저장 공간에만 저장되며 서버로 전송하지 않습니다.
