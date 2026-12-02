@@ -171,7 +171,7 @@ footer{font-size:14px}
 .mychk td:first-child{width:3em}.mychk input{width:22px;height:22px;accent-color:var(--red)}
 @media(max-width:600px){.qz{padding:14px}.qz-exp dl{grid-template-columns:minmax(0,1fr)}.qz-bar{grid-template-columns:5.5em minmax(0,1fr) 3em}}
 .ybox{margin:14px 0 0;max-width:none;background:#fff1a8;border:2px solid #f2c200;border-radius:12px;padding:14px 18px}
-.chat{display:grid;gap:12px;max-width:860px;margin:8px 0 22px}
+.chat{display:grid;gap:12px;max-width:860px;margin:8px auto 22px}
 .msg{display:flex;align-items:flex-end;gap:10px}
 .msg.co{justify-content:flex-end}
 .av{width:56px;height:56px;flex:none}
