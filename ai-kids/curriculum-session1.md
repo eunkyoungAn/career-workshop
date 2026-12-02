@@ -121,7 +121,7 @@ operator: 커리어캐쳐
 - 각 차원의 한국어 명칭과, 이 과정에서 강조하는 "AI 결과 평가, AI 필요성 판단, 자기 아이디어 발전"이 어느 역량에 해당하는지는 원문과 대조해야 합니다. **확인 필요**
 
 **기본 원칙** [자료 근거: 연령별 비교 매트릭스 「핵심 설계 원칙」]
-- 유네스코는 생성형 AI와 혼자 대화할 수 있는 최소 연령으로 13세를 권고합니다(Miao & Holmes, 2023).
+- 유네스코는 생성형 AI 플랫폼과 혼자 대화할 수 있는 최소 연령을 13세로 제시합니다(Miao & Holmes, 2023, p. 21). 이 지침은 3.3.1절 「정부 규제 기관」에서 각국이 독립 사용 연령 기준을 공개적으로 논의해 정하되 최소 기준은 13세여야 한다고 쓰고, 교육기관에도 독립 사용 최소 연령 제한을 검토하라고 권합니다(p. 23).
 - Common Sense Media의 권고는 다음과 같습니다. 0~5세는 사용 금지, 6~12세는 보호자의 직접 감독, 13~18세는 명확한 규칙과 정기 점검을 전제로 한 독립 사용입니다.
 - **어른이 만드는 경우**는 모든 연령에서 가능합니다. **아이가 직접 쓰는 경우**는 나이, 도구 약관, 감독 수준에 따라 달라집니다.
 - 나이가 많아질수록 아이가 맡는 몫이 커집니다. 다만 검토는 언제나 어른이 합니다.
@@ -421,6 +421,7 @@ AI로 만든 자료는 아이에게 건네기 전에 모두 확인합니다.
 | A6 | 다른 도구가 남긴 인용 태그나 개인 경로가 없는가? | 해당 흔적 0건 | 정리 완료 |
 | A7 | 청소년 미션 카드의 참고자료 4건이 실제로 있고, 인용 위치가 맞는가? | 제목, 위치, 링크 일치 | d.school 공식 페이지와 한국과학창의재단 4장 6절(본문 94쪽)은 확인됨. PISA 공개 문항 대응과 UNICEF 핸드북 해당 쪽은 확인 필요 |
 | A8 | 배포용 링크가 공식 출처인가? | 개인 클라우드 공유 링크 0건 | 개인 Drive 활동지 링크를 d.school 공식 페이지로 교체함 |
+| A9 | 유네스코 13세 기준의 원문 위치가 맞는가? | 원문 쪽수와 DOI 표기 | 확인됨: Miao & Holmes(2023) 21쪽(3.3.1절), 23쪽(3.3.3절), DOI 10.54675/EWZM9535 |
 
 ### B. 연령 적합성·안전
 | 번호 | 검증 질문 | 판정 기준 |
@@ -464,7 +465,7 @@ AI로 만든 자료는 아이에게 건네기 전에 모두 확인합니다.
 
 - Branson, R. K., Rayner, G. T., Cox, J. L., Furman, J. P., King, F. J., & Hannum, W. H. (1975). *Interservice procedures for instructional systems development* (TRADOC Pam 350-30). U.S. Army Training and Doctrine Command. (서지 세부 사항 확인 권장)
 - Council on Communications and Media. (2016). Media and young minds. *Pediatrics, 138*(5), Article e20162591. https://doi.org/10.1542/peds.2016-2591
-- Miao, F., & Holmes, W. (2023). *Guidance for generative AI in education and research*. UNESCO. https://unesdoc.unesco.org/ark:/48223/pf0000386693
+- Miao, F., & Holmes, W. (2023). *Guidance for generative AI in education and research*. UNESCO. https://doi.org/10.54675/EWZM9535
 - National Association for the Education of Young Children. (2020). *Developmentally appropriate practice* [Position statement]. https://www.naeyc.org/resources/position-statements/dap/principles
 - OECD. (2026a). *OECD digital education outlook 2026*. OECD Publishing. https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html
 - OECD & European Commission. (2026). *Empowering learners for the age of AI: An AI literacy framework for primary and secondary education*. OECD Publishing. https://doi.org/10.1787/65cd27d4-en
