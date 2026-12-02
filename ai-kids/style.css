@@ -4,8 +4,8 @@
    COLOUR 흰 바탕, 연필 노랑 띠, 잉크 남색 글자, 채점 빨강 강조, 파랑 선택
    TYPE Jua 제목 + Noto Sans KR 본문
    LAYOUT 제목 아래 눈금자 전폭, 그 아래 조절기와 결과 카드 2열, 휴대폰에서는 세로로 */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#15161a);
+:root{color-scheme:light;
+--bg:#ffffff;
 --ink:light-dark(#1b1d24,#eceef2);
 --mute:light-dark(#5a5f6b,#a7acb7);
 --sun:light-dark(#ffd84d,#3a310a);
@@ -16,7 +16,7 @@
 --card:light-dark(#ffffff,#1c1e23);
 --grid:light-dark(rgba(36,87,214,.07),rgba(127,166,255,.07))}
 :root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
@@ -29,7 +29,7 @@ a{color:var(--blue)}
 .band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
 .sun{background:var(--sun)}
-.soft{background:var(--sunsoft)}
+.soft{background:#ffffff;border-top:1px solid var(--line)}
 .paper{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .in{display:flex;gap:4px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px)}
@@ -40,8 +40,6 @@ nav .brand{flex:none;white-space:nowrap;font-family:Jua,sans-serif;font-size:18p
 .q{font-family:Jua,sans-serif;font-size:clamp(20px,2.4vw,26px);margin:0 0 12px}
 .tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;border:1px solid currentColor;margin-left:4px;vertical-align:1px;white-space:nowrap}
 .t-src{color:var(--blue)}.t-gen{color:var(--mute)}.t-sug{color:#9a6b00}
-:root[data-theme=dark] .t-sug{color:#e8c25a}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .t-sug{color:#e8c25a}}
 .chk{color:var(--red);font-weight:700;white-space:nowrap}
 .ruler{background:var(--card);border-radius:16px;padding:20px 20px 12px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(0,0,0,.06)}
 .cols{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;align-items:end;height:200px}
@@ -101,8 +99,6 @@ th{font-weight:700;background:var(--sunsoft)}
 .form{display:grid;gap:12px;max-width:760px}
 .form input,.form textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .out{background:var(--sun);color:#1b1d24;border-radius:14px;padding:18px 20px;font-size:17px;line-height:1.8}
-:root[data-theme=dark] .out{color:#eceef2}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .out{color:#eceef2}}
 .out b{background:var(--card);color:var(--ink);padding:0 6px;border-radius:6px}
 details{border-top:1px solid var(--line);padding:12px 0}
 summary{cursor:pointer;font-weight:700;min-height:32px}
