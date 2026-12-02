@@ -115,8 +115,14 @@
 </div></section>
 
 <section class="band soft" id="part3"><div class="in">
-<h2>3부. 나는 어떻게 활용할까</h2>
-<h3 style="margin-top:0">분석: 지원 방향 고르기 <span class="tag t-sug">추론·제안</span></h3>
+<h2>3부. 지금부터 나는 어떻게 활용할까?</h2>
+<h3 style="margin-top:0">먼저 나를 점검하기 <span class="tag t-sug">추론·제안</span></h3>
+<p>활동을 만들기 전에 두 가지를 확인합니다. <b>AI 활용 확인 문제</b>로 아이 자료를 만들 때 놓치기 쉬운 점을 풀어 보고, <b>나는 어떤 AI 사용 부모?</b>로 지금 내 모습을 살펴봅니다.</p>
+<div class="seg" id="chkSeg" style="margin-bottom:12px"><button type="button" data-t="A" aria-pressed="true">AI 활용 확인 문제</button><button type="button" data-t="B" aria-pressed="false">나는 어떤 AI 사용 부모?</button></div>
+<div class="qz" id="chkA"></div>
+<div class="qz" id="chkB" hidden></div>
+<p class="ok" style="margin-top:8px">문항은 커리어캐쳐 <a href="https://eunkyoungan.github.io/-/job-ai-lab/ai-test/">AI 활용평가 연습실</a>과 <a href="https://eunkyoungan.github.io/-/job-ai-lab/who/">나는 어떤 AI 사용자?</a>의 문항 유형을 참고해 이 과정에 맞게 새로 만들었습니다. 결과는 이 브라우저에서만 보이고 저장되지 않습니다.</p>
+<h3>분석: 지원 방향 고르기 <span class="tag t-sug">추론·제안</span></h3>
 <p>해당하는 문항에 표시하세요. 표시가 더 많은 쪽을 우선 방향으로 정합니다.</p>
 <div class="two" id="diag"></div>
 <p id="diagOut" class="q" aria-live="polite" style="margin-top:14px"></p>
@@ -176,6 +182,12 @@
 <p>미션 카드를 적용했다면 문제 한 문장, 서로 다른 아이디어, 시제품 스케치나 사진, 고친 이유 한 줄도 함께 남깁니다. 이 기록은 2회기에서 새 프로젝트를 설계할 때 실제 사례로 씁니다.</p>
 <p class="ok">가정 적용 계획: 언제(요일·시간·분), 어디서 누구와, 활동 뒤에 할 기기 없는 활동</p></div>
 </div>
+
+<h3 id="mycheck">나의 AI 활용 체크리스트 <span class="tag t-sug">추론·제안</span></h3>
+<p>요즘 AI 활용에서 중요한 것은 요청문을 잘 쓰는 기술만이 아닙니다. 무엇을 위해 쓰는지 정하고, AI와 내가 할 일을 나누고, 필요한 자료와 기준을 건네고, 결과를 직접 확인해 책임지고, 실제로 나아졌는지 따져 보는 과정 전체가 활용 역량입니다. 아래 다섯 가지는 최근 AI 활용 방식과 동향을 살펴 프롬프트 작성 역량보다 더 중요하다고 판단한 기준을 모은 것입니다. 아이 자료를 만들 때도, 내 일에 AI를 쓸 때도 스스로 점검해 보세요.</p>
+<div class="scroll"><table class="stack mychk"><thead><tr><th>확인</th><th>기준</th><th>스스로 확인할 질문</th></tr></thead><tbody id="myChk"></tbody></table></div>
+<p class="q" id="myChkOut" aria-live="polite" style="margin-top:10px"></p>
+<p class="ok">배경: OECD <i>Digital Education Outlook 2026</i>은 생성형 AI로 결과물이 좋아지는 것과 실제로 배우는 것을 구분합니다(검증과 실제 개선). 유네스코 지침은 생성형 AI 활용에서 사람의 판단과 주체성을 강조합니다(역할 분담, 검증과 책임). AI 업계에서도 요청문 문장보다 AI에 건넬 맥락을 설계하는 일이 강조되고 있습니다(맥락 전달, <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, 2025</a>). 다섯 기준의 구성은 이 과정의 정리입니다.</p>
 </div></section>
 
 <section class="band" id="review"><div class="in">
@@ -205,6 +217,7 @@
 <p style="margin:0"><b>커리어캐쳐</b> 학부모 AI 자녀교육 워크숍 1회기 자료 · 2026년 12월 2일 기준. AI 도구의 이용 연령과 기능은 자주 바뀌므로, 사용 전에 각 서비스의 최신 약관을 확인하세요.</p>
 </div></footer>
 
+<script src="check.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -323,6 +336,12 @@ const R=[['Branson, R. K., Rayner, G. T., Cox, J. L., Furman, J. P., King, F. J.
 ['한국과학창의재단. (2024). <i>2024년 융합교육(STEAM) 프로그램 개발: 꿈과 미래를 준비하는 지속가능한 중학교 융합교육(STEAM) 프로그램 개발</i> [결과보고서, 과제번호 25-B552111-000007-01].','https://cdn.kosac.re.kr/files/cms/attach/202502/77ea1b96e0404fd4a944d794d09a5177_1739322402318.pdf'],
 ['보조 자료: 커리어캐쳐. (2026). <i>AI 활용 아동 학습자료 제작: 연령대별 비교 매트릭스</i> [내부 자료]. Common Sense Media <a href="https://institute.commonsensemedia.org/risk-assessments">AI risk assessments</a>(평가별 연도 확인 필요), European Commission <a href="https://education.ec.europa.eu/node/3537">AI 리터러시 프레임워크 발표</a>.']];
 $('refList').innerHTML=R.map(r=>`<li>${r[0]}${r[1]?` <a href="${r[1]}">${r[1]}</a>`:''}</li>`).join('');
+
+const MY=[['문제 정의','이 일을 왜 하는지, 누가 결과를 쓰는지, 어디까지 하면 완료인지 설명할 수 있는가?'],['역할 분담','AI를 쓸 가치가 있는 단계는 어디인가? 어떤 자료를 줄 수 있고, 어떤 판단이나 실행은 내가 맡아야 하는가?'],['맥락 전달','AI가 참고할 원문, 예시, 제약과 결과물의 기준을 줬는가?'],['검증과 책임','중요한 사실과 수치를 원문에 대조했는가? 틀린 부분을 고치고, 최종 결과를 채택한 이유를 설명할 수 있는가?'],['실제 개선','결과가 실제로 쓰였는가? 검토와 수정 시간을 포함해 시간이 줄었거나, 누락이 줄었거나, 판단의 근거가 좋아졌는가?']];
+let my=store.get('aik-my',[]);
+$('myChk').innerHTML=MY.map((m,i)=>`<tr><td><input type="checkbox" id="my${i}" data-i="${i}" ${my.includes(i)?'checked':''} aria-label="${m[0]} 확인"></td><td><label for="my${i}"><b>${m[0]}</b></label></td><td>${m[1]}</td></tr>`).join('');
+const myOut=()=>$('myChkOut').textContent=my.length===5?'다섯 기준을 모두 확인했어요.':`다섯 기준 중 ${my.length}개 확인`;
+$('myChk').addEventListener('change',e=>{const i=+e.target.dataset.i;my=e.target.checked?[...my,i]:my.filter(x=>x!==i);store.set('aik-my',my);myOut()});myOut();
 
 render();
 }
