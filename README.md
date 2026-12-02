@@ -68,5 +68,4 @@ GitHub Pages 설정에서 `main` 브랜치의 `/ (root)`를 배포 소스로 지
 
 - `ai-kids/index.html`: 1회기, 내 자녀에게 맞는 AI 활용 활동 만들기(ADDIE)
 - `ai-kids/session2.html`: 2회기, 아이의 반응으로 다시 만드는 우리 집 AI 활동(디자인 씽킹)
-- `ai-kids/curriculum-session1.md`, `ai-kids/curriculum-session2.md`: 사이트 내용의 원고
 - 입력 내용은 방문자 브라우저의 로컬 저장 공간에만 저장되며 서버로 전송하지 않습니다.
