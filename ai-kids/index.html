@@ -15,8 +15,7 @@
 <body>
 <nav aria-label="섹션"><div class="in">
 <span class="brand">우리 아이 AI 학습자료</span>
-<a href="#finder">맞춤 찾기</a><a href="#schedule">시간표</a><a href="#part1">1부</a><a href="#part2">2부</a><a href="#part3">3부 실습</a><a href="#review">검토</a><a href="#ops">운영자용</a><a href="#refs">참고문헌</a>
-<span class="sw"><a href="index.html" aria-current="page">1회기</a><a href="session2.html">2회기</a></span>
+<span class="sw"><a href="#finder">맞춤 찾기</a><a class="pg" href="index.html" aria-current="page">1회기</a><a class="pg" href="session2.html">2회기</a><a href="#review">검토</a></span>
 </div></nav>
 
 <header class="band sun paper" id="finder">
@@ -27,13 +26,14 @@
 <div class="cols" id="cols"></div>
 <div class="axis" id="axis"></div>
 <div class="bands"><div>유아</div><div>초등</div><div>중등</div><div>고등</div></div>
-<p class="cap">막대 높이는 아이가 스스로 맡는 몫의 순서(감독 수준 단계)를 나타내며 측정값이 아닙니다. 빨간 숫자는 기준 연령입니다. 검토는 언제나 어른이 합니다.</p>
+<p class="cap">막대를 눌러도 나이를 고를 수 있습니다. 막대 높이는 아이가 스스로 맡는 몫의 순서(감독 수준 단계)를 나타내며 측정값이 아닙니다. 빨간 숫자는 기준 연령입니다. 검토는 언제나 어른이 합니다.</p>
 </div>
 <div class="finder">
 <div class="ctrl">
 <div><label for="ageR">아이의 만 나이</label>
 <div class="age" id="ageOut" aria-live="polite">만 8세</div>
-<input type="range" id="ageR" min="3" max="18" value="8" aria-describedby="ageOut"></div>
+<input type="range" id="ageR" min="3" max="18" value="8" aria-describedby="ageOut ageHint">
+<p class="hint" id="ageHint"><span class="arr" aria-hidden="true">◀</span> 나이 툴바를 좌우로 움직여 보세요. 나이에 맞춰 맞춤 카드 내용이 바로 바뀝니다. <span class="arr" aria-hidden="true">▶</span></p></div>
 <div><span style="font-weight:500">돕고 싶은 방향</span>
 <div class="seg" id="dirSeg"><button type="button" data-d="learn" aria-pressed="false">교과·학습 지원</button><button type="button" data-d="comp" aria-pressed="true">역량 지원</button></div></div>
 <ul class="miles">
@@ -224,7 +224,7 @@ const a=st.age,b=B[band(a)],d=b[st.dir];
 $('ageR').value=a;$('ageOut').textContent='만 '+a+'세';
 cols.querySelectorAll('.col').forEach(c=>c.classList.toggle('on',+c.dataset.a===a));
 $('dirSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===st.dir));
-$('res').innerHTML=`<h3>${b.name} · ${st.dir==='learn'?'교과·학습 지원':'역량 지원'}</h3>
+$('res').innerHTML=`<p class="badge">만 ${a}세 기준 맞춤 내용</p><h3>${b.name} · ${st.dir==='learn'?'교과·학습 지원':'역량 지원'}</h3>
 <dl><dt>만들 자료</dt><dd><b>${d.prod}</b></dd>
 <dt>AI에 맡길 일</dt><dd>${d.ai}</dd>
 <dt>아이가 할 일</dt><dd>${d.kid}</dd>
@@ -237,7 +237,7 @@ $('res').innerHTML=`<h3>${b.name} · ${st.dir==='learn'?'교과·학습 지원':
 <div class="row"><button class="btn cp" type="button" data-t="pr">예시 프롬프트 복사</button><span class="ok" aria-live="polite"></span></div>
 <p class="ok" style="margin-top:6px">프롬프트 출처: ${d.src}${d.extra?' · '+d.extra:''}${d.mission?' · <a href="#mission">청소년 미션 카드 보기</a>':''}</p>
 <p class="say">${say(a)}</p>`;
-store.set('aik-finder',st)}
+store.set('aik-finder',st);const r=$('res');r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash')}
 $('ageR').addEventListener('input',e=>{st.age=+e.target.value;render()});
 cols.addEventListener('click',e=>{const c=e.target.closest('.col');if(c){st.age=+c.dataset.a;render()}});
 $('dirSeg').addEventListener('click',e=>{const x=e.target.closest('button');if(x){st.dir=x.dataset.d;render()}});
