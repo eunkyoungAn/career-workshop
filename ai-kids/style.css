@@ -170,3 +170,4 @@ footer{font-size:14px}
 .qz-meter span.on{background:var(--red);color:#fff;font-weight:700}
 .mychk td:first-child{width:3em}.mychk input{width:22px;height:22px;accent-color:var(--red)}
 @media(max-width:600px){.qz{padding:14px}.qz-exp dl{grid-template-columns:minmax(0,1fr)}.qz-bar{grid-template-columns:5.5em minmax(0,1fr) 3em}}
+.ybox{margin:14px 0 0;max-width:none;background:#fff1a8;border:2px solid #f2c200;border-radius:12px;padding:14px 18px}
