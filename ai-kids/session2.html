@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261202e">
+<link rel="stylesheet" href="style.css?v=20261202f">
 <style>
 /* 2회기 전용: 디자인 씽킹 다섯 정거장 노선도. 1회기와 같은 공책 테마 */
 .route{background:var(--card);border-radius:16px;padding:24px 20px 18px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(0,0,0,.06)}
@@ -65,16 +65,19 @@
 </div></header>
 
 
-<section class="band soft" id="look"><div class="in">
-<h2>돌아보기: 가져온 기록 한 장</h2>
+<section class="band" id="labs"><div class="in">
+<h2>실습</h2>
+<p>아래 실습을 차례로 진행합니다. <b>실습 이름 옆 체크박스를 표시하면 그 실습 상자가 열리고</b>, 표시를 지우면 닫힙니다. 맨 위 노선도의 단계를 눌러도 해당 상자가 열립니다.</p>
+<div class="labs">
+<div class="lab" id="look"><label class="lab-h"><input type="checkbox" data-lab="look" aria-controls="lookb"><span class="lab-t"><b>실습 1. 돌아보기: 가져온 기록 한 장</b><small>약 15분 · 1회기 세 줄 기록을 짝과 나누거나 예시 기록 카드를 고릅니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
+<div class="lab-b" id="lookb" hidden>
 <p>1회기 세 줄 기록(아이의 말이나 행동, 부모가 준 힌트, 다시 바꾸고 싶은 점)을 짝과 나눕니다. 가정 적용을 못 했다면 아래 예시 기록 카드 하나를 고르세요.</p>
 <div class="seg cards" id="exSeg"></div>
 <div class="pick" id="exOut" aria-live="polite"></div>
 <p class="ok" style="margin-top:8px">예시 기록 카드는 실제 사례가 아니라 과정 설계자가 만든 예시입니다. <span class="tag t-sug">추론·제안</span></p>
-</div></section>
-
-<section class="band" id="empathize"><div class="in">
-<h2>공감: 그때 아이는 무엇을 말하고 느꼈을까</h2>
+</div></div>
+<div class="lab" id="empathize"><label class="lab-h"><input type="checkbox" data-lab="empathize" aria-controls="empathizeb"><span class="lab-t"><b>실습 2. 공감: 그때 아이는 무엇을 말하고 느꼈을까</b><small>약 30분 · 짝 인터뷰를 하고 우리 아이 공감 지도를 채웁니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
+<div class="lab-b" id="empathizeb" hidden>
 <div class="two">
 <div><h3 style="margin-top:0">짝 인터뷰 질문</h3>
 <p class="ok">10분씩 역할을 바꿉니다. Stanford d.school Gift-Giving Project의 인터뷰 방식을 부모 상황에 맞게 바꿨습니다. <span class="tag t-src">자료 근거</span> <span class="tag t-sug">추론·제안</span></p>
@@ -89,10 +92,9 @@
 <div class="grid4" id="emp"></div>
 <div class="row" style="margin-top:10px"><button class="btn" type="button" id="empEx">고른 예시 카드로 채우기</button><button class="btn" type="button" id="empClr">비우기</button></div></div>
 </div>
-</div></section>
-
-<section class="band soft" id="define"><div class="in">
-<h2>정의: 아이의 필요를 한 문장으로</h2>
+</div></div>
+<div class="lab" id="define"><label class="lab-h"><input type="checkbox" data-lab="define" aria-controls="defineb"><span class="lab-t"><b>실습 3. 정의: 아이의 필요를 한 문장으로</b><small>약 25분 · 아이의 필요를 관점 문장과 "어떻게 하면" 질문으로 씁니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
+<div class="lab-b" id="defineb" hidden>
 <div class="two">
 <form class="form" id="def" onsubmit="return false">
 <label>만 나이<input id="d1" inputmode="numeric"></label>
@@ -105,10 +107,9 @@
 <h3>좋은 "어떻게 하면" 질문</h3>
 <ul><li>답이 하나로 정해져 있지 않습니다.</li><li>아이가 주인공입니다. "내가 어떻게 가르칠까"가 아니라 "아이가 어떻게 할까"로 씁니다.</li><li>1회기 학습목표나 지원 방향과 이어집니다.</li></ul></div>
 </div>
-</div></section>
-
-<section class="band" id="ideate"><div class="in">
-<h2>아이디어: 나 먼저, AI는 그다음</h2>
+</div></div>
+<div class="lab" id="ideate"><label class="lab-h"><input type="checkbox" data-lab="ideate" aria-controls="ideateb"><span class="lab-t"><b>실습 4. 아이디어: 나 먼저, AI는 그다음</b><small>약 30분 · 혼자 먼저 아이디어를 내고, AI 아이디어와 기준표로 비교합니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
+<div class="lab-b" id="ideateb" hidden>
 <p>AI를 열기 전에 아이디어를 4개 이상 적습니다. 그다음 같은 질문을 AI에 물어 서로 다른 방식의 아이디어 3개를 받습니다. 질문 전 30초 생각하기, 답 여러 개 비교하기 원칙을 부모가 먼저 실천하는 단계입니다(김덕진 강연 요약 PDF 3~4쪽). <span class="tag t-src">자료 근거</span></p>
 <h3>부모용 AI 요청</h3>
 <p class="ok">정의 단계에서 쓴 나이와 질문이 자동으로 들어갑니다. 아이의 실명, 학교, 사진은 넣지 마세요.</p>
@@ -118,10 +119,9 @@
 <p class="ok">내 아이디어와 AI 아이디어를 섞어 적고, 기준에 맞으면 체크하세요. 점수가 가장 높은 줄이 표시됩니다.</p>
 <div class="scroll"><table class="score" style="min-width:720px"><thead><tr><th>아이디어</th><th>아이가 먼저 생각</th><th>아이 반응에서 나옴</th><th>연령 기준 안</th><th>10~15분</th><th>사람과 이어짐</th><th>점수</th></tr></thead><tbody id="sc"></tbody></table></div>
 <p class="ok" id="scOut" aria-live="polite" style="margin-top:8px"></p>
-</div></section>
-
-<section class="band soft" id="prototype"><div class="in">
-<h2>시제품: 활동 2판과 우리 집 AI 사용 약속</h2>
+</div></div>
+<div class="lab" id="prototype"><label class="lab-h"><input type="checkbox" data-lab="prototype" aria-controls="prototypeb"><span class="lab-t"><b>실습 5. 시제품: 활동 2판과 우리 집 AI 사용 약속</b><small>약 35분 · 활동 2판을 만들고 우리 집 AI 사용 약속 카드를 씁니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
+<div class="lab-b" id="prototypeb" hidden>
 <div class="two">
 <div><h3 style="margin-top:0">활동 2판 만들기(20분)</h3>
 <ul>
@@ -141,10 +141,9 @@
 <div class="row" style="margin-top:10px"><button class="btn cp" type="button" data-t="promise">약속 카드 복사</button><span class="ok" aria-live="polite"></span></div>
 <p class="ok">아이와 함께 읽고 고쳐 쓰는 초안입니다. 아이가 직접 한 줄을 더하게 해 보세요.</p></div>
 </div>
-</div></section>
-
-<section class="band" id="test"><div class="in">
-<h2>테스트: 짝이 아이가 되어 본다</h2>
+</div></div>
+<div class="lab" id="test"><label class="lab-h"><input type="checkbox" data-lab="test" aria-controls="testb"><span class="lab-t"><b>실습 6. 테스트: 짝이 아이가 되어 본다</b><small>약 25분 + 마무리 10분 · 짝이 아이 역할로 시연하고, 피드백을 받아 2주 계획을 세웁니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
+<div class="lab-b" id="testb" hidden>
 <p>짝이 아이 역할을 맡아 2판을 시연합니다(15분). 예시 기록 카드의 아이 반응을 참고해 실제 아이처럼 반응합니다. 그다음 피드백을 네 칸으로 나눠 받고, 하나를 골라 2판에서 바로 고칩니다(10분).</p>
 <div class="grid4" id="fb"></div>
 <p class="ok" style="margin-top:8px">피드백 네 칸은 Stanford d.school에서 널리 쓰는 피드백 정리 방식을 바탕으로 했습니다. <span class="tag t-gen">일반 지식</span></p>
@@ -157,6 +156,8 @@
 <tr><td>관찰 기준 달성 여부</td><td></td><td></td></tr>
 </tbody></table></div>
 <p class="ok">출력해서 쓰는 표입니다. 화면에서는 칸이 비어 보이는 것이 정상입니다.</p>
+</div></div>
+</div>
 </div></section>
 
 
@@ -227,6 +228,13 @@ $('fb').addEventListener('input',e=>{fb[+e.target.id.slice(2)]=e.target.value;st
 document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;const el=$(b.dataset.t),msg=b.nextElementSibling,txt=el.innerText;
 const sel=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='선택했어요. 복사 단축키로 복사하세요.'};
 try{navigator.clipboard.writeText(txt).then(()=>msg.textContent='복사했어요.',sel)}catch(err){sel()}});
+
+let lo2=store.get('aik2-lab',[]);
+const setLab=(id,on)=>{const l=$(id);if(!l||!l.classList.contains('lab'))return;l.querySelector('input').checked=on;l.classList.toggle('open',on);$(id+'b').hidden=!on;lo2=on?[...new Set([...lo2,id])]:lo2.filter(x=>x!==id);store.set('aik2-lab',lo2)};
+document.querySelectorAll('.lab').forEach(l=>l.querySelector('input').addEventListener('change',e=>setLab(l.id,e.target.checked)));
+lo2.forEach(id=>setLab(id,true));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)setLab(a.getAttribute('href').slice(1),true)});
+if(location.hash)setLab(location.hash.slice(1),true);
 
 defFill();
 }
