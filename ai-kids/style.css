@@ -201,3 +201,4 @@ footer{font-size:14px}
 .lab-sub{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;font-size:19px;margin:16px 0 8px}
 .lab-steps{padding-left:1.3em;margin:10px 0 14px}.lab-steps li{margin-bottom:6px}
 @media(max-width:600px){.lab-h{padding:14px}.lab-b{padding:4px 12px 16px}.lab-t b{font-size:18px}}
+.no{display:inline-block;min-width:2.6em;text-align:center;margin-right:10px;padding:1px 8px;border-radius:8px;background:var(--ink);color:#fff;font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:.72em;vertical-align:.18em;white-space:nowrap}
