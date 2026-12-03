@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261204f">
+<link rel="stylesheet" href="style.css?v=20261204h">
 </head>
 <body data-page="s1">
 <nav aria-label="교안 목차"><div class="in">
@@ -33,7 +33,7 @@
 <!-- 사전 설문 -->
 <section class="band white" id="pre"><div class="in">
 <div class="part"><h2>시작 전에: 사전 설문 · 나의 AI 활용도</h2></div>
-<p>오늘 수업을 듣기 전, 지금 내가 어디쯤 있는지 체크합니다. 3분이면 됩니다. 응답은 <b>이 브라우저에만</b> 저장되고 어디로도 보내지 않습니다.</p>
+<p>오늘 수업을 듣기 전, 지금 내가 어디쯤 있는지 체크합니다. 3분이면 됩니다. 체크 결과는 <b>이 브라우저에만</b> 저장되고, 3번 사전 메모만 내가 직접 메일로 강사에게 보냅니다.</p>
 <div class="survey box">
 <h4>1. AI(Gemini, ChatGPT 등)를 얼마나 써 봤나요?</h4>
 <div class="sv-opts" role="radiogroup" aria-label="AI 사용 경험">
@@ -52,11 +52,28 @@
 <label class="sv-item"><input type="checkbox" data-sv="pre" data-k="k7"><span>예산표·준비물 체크리스트·현지 표현을 AI로 만들 수 있다</span></label>
 <label class="sv-item"><input type="checkbox" data-sv="pre" data-k="k8"><span>여행 계획을 블로그·숏폼 기획으로 바꿔 Google 드라이브에 저장할 수 있다</span></label>
 </div>
-<h4>3. 이번 과정에서 꼭 내 손으로 완성하고 싶은 것은?</h4>
-<textarea class="sv-goal" id="sv-goal" rows="2" placeholder="예: 올가을 부모님과 떠나는 3박 4일 일본 온천 여행 계획 완성"></textarea>
 <p><button type="button" class="btn sun" id="sv-go">내 활용도 보기</button></p>
 </div>
 <div class="sv-result" id="sv-result" hidden aria-live="polite"></div>
+
+<div class="survey box sv-mail" id="sv-mailbox">
+<h4>3. 강사에게 보내는 사전 메모</h4>
+<p>아래 칸을 채우면 메일 내용이 자동으로 만들어집니다. <b>Gmail로 보내기</b>를 눌러 강사에게 회신해 주세요. 보내 준 내용은 수업 진행에 반영합니다.</p>
+<div class="form sv-form">
+<label>이름 또는 닉네임<input type="text" id="sv-name" data-m="name" placeholder="예: 김여행"></label>
+<label class="wide">이번 과정에서 꼭 내 손으로 완성하고 싶은 것<textarea id="sv-goal" data-m="goal" rows="2" placeholder="예: 올가을 부모님과 떠나는 3박 4일 일본 온천 여행 계획 완성"></textarea></label>
+<label class="wide">이번 수업에 바라는 점<textarea data-m="wish" rows="2" placeholder="예: 실습 시간을 넉넉하게, 따라 하기 쉬운 화면 설명"></textarea></label>
+<label class="wide">평소 AI를 쓰면서 했던 고민 1<input type="text" data-m="q1" placeholder="예: 답이 그럴듯한데 맞는지 모르겠다"></label>
+<label class="wide">고민 2<input type="text" data-m="q2" placeholder="예: 무엇을 어떻게 물어봐야 할지 모르겠다"></label>
+<label class="wide">고민 3<input type="text" data-m="q3" placeholder="예: 개인정보를 넣어도 되는지 걱정된다"></label>
+</div>
+<div class="prompt"><div class="ph"><span>메일 미리보기</span><button type="button" class="btn" data-copy>복사</button></div><pre id="sv-mailpre"></pre></div>
+<div class="sv-send">
+<a class="btn sun" id="sv-gmail" href="#" target="_blank" rel="noopener">Gmail로 보내기</a>
+<a class="btn" id="sv-mailto" href="#">메일 앱으로 보내기</a>
+</div>
+<p class="src">받는 사람: dms5147@gmail.com · 버튼이 열리지 않으면 미리보기의 <b>복사</b>를 눌러 이 주소로 직접 보내 주세요. 작성한 내용은 보내기 전까지 이 브라우저에만 저장됩니다.</p>
+</div>
 </div></section>
 
 <!-- 1부 -->
@@ -248,6 +265,52 @@
 </div>
 </form>
 <p class="src">입력 내용은 이 브라우저에만 저장됩니다.</p>
+
+<h3><span class="sub">2-1</span>개인 실습: 늘 가던 곳과 다른 여행지 찾아보기</h3>
+<p>여행지를 고를 때 익숙한 곳만 떠올리기 쉽습니다. 위에 적은 조건은 그대로 두고, <b>여행의 형태</b>를 바꾸면 어떤 곳이 나오는지 AI에게 넓게 물어봅니다. 정답을 찾는 실습이 아니라 선택지를 넓히는 실습입니다.</p>
+<div class="three">
+<div class="card"><b>장소를 바꾸기</b><p>대도시 대신 소도시·섬·시골 마을, 해외 대신 국내의 비슷한 분위기</p></div>
+<div class="card"><b>방식을 바꾸기</b><p>관광 대신 한 곳에 오래 머물기, 체험·배움, 걷기·자전거, 기차 여행</p></div>
+<div class="card"><b>시기를 바꾸기</b><p>성수기 대신 비수기, 축제·계절 풍경에 맞춘 여행</p></div>
+</div>
+
+<details class="lab" id="alt">
+<summary><span class="num">개인 실습</span><span><b>다른 형태의 여행지 후보 찾기</b><small>조건은 그대로, 여행의 형태만 바꿔 비교하기</small></span><span class="arr"></span></summary>
+<div class="body">
+<ol class="steps">
+<li>Gemini에서 새 채팅을 열고 아래 프롬프트를 복사해 붙여 넣습니다.</li>
+<li>나온 후보 가운데 처음 들어 본 곳이나 끌리는 곳을 하나 골라, 아래 질문으로 한 번 더 물어봅니다.</li>
+<li>내가 고른 여행지와 이유를 아래 칸에 적습니다. 마음에 들면 위 <b>여행지</b> 칸을 바꿔 3부 실습에 그대로 써도 됩니다.</li>
+</ol>
+<div class="prompt"><div class="ph"><span>① 다른 형태의 여행지 후보</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre data-tpl>나는 보통 {{dest}} 같은 곳으로 여행을 가.
+이번에는 아래 조건은 지키면서, 평소와 다른 형태의 여행지를 찾고 싶어.
+- 날짜·기간: {{dates}}
+- 인원·동행자: {{people}}
+- 전체 예산: {{budget}}
+- 여행 목적·취향: {{purpose}}
+- 피하고 싶은 것: {{avoid}}
+
+다음 세 방향으로 여행지를 2곳씩, 모두 6곳 추천해 줘.
+1) 장소를 바꾸기: 대도시 대신 소도시·섬·시골 마을 등
+2) 방식을 바꾸기: 한곳에 오래 머물기, 체험·배움, 걷기·기차 여행 등
+3) 시기를 바꾸기: 비수기나 계절 풍경·축제에 맞춘 여행
+
+표로 정리하고 열은 여행지, 여행 형태, 추천 이유, 평소 여행과 다른 점, 예상 비용 수준, 확인할 것으로 해 줘.
+가격·운영 시기·교통처럼 바뀔 수 있는 정보는 '확인 필요'로 표시해 줘.</pre></div>
+<div class="prompt"><div class="ph"><span>② 한 곳 더 깊이 알아보기</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>위 후보 중 [여행지 이름]이 궁금해.
+이곳에서 하루를 보낸다면 어떤 모습일지 시간 순서로 보여 주고,
+우리 조건에서 좋은 점 3가지와 걱정되는 점 3가지를 알려 줘.
+확실하지 않은 정보는 '확인 필요'로 표시해 줘.</pre></div>
+<div class="form" style="margin:14px 0">
+<label class="wide">내가 고른 다른 형태의 여행지<input type="text" data-b="alt" data-label="다른 형태의 여행지" placeholder="예: 시즈오카 대신 가고시마 이부스키에서 2박 머물며 모래찜질 체험"></label>
+<label class="wide">고른 이유<input type="text" data-b="altwhy" data-label="고른 이유" placeholder="예: 이동이 적고 온천과 바다를 함께 볼 수 있어서"></label>
+</div>
+<ul class="checks"><li>세 방향이 고르게 나왔는가? 이름만 다르고 비슷한 여행지는 아닌가?</li><li>날짜·인원·예산 조건을 지키고 있는가?</li><li>'확인 필요' 항목을 직접 찾아볼 곳(공식 관광 사이트, 교통편 등)을 알고 있는가?</li></ul>
+<label class="donebox"><input type="checkbox"> 다른 형태의 여행지를 하나 골랐다</label>
+</div>
+</details>
 </div></section>
 
 <!-- 3부 -->
@@ -471,7 +534,6 @@ const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [..
 $$('[data-sv]').forEach((c) => { c.checked = !!sv[c.dataset.sv][c.dataset.k];
   c.addEventListener('change', () => { sv[c.dataset.sv][c.dataset.k] = c.checked; save(); }); });
 $$('input[name=sv-use]').forEach((r) => { r.checked = sv.use === r.value; r.addEventListener('change', () => { sv.use = r.value; save(); }); });
-const goal = $('#sv-goal'); goal.value = sv.goal || ''; goal.addEventListener('input', () => { sv.goal = goal.value; save(); });
 const LV = [
   { max: 2, name: '출발 준비', msg: '오늘 실습을 순서대로 따라오면 됩니다. 처음 보는 화면이 많을 테니 실습 1~3을 천천히, 빠짐없이 해 보세요.' },
   { max: 5, name: '이륙', msg: '기본은 이미 되어 있습니다. 아래 아직 체크하지 못한 실습에 시간을 더 쓰면 오늘 가장 많이 얻어 갑니다.' },
@@ -490,6 +552,7 @@ const showPre = () => {
     (todo.length ? '<h4>오늘 특히 집중할 곳</h4><ul class="sv-todo">' + todo.map((k) => '<li><span>' + ITEMS[k].t + '</span>' + link(k) + '</li>').join('') + '</ul>'
       : '<p><b>모두 체크했습니다.</b> 오늘은 결과물의 완성도를 높이는 데 집중해 보세요.</p>') +
     (sv.goal ? '<p class="sv-goalout"><b>나의 목표</b> ' + sv.goal.replace(/[<>&]/g, (x) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[x]) + '</p>' : '') +
+    '<p><a class="btn" href="#sv-mailbox" style="text-decoration:none">다음: 강사에게 사전 메모 보내기</a></p>' +
     '<p class="src">수업이 끝나면 맨 아래 <a href="#post">사전 설문과 비교하기</a>에서 다시 체크해 달라진 점을 확인합니다.</p>';
   out.hidden = false;
 };
@@ -504,9 +567,29 @@ const showPost = () => {
     (a === 0 && !Object.keys(sv.pre).length ? '<p class="src">사전 설문을 하지 않았다면 <a href="#pre">맨 위 사전 설문</a>부터 체크해 주세요.</p>' : '');
   out.hidden = false;
 };
-$('#sv-go').addEventListener('click', () => { sv.preDone = true; save(); showPre(); $('#sv-result').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('#sv-go').addEventListener('click', () => { sv.preDone = true; save(); showPre(); updMail(); $('#sv-result').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 $('#sv-cmp').addEventListener('click', showPost);
 if (sv.preDone) showPre();
+// 강사에게 보내는 사전 메모 (메일 회신)
+const TO = 'dms5147@gmail.com';
+const mailBody = () => {
+  const v = (k) => (sv[k] || '').trim() || '(미작성)';
+  const lv = sv.preDone ? LV.find((l) => n(sv.pre) <= l.max).name + ' 단계 (' + n(sv.pre) + '/8)' : '(활용도 체크 전)';
+  return '[AI활용 여행콘텐츠 기획실무] 사전 메모\n\n' +
+    '이름: ' + v('name') + '\n' +
+    '나의 AI 활용도: ' + lv + '\n\n' +
+    '1. 이번 과정에서 꼭 내 손으로 완성하고 싶은 것\n' + v('goal') + '\n\n' +
+    '2. 이번 수업에 바라는 점\n' + v('wish') + '\n\n' +
+    '3. 평소 AI를 쓰면서 했던 고민\n- ' + v('q1') + '\n- ' + v('q2') + '\n- ' + v('q3');
+};
+const updMail = () => {
+  const body = mailBody(), su = '[사전 메모] ' + ((sv.name || '').trim() || '수강생') + ' - AI활용 여행콘텐츠 기획실무';
+  $('#sv-mailpre').textContent = body;
+  $('#sv-gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + TO + '&su=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(body);
+  $('#sv-mailto').href = 'mailto:' + TO + '?subject=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(body);
+};
+$$('[data-m]').forEach((f) => { f.value = sv[f.dataset.m] || ''; f.addEventListener('input', () => { sv[f.dataset.m] = f.value; save(); updMail(); }); });
+updMail();
 // 결과의 실습 링크를 누르면 그 실습 상자를 열어 줍니다.
 document.addEventListener('click', (e) => { const a = e.target.closest('a[data-open]'); if (!a) return; const d = document.getElementById(a.dataset.open); if (d && d.tagName === 'DETAILS') d.open = true; });
 })();
@@ -524,6 +607,6 @@ qs.forEach((q) => q.querySelectorAll('.opts button').forEach((b, i) => b.addEven
 })));
 })();
 </script>
-<script src="app.js?v=20261204f"></script>
+<script src="app.js?v=20261204h"></script>
 </body>
 </html>
