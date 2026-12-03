@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261203w">
+<link rel="stylesheet" href="style.css?v=20261203x">
 </head>
 <body data-page="s2">
 <nav aria-label="교안 목차"><div class="in">
@@ -27,8 +27,6 @@
 <p class="kicker">2회기</p>
 <h1>바이브코딩으로 나만의 AI 여행 플래너 만들기</h1>
 <p class="lead">여행지와 날짜를 넣으면 AI가 일정을 만들고, 지도·항공권을 열고, 구글 캘린더에 저장하는 웹앱을 Apps Script로 완성합니다.</p>
-<div class="ver" role="group" aria-label="실습에 쓸 AI 고르기"><button type="button" data-ver="gpt">ChatGPT (유료)</button><button type="button" data-ver="gem">Gemini (무료)</button></div>
-<p class="ver-note">어느 버전이든 웹앱 안에서는 <b>무료 Gemini API 키</b>를 씁니다. 고른 도구는 코드 받기와 오류 고치기에 씁니다.</p>
 </div></header>
 
 <!-- 1부 -->
@@ -36,7 +34,7 @@
 <div class="part"><h2>1부. API와 API 키</h2></div>
 
 <div class="chat">
-<div class="msg me"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff1ea"/><path d="M12 60c2-12 10-18 20-18s18 6 20 18z" fill="#ff5a36"/><circle cx="32" cy="27" r="12" fill="#ffd9c2"/><path d="M19 26c0-9 6-14 13-14s13 5 13 14c-3-4-8-6-13-6s-10 2-13 6z" fill="#3a2a20"/><circle cx="27.5" cy="28" r="1.6" fill="#12233d"/><circle cx="36.5" cy="28" r="1.6" fill="#12233d"/><path d="M28 33q4 3 8 0" stroke="#c0563a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div class="bub"><b class="who">수강생</b>지난 시간엔 <span data-v="gpt">ChatGPT</span><span data-v="gem">Gemini</span> 화면에서 다 했는데, 오늘은 왜 키를 따로 받아요?</div></div>
+<div class="msg me"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff1ea"/><path d="M12 60c2-12 10-18 20-18s18 6 20 18z" fill="#ff5a36"/><circle cx="32" cy="27" r="12" fill="#ffd9c2"/><path d="M19 26c0-9 6-14 13-14s13 5 13 14c-3-4-8-6-13-6s-10 2-13 6z" fill="#3a2a20"/><circle cx="27.5" cy="28" r="1.6" fill="#12233d"/><circle cx="36.5" cy="28" r="1.6" fill="#12233d"/><path d="M28 33q4 3 8 0" stroke="#c0563a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div class="bub"><b class="who">수강생</b>지난 시간엔 Gemini 화면에서 다 했는데, 오늘은 왜 키를 따로 받아요?</div></div>
 <div class="msg co"><div class="bub"><b class="who">기장 코치</b>오늘은 <b>내가 만든 웹앱</b>이 AI를 불러요. 웹앱은 로그인을 못 하니까 누가 부르는지 알려 줄 열쇠가 필요해요. 그게 <span class="kw">API 키</span>예요.</div><svg class="av" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#dff1ff"/><use href="#plane" x="6" y="32" width="108" height="54"/></svg></div>
 </div>
 
@@ -59,7 +57,7 @@
 <tbody>
 <tr><td>방향</td><td>AI → 지도·캘린더 등 다른 앱</td><td>내 웹앱 → AI</td></tr>
 <tr><td>열쇠</td><td>로그인과 권한 동의</td><td>내가 보관하는 API 키</td></tr>
-<tr><td>예시</td><td><span data-v="gpt">ChatGPT에서 Booking.com 앱으로 호텔 검색</span><span data-v="gem">Gemini에서 Google 호텔 정보로 숙소 검색</span></td><td>내 웹앱 버튼으로 Gemini가 일정 생성</td></tr>
+<tr><td>예시</td><td>Gemini에서 Google 호텔 정보로 숙소 검색</td><td>내 웹앱 버튼으로 Gemini가 일정 생성</td></tr>
 </tbody></table></div>
 
 <h3><span class="sub">1-3</span>안전한 행동일까요?</h3>
@@ -85,7 +83,7 @@
 
 <h3><span class="sub">2-2</span>두 가지 실습 길</h3>
 <div class="two">
-<div class="box sea"><h4>길 A · AI에게 코드 받기</h4><p>요청문을 <span data-v="gpt">ChatGPT</span><span data-v="gem">Gemini</span>에 보내 코드를 받습니다. 오류를 고치는 과정이 곧 연습입니다.</p></div>
+<div class="box sea"><h4>길 A · AI에게 코드 받기</h4><p>요청문을 Gemini에 보내 코드를 받습니다. 오류를 고치는 과정이 곧 연습입니다.</p></div>
 <div class="box sun"><h4>길 B · 완성 코드 복사</h4><p>검토된 코드를 복사해 시간 안에 확실히 완성합니다. <b>처음이라면 B로 완성하고 4부에서 바이브코딩으로 고칩니다.</b></p></div>
 </div>
 </div></section>
@@ -100,10 +98,13 @@
 <summary><span class="num">실습 1</span><span><b>Gemini API 키 만들기</b><small>Google AI Studio</small></span><span class="arr"></span></summary>
 <div class="body">
 <ol class="steps">
-<li><a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a>에 개인 구글 계정으로 로그인</li>
-<li><b>API 키</b>(Get API key) → <b>API 키 만들기</b></li>
-<li>만들어진 키를 복사하고, 어디에도 붙여 넣지 말고 실습 3으로</li>
+<li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>에 개인 구글 계정으로 로그인</li>
+<li>처음이면 <b>약관에 동의</b>합니다. 기본 프로젝트와 API 키가 자동으로 만들어집니다.</li>
+<li>키가 안 보이면 <b>API 키 만들기</b>(Create API key)를 누릅니다.</li>
+<li>키를 복사하고, 어디에도 붙여 넣지 말고 실습 3으로</li>
 </ol>
+<div class="note">결제 정보는 넣지 않습니다. 결제를 연결하지 않으면 무료 한도를 넘어도 요금이 나가지 않고 잠시 멈출 뿐입니다.</div>
+<div class="warn">무료 등급에서 보낸 내용은 Google 제품 개선에 쓰일 수 있습니다. 이름·연락처·여권번호 같은 개인정보는 넣지 않습니다.</div>
 <div class="warn">"권한이 없습니다"가 나오면 회사·학교 계정일 수 있습니다. 개인 Gmail로 다시 로그인합니다.</div>
 <label class="donebox"><input type="checkbox"> API 키를 복사했다</label>
 </div>
@@ -135,7 +136,7 @@
 <h4>길 B · 완성 코드</h4>
 <div class="prompt code" data-src="code/Code.gs.txt"><div class="ph"><span>Code.gs</span><span><a class="btn" href="code/Code.gs.txt" download="Code.gs" style="text-decoration:none;display:inline-flex;align-items:center">파일로 받기</a> <button type="button" class="btn" data-copy>복사</button></span></div><pre>불러오는 중…</pre></div>
 <div class="prompt code" data-src="code/Index.html.txt"><div class="ph"><span>Index.html</span><span><a class="btn" href="code/Index.html.txt" download="Index.html" style="text-decoration:none;display:inline-flex;align-items:center">파일로 받기</a> <button type="button" class="btn" data-copy>복사</button></span></div><pre>불러오는 중…</pre></div>
-<p class="src">Code.gs 맨 위 <code>MODEL</code>은 Gemini 모델 이름입니다. <a href="https://ai.google.dev/gemini-api/docs/models">모델 목록</a>에서 현재 이름을 확인합니다.</p>
+<p class="src">Code.gs 맨 위 <code>MODEL</code>은 무료로 쓸 수 있는 <code>gemini-3.5-flash-lite</code>로 되어 있습니다. 모델은 자주 바뀌므로 수업 전 <a href="https://aistudio.google.com/docs/models" target="_blank" rel="noopener">모델 목록</a>에서 이름을 확인합니다.</p>
 <label class="donebox"><input type="checkbox"> 두 파일을 넣고 저장했다</label>
 </div>
 </details>
@@ -155,7 +156,7 @@
 <tr><td>API 키가 없습니다</td><td>속성 이름이 <code>GEMINI_API_KEY</code>와 똑같은지 확인</td></tr>
 <tr><td>요청 실패(400·403)</td><td>키를 다시 복사해 값만 바꾸기</td></tr>
 <tr><td>요청 실패(404)</td><td><code>MODEL</code>을 현재 모델 이름으로 바꾸기</td></tr>
-<tr><td>요청 실패(429)</td><td>1~2분 뒤 다시 시도</td></tr>
+<tr><td>요청 실패(429)</td><td>무료 한도를 넘었습니다. 1~2분 뒤 다시 시도하고, 하루 한도면 다음 날(한국 시간 오후 4~5시 초기화) 다시 합니다.</td></tr>
 </tbody></table></div>
 <label class="donebox"><input type="checkbox"> '연결 성공'을 확인했다</label>
 </div>
@@ -207,7 +208,7 @@
 </div>
 <div class="labs">
 <details class="lab" id="lab6">
-<summary><span class="num">실습 6</span><span><b>오류 고치기와 기능 하나 더하기</b><small><span data-v="gpt">ChatGPT</span><span data-v="gem">Gemini</span> + Apps Script</small></span><span class="arr"></span></summary>
+<summary><span class="num">실습 6</span><span><b>오류 고치기와 기능 하나 더하기</b><small>Gemini + Apps Script</small></span><span class="arr"></span></summary>
 <div class="body">
 <div class="prompt"><div class="ph"><span>오류 고치기</span><button type="button" class="btn" data-copy>복사</button></div>
 <pre>Apps Script 웹앱에서 오류가 났어. 나는 코딩 초보야.
@@ -266,6 +267,6 @@
 </div></section>
 
 
-<script src="app.js?v=20261203w"></script>
+<script src="app.js?v=20261203x"></script>
 </body>
 </html>

@@ -11,8 +11,8 @@
  */
 
 // 사용할 Gemini 모델 이름. 모델은 자주 바뀌므로 강의 전에
-// https://ai.google.dev/gemini-api/docs/models 에서 현재 이름을 확인하고 바꿔 주세요.
-const MODEL = 'gemini-3.1-flash-lite';
+// https://aistudio.google.com/docs/models 에서 무료(Free of charge) 모델인지와 현재 이름을 확인하고 바꿔 주세요.
+const MODEL = 'gemini-3.5-flash-lite';
 
 // 웹앱 주소로 들어오면 Index.html 화면을 보여 줍니다.
 function doGet() {
