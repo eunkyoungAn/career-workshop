@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261204d">
+<link rel="stylesheet" href="style.css?v=20261204e">
 </head>
 <body data-page="s1">
 <nav aria-label="교안 목차"><div class="in">
@@ -142,7 +142,54 @@
 </div>
 <p class="src">소개용 예시입니다. 계정 종류와 커넥터 설정에 따라 쓸 수 있는 앱이 다를 수 있습니다.</p>
 
-<h3><span class="sub">1-4</span>여행 준비에서 보는 MCP 사용 예시</h3>
+<h3><span class="sub">1-4</span>MCP 미니 테스트: 시즈오카 여행 블로그 준비하기</h3>
+<p>미니 실습에서 본 것을 과제 하나로 정리합니다. 시즈오카 여행 블로그를 쓰려고 Gemini에게 자료 조사를 맡기고, <b>답이 만들어지는 과정</b>을 관찰한 뒤 확인 질문에 답합니다.</p>
+<div class="labs">
+<details class="lab" id="mcptest">
+<summary><span class="num">미니 테스트</span><span><b>시즈오카 여행 블로그 자료 조사 맡기기</b><small>과제 보내기 → 과정 관찰 → 확인 질문 6개</small></span><span class="arr"></span></summary>
+<div class="body">
+<h4>① 과제 보내기</h4>
+<div class="prompt"><div class="ph"><span>과제 · 시즈오카 여행 블로그</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>시즈오카 2박 3일 여행 블로그 글을 쓰려고 해. 아래 순서대로 자료를 모아 줘.
+① 후지산이 잘 보이는 전망 명소 3곳을 지도에서 찾아 위치와 시즈오카역에서 가는 방법을 알려 줘.
+② 시즈오카 여행 영상(YouTube)에서 자주 나오는 여행 팁 3가지를 요약해 줘.
+③ 위 내용으로 블로그 목차(소제목 5개)를 만들어 줘.
+각 항목 끝에 정보를 어디서 가져왔는지(지도, 영상, 직접 작성) 표시해 줘.</pre></div>
+<h4>② 과정 관찰하기</h4>
+<ul class="checks">
+<li>①의 답 아래에 지도 카드나 장소 링크가 보이는가?</li>
+<li>②의 답에 영상 제목이나 링크가 붙어 있는가?</li>
+<li>③은 다른 앱 표시 없이 바로 만들어졌는가?</li>
+<li>내 계정(캘린더·문서 등)에 새로 생긴 것이 있는가?</li>
+</ul>
+<h4>③ 확인 질문</h4>
+<div class="quiz" id="mcpquiz">
+<div class="qa" data-ans="0" data-why="장소·위치·가는 방법은 Google 지도에 물어봐서 가져옵니다. 답 아래 지도 카드나 출처가 그 흔적입니다.">
+<p><b>Q1.</b> 과제 ①에서 전망 명소를 찾을 때 Gemini가 부른 앱은?</p>
+<div class="opts"><button type="button">Google 지도</button><button type="button">Gmail</button><button type="button">어떤 앱도 부르지 않았다</button></div><p class="fb" aria-live="polite"></p></div>
+<div class="qa" data-ans="1" data-why="여행 영상에서 팁을 찾으려면 Gemini가 YouTube에 물어봐야 합니다. 출처로 영상 링크가 붙었는지 확인하세요.">
+<p><b>Q2.</b> 과제 ②에서 여행 팁을 가져온 곳은?</p>
+<div class="opts"><button type="button">내 Google 드라이브</button><button type="button">YouTube 영상</button><button type="button">Gemini가 지어낸 내용</button></div><p class="fb" aria-live="polite"></p></div>
+<div class="qa" data-ans="1" data-why="목차는 이미 받은 정보를 정리하는 일이라 다른 앱 없이 Gemini가 처리합니다. 모든 질문이 앱을 부르는 것은 아닙니다.">
+<p><b>Q3.</b> 과제 ③ 블로그 목차 만들기에도 다른 앱 연결이 꼭 필요했을까?</p>
+<div class="opts"><button type="button">꼭 필요하다</button><button type="button">필요 없다. 앞에서 모은 정보로 Gemini가 직접 만든다</button></div><p class="fb" aria-live="polite"></p></div>
+<div class="qa" data-ans="0" data-why="이번 과제는 모두 읽기였습니다. '초안을 내 Google 문서로 저장해 줘'처럼 요청하면 쓰기가 되고, 그때는 내가 확인한 뒤 진행합니다.">
+<p><b>Q4.</b> 이 과제에서 내 계정에 무언가를 새로 만들거나 바꾼 일(쓰기)이 있었나?</p>
+<div class="opts"><button type="button">없다. 모두 찾아보기(읽기)였다</button><button type="button">있다. 블로그 글이 자동으로 올라갔다</button></div><p class="fb" aria-live="polite"></p></div>
+<div class="qa" data-ans="1" data-why="연결된 앱에서 가져와도 정보는 바뀔 수 있습니다. 게시 전에 공식 사이트로 확인하는 것은 사람의 몫입니다.">
+<p><b>Q5.</b> 지도에서 찾은 입장료·운영시간을 블로그에 그대로 써도 될까?</p>
+<div class="opts"><button type="button">그대로 써도 된다</button><button type="button">방문 전 공식 정보로 다시 확인하고, 글에도 확인 날짜를 적는다</button></div><p class="fb" aria-live="polite"></p></div>
+<div class="qa" data-ans="0" data-why="MCP는 AI 앱과 다른 앱을 잇는 공통 규칙입니다. 덕분에 Gemini가 필요한 순간에 알맞은 앱을 골라 물어볼 수 있습니다.">
+<p><b>Q6.</b> 오늘 과제로 정리해 본 MCP의 역할은?</p>
+<div class="opts"><button type="button">Gemini가 지도·YouTube 같은 앱에 같은 규칙으로 물어보고 답을 받아 오게 하는 연결 규칙</button><button type="button">Gemini가 블로그를 대신 운영해 주는 서비스</button></div><p class="fb" aria-live="polite"></p></div>
+</div>
+<p class="sv-qscore" id="mcpscore" aria-live="polite"></p>
+<label class="donebox"><input type="checkbox"> 과제를 보내고 확인 질문에 모두 답했다</label>
+</div>
+</details>
+</div>
+
+<h3><span class="sub">1-5</span>여행 준비에서 보는 MCP 사용 예시</h3>
 <p>예시를 눌러 요청이 어떤 길로 오가는지 보세요.</p>
 <div class="seg" data-show="MCPX" data-out="mcpOut" role="group" aria-label="MCP 사용 예시">
 <button type="button" data-k="hotel">숙소 찾기</button>
@@ -157,7 +204,7 @@
 </div>
 <div class="flowout" id="mcpOut" aria-live="polite"></div>
 
-<h3><span class="sub">1-5</span>연결해서 쓸 때 지킬 세 가지</h3>
+<h3><span class="sub">1-6</span>연결해서 쓸 때 지킬 세 가지</h3>
 <div class="rules">
 <div class="rule r1">
 <div class="badge" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="11" y="6" width="26" height="34" rx="4"/><path d="M17 16h14M17 23h14M17 30h8"/><circle cx="34" cy="35" r="7" class="fill"/><path d="M31 35l2.2 2.2L37.5 33" class="tick"/></svg></div>
@@ -460,6 +507,19 @@ if (sv.preDone) showPre();
 document.addEventListener('click', (e) => { const a = e.target.closest('a[data-open]'); if (!a) return; const d = document.getElementById(a.dataset.open); if (d && d.tagName === 'DETAILS') d.open = true; });
 })();
 </script>
-<script src="app.js?v=20261204d"></script>
+<script>
+/* MCP 미니 테스트: 처음 고른 답으로 맞힌 개수 세기 */
+(() => {
+const box = document.getElementById('mcpquiz'); if (!box) return;
+const qs = [...box.querySelectorAll('.qa')], first = new Map(), out = document.getElementById('mcpscore');
+qs.forEach((q) => q.querySelectorAll('.opts button').forEach((b, i) => b.addEventListener('click', () => {
+  if (!first.has(q)) first.set(q, i === Number(q.dataset.ans));
+  const right = [...first.values()].filter(Boolean).length;
+  out.textContent = first.size < qs.length ? '답한 문항 ' + first.size + ' / ' + qs.length
+    : '처음 고른 답으로 ' + qs.length + '문항 중 ' + right + '문항을 맞혔습니다.' + (right === qs.length ? ' MCP의 흐름을 잘 이해했습니다.' : ' 틀린 문항의 설명을 다시 읽어 보세요.');
+})));
+})();
+</script>
+<script src="app.js?v=20261204e"></script>
 </body>
 </html>
