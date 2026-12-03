@@ -30,11 +30,11 @@ nav{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px so
 nav .in{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
 nav a{flex:none;text-decoration:none;color:var(--ink);padding:9px 11px;border-radius:8px;font-size:15px}
 nav a:hover,nav a:focus-visible{background:var(--seasoft)}
-nav .brand{font-family:Jua,sans-serif;font-size:19px;margin-right:6px;white-space:nowrap}
+nav .brand{font-family:Jua,sans-serif;font-size:19px;margin-right:auto;white-space:nowrap}
 nav a[href$=".html"]:not(.brand){border:1.5px solid var(--ink);padding:5px 12px;margin-block:4px}
 nav a[aria-current=page]{background:var(--ink);color:#fff}
 nav a[aria-current=page]:hover{background:var(--ink)}
-#prog{flex:none;margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap;padding-left:8px}
+#prog{flex:none;margin-left:10px;font-size:13px;color:var(--mute);white-space:nowrap;padding-left:8px}
 
 /* 하늘색 머리말과 비행기 */
 .hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(96px,9vw,120px);
