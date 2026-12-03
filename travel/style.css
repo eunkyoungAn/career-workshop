@@ -11,18 +11,18 @@
 --hl:#fff3c4;--hlline:#ffc93c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
 h1,h2,h3,h4{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.2;letter-spacing:-.01em;margin:0 0 .5em;text-wrap:balance}
 h1{font-size:clamp(32px,5vw,52px)}
 h2{font-size:clamp(26px,3.4vw,36px)}
-h3{font-size:22px;margin-top:1.5em}
+h3{font-size:23px;margin-top:2em}
 h4{font-size:19px;margin:1.2em 0 .4em}
-p{margin:0 0 .9em;max-width:72ch}
+p{margin:0 0 1em;max-width:62ch}
 a{color:var(--sky)}
 code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 code{background:#e6f1fa;padding:1px 6px;border-radius:5px;font-size:.92em}
-.in{max-width:1200px;margin:0 auto}
-.band{padding:clamp(32px,4.5vw,60px) max(5vw,16px);border-top:1px solid var(--line);background:var(--bg)}
+.in{max-width:1040px;margin:0 auto}
+.band{padding:clamp(44px,6vw,80px) max(5vw,16px);border-top:1px solid var(--line);background:var(--bg)}
 .band.white{background:var(--card)}
 
 /* 상단 내비게이션 */
@@ -96,8 +96,8 @@ nav a[aria-current=page]:hover{background:var(--ink)}
 .sub{display:inline-block;min-width:2.6em;text-align:center;margin-right:10px;padding:1px 8px;border-radius:8px;background:var(--ink);color:#fff;font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:.72em;vertical-align:.18em;white-space:nowrap}
 
 /* 카드와 레이아웃 */
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .box,.goal{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px}
 .band.white .box{background:var(--bg)}
@@ -112,8 +112,8 @@ nav a[aria-current=page]:hover{background:var(--ink)}
 
 /* 표 */
 .scroll{overflow-x:auto;margin:10px 0}
-table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
-th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
 th{background:var(--seasoft);font-weight:700;white-space:nowrap}
 td:first-child{font-weight:500}
 
@@ -153,12 +153,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .prompt{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;margin:12px 0;overflow:hidden}
 .prompt .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;background:var(--ink);color:#fff;font-size:14px}
 .prompt .ph .btn{min-height:34px;padding:2px 12px;font-size:14px;border-color:#fff}
-.prompt pre{margin:0;padding:14px 16px;white-space:pre-wrap;font:15px/1.7 "Noto Sans KR",sans-serif;max-height:420px;overflow:auto}
+.prompt pre{margin:0;padding:16px 18px;white-space:pre-wrap;font:16px/1.75 "Noto Sans KR",sans-serif;max-height:420px;overflow:auto}
 .prompt pre mark{background:var(--hl);color:var(--red);border-radius:4px;padding:0 2px}
 .prompt.code pre{font:13px/1.6 "JetBrains Mono",monospace;white-space:pre;background:#0f1c33;color:#e2e8f0;max-height:460px}
 
 /* 실습 상자: 체크하면 열리는 상자 */
-.labs{display:grid;gap:12px;margin:14px 0 8px}
+.labs{display:grid;gap:16px;margin:20px 0 8px}
 details.lab{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden}
 details.lab[open]{border-color:var(--hlline)}
 details.lab>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px}
@@ -174,15 +174,15 @@ details.lab.done .num::after{content:" ✓"}
 .lab summary small{color:var(--mute);font-size:14px}
 .lab summary .arr{width:12px;height:12px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);margin:0 6px 6px 0;transition:transform .2s}
 details.lab[open] summary .arr{transform:rotate(-135deg);margin:6px 6px 0 0}
-.lab .body{padding:4px 18px 20px}
+.lab .body{padding:6px 24px 24px}
 .lab .body>*:first-child{margin-top:14px}
 .donebox{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--seasoft);font-weight:500;cursor:pointer}
 .donebox input{width:22px;height:22px;accent-color:var(--sea)}
 .steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
-.steps>li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+.steps>li{counter-increment:s;position:relative;padding:7px 0 7px 42px}
 .steps>li::before{content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:400 16px/28px Jua,sans-serif;text-align:center}
 .checks{list-style:none;padding:0;margin:8px 0}
-.checks li{padding:3px 0 3px 26px;position:relative}
+.checks li{padding:5px 0 5px 28px;position:relative}
 .checks li::before{content:"✓";position:absolute;left:4px;color:var(--sun);font-weight:700}
 
 /* 입력 양식 */
@@ -244,3 +244,12 @@ textarea{min-height:76px;resize:vertical}
  .band{padding:16px 0}
  .prompt pre{max-height:none}
 }
+
+/* 간결한 머리말 (ai-kids 형식): 제목과 한두 문장 */
+.hero h1{max-width:18em}
+.hero .lead{font-size:19px;background:rgba(255,255,255,.82);border-radius:14px;padding:14px 18px;max-width:40em}
+.hero .kicker{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:3px 14px;letter-spacing:.06em}
+.part h2{margin-bottom:.8em}
+.box p:last-child,.note p:last-child{margin-bottom:0}
+.refs-band{padding-block:32px}
+.refs-band h2{font-size:22px}

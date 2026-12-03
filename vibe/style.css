@@ -1,7 +1,7 @@
 /* AI로 기획하고 구현하는 바이브 코딩 입문 · 교안 사이트
    여행콘텐츠 과정(../travel/style.css)과 같은 스타일 파일을 씁니다.
    같은 하늘색·비행기 스타일을 쓰고, 이 과정에만 필요한 부분(주제 카드, 웹 구조 시연, 자기 점검)만 더합니다. */
-@import url("../travel/style.css?v=20261203s");
+@import url("../travel/style.css?v=20261203r");
 .topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
 .topic{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .topic small{color:var(--sea);font-weight:700;letter-spacing:.04em}
