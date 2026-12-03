@@ -377,3 +377,13 @@ textarea{min-height:76px;resize:vertical}
 #p2 .three .card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
 #p2 .three .card p{margin:6px 0 0;font-size:14px}
 @media (max-width:760px){#p2 .three{grid-template-columns:1fr;gap:10px}}
+.defl{display:grid;grid-template-columns:110px 1fr;margin:14px 0;padding:0;overflow:hidden}
+.defl dt,.defl dd{margin:0;padding:12px 18px;border-top:1px solid var(--line);line-height:1.6}
+.defl dt:first-of-type,.defl dt:first-of-type+dd{border-top:0}
+.defl dt{font-weight:700;color:var(--sea);background:#f2f8fc}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin:14px 0 6px}
+.pair>div{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 18px}
+.pair small{display:block;font-weight:700;color:var(--sea);margin-bottom:4px}
+.pair p{margin:0;line-height:1.7}
+.pair>span{align-self:center;font-size:24px;font-weight:700;color:var(--sun)}
+@media (max-width:760px){.defl{grid-template-columns:88px 1fr}.defl dt,.defl dd{padding:10px 12px}.pair{grid-template-columns:1fr}.pair{gap:6px}.pair>span{justify-self:center;transform:rotate(90deg);line-height:1}.pair p br{display:none}}
