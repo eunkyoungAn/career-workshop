@@ -285,3 +285,19 @@ textarea{min-height:76px;resize:vertical}
 .mockcap{font-size:13.5px;color:var(--mute);margin:0 0 14px}
 @media (max-width:640px){.mock{grid-template-columns:46px 1fr;font-size:14px}.mock .rail i{width:30px;height:30px}.mock .main{padding:14px}}
 .mock .pin,.mock .menu span.pin,.mock .tabs span.pin{display:inline-grid;padding:0 4px;min-width:22px;height:22px;border-radius:999px;background:var(--sun);color:#fff;box-shadow:none;margin-left:6px}
+
+/* 지킬 세 가지: 도형 카드 */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:22px 0 8px}
+.rule{position:relative;background:var(--card);border:2px solid var(--line);border-top:8px solid var(--c);border-radius:20px;padding:26px 22px 22px;text-align:center;box-shadow:0 6px 18px rgba(18,35,61,.07)}
+.rule.r1{--c:#1f7fc8;--cs:#e3f2fd}
+.rule.r2{--c:#ff5a36;--cs:#ffece6}
+.rule.r3{--c:#2e9e6a;--cs:#e3f6ec}
+.rule .badge{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;background:var(--cs);display:grid;place-items:center}
+.rule .badge svg{width:54px;height:54px;fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rule .badge svg .fill{fill:var(--c);stroke:none}
+.rule .badge svg .tick{stroke:#fff}
+.rule .no{text-align:center;position:absolute;top:14px;left:16px;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font:400 19px/34px Jua,sans-serif}
+.rule h4{font-family:Jua,sans-serif;font-weight:400;font-size:22px;margin:0 0 8px;color:var(--ink)}
+.rule p{margin:0 auto;font-size:16px;line-height:1.7;max-width:none}
+.rule p b{color:var(--c)}
+@media (max-width:760px){.rules{grid-template-columns:1fr}.rule{text-align:left;display:grid;grid-template-columns:76px 1fr;column-gap:16px;padding:20px 18px}.rule .badge{width:76px;height:76px;margin:0;grid-row:1/3}.rule .badge svg{width:44px;height:44px}.rule .no{top:12px;left:10px;width:28px;height:28px;font-size:16px;line-height:28px}}
