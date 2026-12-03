@@ -366,3 +366,14 @@ textarea{min-height:76px;resize:vertical}
 .more .box p{font-size:15px;color:var(--ink);margin:0}
 .tagapp{display:inline-block;font-size:13px;font-weight:700;color:var(--sea);background:#e3f2fd;border-radius:999px;padding:3px 12px}
 .sv-qscore{font-family:Jua,sans-serif;font-size:19px;color:var(--sea);margin:14px 0 4px}
+.sv-mail{margin-top:24px}
+.sv-form{margin:8px 0 14px}
+.sv-form input,.sv-form textarea{margin-top:6px}
+.sv-send{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.sv-send .btn{text-decoration:none;display:inline-flex;align-items:center}
+@media (max-width:760px){.sv-form{grid-template-columns:1fr}}
+#sv-mailpre{max-height:none}
+#p2 .three{margin:14px 0 18px}
+#p2 .three .card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+#p2 .three .card p{margin:6px 0 0;font-size:14px}
+@media (max-width:760px){#p2 .three{grid-template-columns:1fr;gap:10px}}
