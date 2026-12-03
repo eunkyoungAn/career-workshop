@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261204c">
+<link rel="stylesheet" href="style.css?v=20261204d">
 </head>
 <body data-page="s1">
 <nav aria-label="교안 목차"><div class="in">
@@ -133,6 +133,14 @@
 </div>
 </details>
 </div>
+
+<h4 class="more-h">이 밖에도 이런 일을 맡길 수 있어요</h4>
+<div class="three more">
+<div class="box"><span class="tagapp">Gmail</span><h4>예약 메일 한 번에 정리</h4><p>"메일함에서 이번 여행 항공·숙소 예약 확인 메일을 찾아 날짜순 표로 정리해 줘."</p></div>
+<div class="box"><span class="tagapp">YouTube</span><h4>여행 영상 핵심만 요약</h4><p>"시즈오카 여행 브이로그 영상을 찾아 꼭 가 볼 곳과 주의할 점을 요약해 줘."</p></div>
+<div class="box"><span class="tagapp">Google Keep</span><h4>준비물 메모 만들기</h4><p>"출발 전 챙길 준비물 목록을 Keep 메모로 만들어 줘."</p></div>
+</div>
+<p class="src">소개용 예시입니다. 계정 종류와 커넥터 설정에 따라 쓸 수 있는 앱이 다를 수 있습니다.</p>
 
 <h3><span class="sub">1-4</span>여행 준비에서 보는 MCP 사용 예시</h3>
 <p>예시를 눌러 요청이 어떤 길로 오가는지 보세요.</p>
@@ -452,6 +460,6 @@ if (sv.preDone) showPre();
 document.addEventListener('click', (e) => { const a = e.target.closest('a[data-open]'); if (!a) return; const d = document.getElementById(a.dataset.open); if (d && d.tagName === 'DETAILS') d.open = true; });
 })();
 </script>
-<script src="app.js?v=20261204c"></script>
+<script src="app.js?v=20261204d"></script>
 </body>
 </html>
