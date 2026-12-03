@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI로 기획하고 구현하는 바이브 코딩 입문 · 2회기</title>
+<meta name="description" content="바이브 코딩 기초 교육과정(6시간) 2회기: 바이브 코딩으로 만드는 나만의 웹앱">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261203s">
+</head>
+<body data-page="v2" data-store="vibe-course-v1">
+<nav aria-label="교안 목차"><div class="in">
+<a class="brand" href="index.html">바이브 코딩 입문</a>
+<a href="index.html">1회기</a>
+<a href="session2.html" aria-current="page">2회기</a>
+<a href="#s1">웹 구조</a>
+<a href="#s2">AI 도구</a>
+<a href="#s3">내 웹앱</a>
+<a href="#s4">디버깅</a>
+<a href="#s5">검증</a>
+<a href="#s6">발표</a>
+<a href="#rubric">자기 점검</a>
+<span id="prog" aria-live="polite"></span>
+</div></nav>
+
+<header class="hero"><div class="in">
+<div class="pass">
+<div class="main">
+<p class="kicker">VIBE CODING BASICS · 6H · 2회기</p>
+<h1>바이브 코딩으로 만드는 나만의 웹앱</h1>
+<p class="lead">1회기 기획서를 바탕으로 AI 코딩 도구에서 웹앱을 만들고, 직접 눌러 보며 오류를 찾아 고칩니다. 마지막에는 서로의 웹앱을 바꿔 테스트하고 시연합니다.</p>
+<div class="meta">
+<div><b>교육 목표</b>자연어 기반 AI 코딩 도구로 웹앱을 만들고, 오류를 찾아 고친다.</div>
+<div><b>시간</b>180분 (휴식 10분 포함)</div>
+<div><b>도구</b>Claude 아티팩트, ChatGPT 캔버스, Gemini 캔버스 중 하나</div>
+<div><b>준비물</b>1회기 서비스 기획서</div>
+</div>
+</div>
+<aside class="stub" aria-label="2회기 요약">
+<div><small>SESSION</small><span class="code">VC-02</span></div>
+<div class="out"><small>2회기 결과물</small>핵심 기능 2~3개가 작동하는<br>개인 맞춤형 웹앱<br>+ 시연</div>
+<div class="out"><small>이전 회기</small><a href="index.html">← VC-01 서비스 기획 및 프롬프트 설계</a></div>
+</aside>
+</div>
+<p class="legend"><span><span class="tag t-src">자료 근거</span> 제공 과정안·공식 문서에서 확인한 내용</span><span><span class="tag t-gen">일반 지식</span> 널리 알려진 사실</span><span><span class="tag t-sug">추론·제안</span> 강사의 설계·제안</span><span><span class="chk">확인 필요</span> 운영 전 다시 확인할 것</span></p>
+</div></header>
+
+<section class="band white" id="plan"><div class="in">
+<div class="part"><span class="no">VC-02</span><h2>2회기 시간표</h2></div>
+<p class="src">출처: 제공 과정안 3장 「2회기」 표. 시각은 시작 시각을 00:00으로 둔 상대 시간입니다. <span class="tag t-src">자료 근거</span></p>
+<ol class="sched">
+<li><span class="t">00:00–00:20</span><span><a href="#s1">① 웹앱의 기본 구조 이해</a> · 웹 구조 확인</span><span class="m">20분</span></li>
+<li class="lab"><span class="t">00:20–00:50</span><span><a href="#s2">② AI 코딩 도구 활용</a> · 공통 예제 웹앱 제작</span><span class="m">30분</span></li>
+<li class="lab"><span class="t">00:50–01:30</span><span><a href="#s3">③ 개인 프로젝트 구현</a> · 나만의 웹앱 제작</span><span class="m">40분</span></li>
+<li class="rest"><span class="t">01:30–01:40</span><span>휴식</span><span class="m">10분</span></li>
+<li class="lab"><span class="t">01:40–02:20</span><span><a href="#s4">④ 기능 개선 및 디버깅</a> · 기능·디자인 개선</span><span class="m">40분</span></li>
+<li class="lab"><span class="t">02:20–02:50</span><span><a href="#s5">⑤ 최종 결과물 검증</a> · 교차 테스트 및 최종 수정</span><span class="m">30분</span></li>
+<li><span class="t">02:50–03:00</span><span><a href="#s6">⑥ 결과 발표</a> · 웹앱 시연</span><span class="m">10분</span></li>
+</ol>
+</div></section>
+
+<!-- ① 웹 구조 -->
+<section class="band" id="s1"><div class="in">
+<div class="part"><span class="no">①</span><h2>웹앱의 기본 구조 이해</h2><span class="time">00:00–00:20 · 20분</span></div>
+<div class="chat">
+<div class="msg me"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff1ea"/><path d="M12 60c2-12 10-18 20-18s18 6 20 18z" fill="#ff5a36"/><circle cx="32" cy="27" r="12" fill="#ffd9c2"/><path d="M19 26c0-9 6-14 13-14s13 5 13 14c-3-4-8-6-13-6s-10 2-13 6z" fill="#3a2a20"/><circle cx="27.5" cy="28" r="1.6" fill="#12233d"/><circle cx="36.5" cy="28" r="1.6" fill="#12233d"/><path d="M28 33q4 3 8 0" stroke="#c0563a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div class="bub"><b class="who">수강생</b>AI가 코드를 써 주는데, 굳이 구조를 알아야 하나요?</div></div>
+<div class="msg co"><div class="bub"><b class="who">기장 코치</b>고칠 때 필요해요. "버튼 색이 이상해"는 <span class="kw">CSS</span>, "버튼을 눌러도 반응이 없어"는 <span class="kw">JavaScript</span> 문제예요. 어디가 고장인지 말할 수 있으면 AI도 빨리 고쳐요.</div><svg class="av" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#dff1ff"/><use href="#plane" x="6" y="32" width="108" height="54"/></svg></div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>구성</th><th>역할</th><th>건물에 빗대면</th><th>고장 나면 보이는 증상</th></tr></thead>
+<tbody>
+<tr><td>HTML</td><td>무엇이 있는지: 제목, 글, 입력칸, 버튼</td><td>뼈대와 방</td><td>화면에 있어야 할 것이 아예 없다</td></tr>
+<tr><td>CSS</td><td>어떻게 보이는지: 색, 크기, 배치</td><td>인테리어</td><td>모양이 깨지거나, 휴대폰에서 겹친다</td></tr>
+<tr><td>JavaScript</td><td>어떻게 움직이는지: 계산, 반응, 저장</td><td>전기와 엘리베이터</td><td>눌러도 반응이 없거나, 계산이 틀린다</td></tr>
+</tbody></table></div>
+<p class="src">HTML·CSS·JavaScript의 역할 구분은 <span class="tag t-gen">일반 지식</span>, 비유와 증상 정리는 <span class="tag t-sug">추론·제안</span>입니다.</p>
+
+<div class="labs">
+<details class="lab" id="lab1">
+<summary><span class="num">확인</span><span><b>웹 구조 확인하기</b><small>켜고 끄며 차이 보기 · 10분</small></span><span class="arr"></span></summary>
+<div class="body">
+<p>세 가지를 하나씩 끄고 켜 보세요. 오른쪽 상자가 하나의 작은 웹앱입니다.</p>
+<div class="demo">
+<div class="toggles" role="group" aria-label="웹 구조 켜고 끄기">
+<label><input type="checkbox" id="tHtml" checked> HTML · 내용</label>
+<label><input type="checkbox" id="tCss" checked> CSS · 꾸밈</label>
+<label><input type="checkbox" id="tJs" checked> JavaScript · 동작</label>
+<p class="src" id="demoMsg" aria-live="polite">세 가지가 모두 켜져 있습니다. 버튼을 눌러 보세요.</p>
+</div>
+<div class="stage css-on" id="stage">
+<div class="card-demo" id="demoCard"><h4>오늘의 여행지 추천</h4><p>버튼을 누르면 추천이 바뀝니다.</p><p><b id="demoOut">제주</b></p><button type="button" id="demoBtn">다른 곳 추천</button></div>
+<p id="demoEmpty" hidden>HTML이 없으면 화면에 보여 줄 내용이 없습니다.</p>
+</div>
+</div>
+<label class="donebox"><input type="checkbox"> 셋의 역할 차이를 확인했다</label>
+</div>
+</details>
+</div>
+<div class="note"><b>웹앱 작동 원리</b> 브라우저가 HTML 파일을 읽어 화면을 그리고(CSS 적용), 사용자가 누르면 JavaScript가 반응합니다. 이 과정에서 만드는 웹앱은 세 가지를 <b>한 파일</b>에 담고, 입력한 내용은 <b>그 브라우저에만</b> 저장합니다. 서버나 데이터베이스는 쓰지 않습니다. <span class="tag t-gen">일반 지식</span></div>
+</div></section>
+
+<!-- ② AI 도구 -->
+<section class="band white" id="s2"><div class="in">
+<div class="part"><span class="no">②</span><h2>AI 코딩 도구 활용</h2><span class="time">00:20–00:50 · 30분</span></div>
+<div class="flow">
+<div class="node"><b>코드 생성</b><small>말로 요청하면<br>AI가 코드를 쓴다</small></div><div class="arrow">→</div>
+<div class="node hl"><b>미리보기</b><small>바로 실행된 화면을<br>직접 눌러 본다</small></div><div class="arrow">→</div>
+<div class="node"><b>수정</b><small>본 것을 말로 설명해<br>고쳐 달라고 한다</small></div>
+</div>
+<p>이 세 단계를 여러 번 돌리는 것이 바이브 코딩입니다. 개인 프로젝트 전에 모두 같은 <b>공통 예제</b>로 한 바퀴 연습합니다. <span class="tag t-src">자료 근거</span> (제공 과정안 7장 "공통 예제를 먼저 제작한 뒤 개인 프로젝트 진행")</p>
+<p class="src">도구별 미리보기·공유 방법은 <a href="index.html#s5">1회기 5-1 표</a>를 봅니다.</p>
+<div class="labs">
+<details class="lab" id="lab2">
+<summary><span class="num">실습 1</span><span><b>공통 예제: 오늘의 할 일 체크리스트</b><small>모두 같은 앱으로 생성 → 미리보기 → 수정 2번 · 25분</small></span><span class="arr"></span></summary>
+<div class="body">
+<div class="prompt"><div class="ph"><span>① 생성 · 공통 예제 제작 지시문</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>'오늘의 할 일 체크리스트' 웹앱을 만들어 줘. 나는 코딩을 모르는 입문자야.
+
+[사용자] 하루 일을 정리하고 싶은 직장인, 휴대폰과 PC
+[핵심 기능]
+1. 할 일을 입력하고 [추가]를 누르면 목록에 생긴다.
+2. 할 일 앞 체크박스를 누르면 완료 표시가 되고 글자에 줄이 그어진다.
+3. 위쪽에 '완료 3/5'처럼 진행률과 막대를 보여 준다.
+[만드는 방식]
+- HTML, CSS, JavaScript를 한 파일에 담아 줘.
+- 새로고침해도 목록이 남도록 이 브라우저에 저장해 줘.
+- 글씨는 크게, 색은 하늘색 계열로.</pre></div>
+<div class="two">
+<div class="prompt"><div class="ph"><span>② 수정 · 디자인 한 번</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>완료한 할 일은 목록 맨 아래로 내려가고 흐린 회색으로 보이게 바꿔 줘. 다른 기능은 그대로 둬.</pre></div>
+<div class="prompt"><div class="ph"><span>③ 수정 · 기능 한 번</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>할 일 옆에 [삭제] 버튼을 넣어 줘. 누르면 "삭제할까요?"라고 한 번 물어본 뒤 지워 줘. 다른 기능은 그대로 둬.</pre></div>
+</div>
+<h4>미리보기에서 확인</h4>
+<ul class="checks"><li>할 일을 3개 넣고 2개를 체크하면 '완료 2/3'이 되는가?</li><li>새로고침해도 목록이 남는가?</li><li>수정 요청 뒤에 원래 기능이 망가지지 않았는가?</li></ul>
+<label class="donebox"><input type="checkbox"> 생성 → 미리보기 → 수정 2번을 해 봤다</label>
+</div>
+</details>
+</div>
+</div></section>
+
+<!-- ③ 개인 프로젝트 -->
+<section class="band" id="s3"><div class="in">
+<div class="part"><span class="no">③</span><h2>개인 프로젝트 구현</h2><span class="time">00:50–01:30 · 40분</span></div>
+<p>1회기에 쓴 기획서가 이 브라우저에 저장되어 있으면 아래 지시문에 자동으로 들어갑니다. 다른 기기라면 보관한 기획서를 붙여 넣으세요. 1회기 첫 화면을 만든 채팅이 있으면 그 채팅에서 이어 가도 됩니다.</p>
+<div class="labs">
+<details class="lab" id="lab3">
+<summary><span class="num">실습 2</span><span><b>나만의 웹앱 만들기</b><small>핵심 기능을 하나씩 · 40분</small></span><span class="arr"></span></summary>
+<div class="body">
+<ol class="steps">
+<li>아래 지시문을 새 채팅(또는 1회기 채팅)에 붙여 넣습니다.</li>
+<li><b>핵심 기능 1</b>이 미리보기에서 작동하는지 먼저 확인합니다.</li>
+<li>되면 "이제 핵심 기능 2를 더해 줘"처럼 하나씩 늘립니다.</li>
+<li>기능이 하나 될 때마다 코드를 복사해 메모장에 보관합니다. 망가지면 이 코드로 되돌립니다.</li>
+</ol>
+<div class="prompt"><div class="ph"><span>복사 프롬프트 · 내 웹앱 제작 지시문</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre data-tpl>아래 기획서대로 웹앱을 만들어 줘. 나는 코딩을 모르는 입문자야.
+오늘은 핵심 기능 1부터 만들고, 내가 확인하면 다음 기능을 더할 거야.
+
+[서비스 이름] {{t_name}}
+[해결할 문제] {{t_prob}}
+[사용자와 사용 상황] {{t_user}} / {{t_when}}
+[핵심 기능]
+1. {{f1}}
+2. {{f2}}
+3. {{f3}}
+[입력 → 처리 → 출력] {{io_in}} → {{io_proc}} → {{io_out}}
+[사용자 흐름] {{flow}}
+[화면 구성] {{screen}}
+[디자인] {{look}}
+[1회기 피드백에서 고칠 점] {{fb1}} / {{fb2}} / {{fb3}}
+
+[만드는 방식]
+- HTML, CSS, JavaScript를 한 파일에 담은 웹페이지로 만들어 줘.
+- 회원가입, 로그인, 외부 데이터베이스, 외부 API는 쓰지 마.
+- 이름, 연락처 같은 개인정보는 입력받지 마.
+- 휴대폰과 PC에서 모두 보기 좋게, 글씨는 크게.
+- 만든 뒤에 미리보기에서 내가 확인할 점 3가지를 알려 줘.</pre></div>
+<label class="donebox"><input type="checkbox"> 핵심 기능 하나 이상이 미리보기에서 작동한다</label>
+</div>
+</details>
+</div>
+</div></section>
+
+<!-- ④ 디버깅 -->
+<section class="band white" id="s4"><div class="in">
+<div class="part"><span class="no">④</span><h2>기능 개선 및 디버깅</h2><span class="time">01:40–02:20 · 40분</span></div>
+<p>디버깅은 <b>오류 확인 → 수정 프롬프트 → 반복 테스트</b>의 순환입니다. 코드를 읽지 못해도 <b>증상을 정확히 말하면</b> 고칠 수 있습니다. <span class="tag t-src">자료 근거</span> (제공 과정안 3장 2회기)</p>
+<h3><span class="sub">4-1</span>자주 만나는 증상</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>증상</th><th>먼저 확인할 것</th><th>AI에게 이렇게 말하기</th></tr></thead>
+<tbody>
+<tr><td>미리보기가 하얗게 비어 있다</td><td>코드가 끝까지 나왔는지, 오류 메시지가 있는지 (Gemini는 '콘솔 보기')</td><td>"미리보기가 빈 화면이야. 콘솔 오류는 [붙여 넣기]야."</td></tr>
+<tr><td>버튼을 눌러도 반응이 없다</td><td>어떤 버튼, 어느 화면에서인지</td><td>"[결과 보기] 버튼을 눌러도 아무 일이 없어. 결과 화면으로 넘어가야 해."</td></tr>
+<tr><td>계산 결과가 틀린다</td><td>직접 계산한 정답과 비교</td><td>"2, 4, 3을 넣으면 평균 3이어야 하는데 9가 나와."</td></tr>
+<tr><td>새로고침하면 사라진다</td><td>저장 기능을 요청했는지</td><td>"새로고침해도 입력한 내용이 남도록 이 브라우저에 저장해 줘."</td></tr>
+<tr><td>휴대폰에서 겹치거나 잘린다</td><td>화면을 좁혀 보거나 휴대폰으로 열어 보기</td><td>"폭이 좁은 화면에서 버튼이 글자와 겹쳐. 세로로 쌓이게 해 줘."</td></tr>
+<tr><td>고쳤더니 다른 기능이 망가졌다</td><td>보관해 둔 이전 코드</td><td>"방금 수정 뒤 [기능]이 안 돼. 이전 코드를 줄 테니 이번 수정만 다시 해 줘."</td></tr>
+</tbody></table></div>
+<p class="src"><span class="tag t-sug">추론·제안</span> Gemini 캔버스의 콘솔 보기는 Google 도움말 근거입니다. <span class="tag t-src">자료 근거</span></p>
+<div class="labs">
+<details class="lab" id="lab4">
+<summary><span class="num">실습 3</span><span><b>수정 프롬프트로 고치고 다시 테스트하기</b><small>기능 1번 + 디자인 1번 이상 · 35분</small></span><span class="arr"></span></summary>
+<div class="body">
+<div class="prompt"><div class="ph"><span>복사 프롬프트 · 수정 요청 틀</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>[문제] 무엇이 이상한지 한 문장
+[재현 순서] 1. ○○를 입력 → 2. ○○ 버튼 클릭
+[기대 결과] 원래 이렇게 되어야 한다
+[실제 결과] 지금은 이렇게 된다 (오류 메시지가 있으면 그대로)
+
+이 문제만 고쳐 줘. 다른 기능과 디자인은 그대로 두고, 무엇을 바꿨는지 한 줄로 알려 줘.</pre></div>
+<h4>반복 테스트 순서</h4>
+<ol class="steps">
+<li>고친 뒤 <b>방금 문제</b>가 해결되었는지 봅니다.</li>
+<li>처음부터 끝까지 <b>사용자 흐름</b>을 한 번 따라가 봅니다.</li>
+<li>엉뚱한 값(빈칸, 아주 큰 숫자, 글자)을 넣어 봅니다.</li>
+<li>잘 되면 코드를 보관하고 다음 개선으로 넘어갑니다.</li>
+</ol>
+<label class="donebox"><input type="checkbox"> 오류 또는 불편 한 가지를 고치고 다시 테스트했다</label>
+</div>
+</details>
+</div>
+</div></section>
+
+<!-- ⑤ 검증 -->
+<section class="band" id="s5"><div class="in">
+<div class="part"><span class="no">⑤</span><h2>최종 결과물 검증</h2><span class="time">02:20–02:50 · 30분</span></div>
+<p>짝과 웹앱을 바꿔 써 봅니다. 만든 사람은 아무 설명도 하지 않고 지켜보기만 합니다. 네 가지 관점은 제공 과정안 그대로입니다. <span class="tag t-src">자료 근거</span></p>
+<div class="labs">
+<details class="lab" id="lab5">
+<summary><span class="num">실습 4</span><span><b>교차 테스트와 최종 수정</b><small>짝 테스트 15분 + 최종 수정 15분</small></span><span class="arr"></span></summary>
+<div class="body">
+<div class="two">
+<div class="box"><h4>정상 작동</h4><ul class="checks"><li>핵심 기능 2~3개가 모두 된다.</li><li>사용자 흐름을 처음부터 끝까지 갈 수 있다.</li><li>빈칸·이상한 값에도 멈추지 않고 안내가 나온다.</li></ul></div>
+<div class="box"><h4>사용성</h4><ul class="checks"><li>설명 없이도 무엇을 눌러야 할지 안다.</li><li>휴대폰에서 글씨와 버튼이 충분히 크다.</li><li>결과가 무슨 뜻인지 이해된다.</li></ul></div>
+<div class="box"><h4>개인정보 보호</h4><ul class="checks"><li>이름, 연락처, 주민번호 등을 입력받지 않는다.</li><li>입력한 내용이 어디에 저장되는지 화면에 안내한다.</li><li>공유 화면에 다른 사람의 정보가 보이지 않는다.</li></ul></div>
+<div class="box"><h4>공유</h4><ul class="checks"><li>공유 링크를 가진 사람이 무엇을 볼 수 있는지 안다.</li><li>Gemini 캔버스는 공개 링크를 가진 누구나 앱과 관련 데이터를 보고 편집할 수 있다. <span class="tag t-src">자료 근거</span></li><li>Claude 아티팩트는 처음엔 나만 보고, 공유해야 다른 사람이 본다. <span class="tag t-src">자료 근거</span></li></ul></div>
+</div>
+<div class="prompt"><div class="ph"><span>짝 피드백 메모 (복사해 짝에게 보내기)</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>[좋았던 점]
+[막혔던 곳] 어디서, 무엇을 하려다
+[고쳤으면 하는 것 1가지]</pre></div>
+<label class="donebox"><input type="checkbox"> 짝 피드백을 받아 한 가지를 최종 수정했다</label>
+</div>
+</details>
+</div>
+</div></section>
+
+<!-- ⑥ 발표 -->
+<section class="band white" id="s6"><div class="in">
+<div class="part"><span class="no">⑥</span><h2>결과 발표</h2><span class="time">02:50–03:00 · 10분</span></div>
+<p>한 사람당 1분 안팎으로 제작 의도와 활용 방안을 말하고 웹앱을 시연합니다.</p>
+<div class="prompt"><div class="ph"><span>1분 발표 문장 (자동 완성)</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre data-tpl>제가 만든 웹앱은 '{{t_name}}'입니다.
+{{t_user}}이(가) {{t_when}} 쓰는 서비스로, {{t_prob}}
+핵심 기능은 {{f1}}, {{f2}}입니다.
+(시연)
+앞으로 실제로 이렇게 활용하려고 합니다: </pre></div>
+<div class="labs">
+<details class="lab" id="lab6">
+<summary><span class="num">마무리</span><span><b>시연하고 결과물 보관하기</b><small>기획서 · 제작 프롬프트 · 웹앱</small></span><span class="arr"></span></summary>
+<div class="body">
+<ul class="checks">
+<li>최종 코드를 메모장이나 문서에 보관했다. (도구가 바뀌어도 이 코드를 다시 붙여 넣으면 됩니다.)</li>
+<li>공유 링크를 만들었다면 누가 볼 수 있는지 확인했다.</li>
+<li>서비스 기획서와 제작 지시문을 함께 보관했다.</li>
+</ul>
+<label class="donebox"><input type="checkbox"> 시연을 마쳤다</label>
+</div>
+</details>
+</div>
+
+<h3 id="rubric"><span class="sub">평가</span>자기 점검 (100점)</h3>
+<p>제공 과정안 5장의 평가 기준과 배점입니다. 수준별 비율(충분 100%, 보통 60%, 부족 20%)은 자기 점검용으로 강사가 정했습니다. 최종 평가는 강사가 합니다. <span class="tag t-src">자료 근거</span> <span class="tag t-sug">추론·제안</span></p>
+<div class="scroll"><table class="rubric stack">
+<thead><tr><th>평가 역량</th><th>평가 기준</th><th>배점</th><th>내 수준</th></tr></thead>
+<tbody>
+<tr><td>문제 정의</td><td>해결하려는 문제를 명확하게 설명하는가</td><td>20</td><td><select data-w="20" data-b="r1" data-def="" aria-label="문제 정의 수준"><option value="">선택</option><option value="1">충분</option><option value="0.6">보통</option><option value="0.2">부족</option></select></td></tr>
+<tr><td>프롬프트 설계</td><td>필요한 기능과 조건을 구체적으로 지시하는가</td><td>20</td><td><select data-w="20" data-b="r2" data-def="" aria-label="프롬프트 설계 수준"><option value="">선택</option><option value="1">충분</option><option value="0.6">보통</option><option value="0.2">부족</option></select></td></tr>
+<tr><td>서비스 구현</td><td>기획한 핵심 기능이 정상적으로 작동하는가</td><td>30</td><td><select data-w="30" data-b="r3" data-def="" aria-label="서비스 구현 수준"><option value="">선택</option><option value="1">충분</option><option value="0.6">보통</option><option value="0.2">부족</option></select></td></tr>
+<tr><td>검증 및 개선</td><td>오류를 발견하고 수정할 수 있는가</td><td>20</td><td><select data-w="20" data-b="r4" data-def="" aria-label="검증 및 개선 수준"><option value="">선택</option><option value="1">충분</option><option value="0.6">보통</option><option value="0.2">부족</option></select></td></tr>
+<tr><td>실무 활용</td><td>실제 생활이나 업무에 적용할 수 있는가</td><td>10</td><td><select data-w="10" data-b="r5" data-def="" aria-label="실무 활용 수준"><option value="">선택</option><option value="1">충분</option><option value="0.6">보통</option><option value="0.2">부족</option></select></td></tr>
+</tbody></table></div>
+<p>자기 점검 점수: <span class="score" id="score" aria-live="polite">–</span> <span class="src" id="scoreNote"></span></p>
+</div></section>
+
+<section class="band" id="refs"><div class="in">
+<h2>참고 자료</h2>
+<ol class="refs">
+<li>안은경. (2026). <i>바이브 코딩 기초 교육과정(6H): AI로 기획하고 구현하는 바이브 코딩 입문</i> [미간행 과정안]. 커리어캐쳐.</li>
+<li>Google. (n.d.). <i>Create docs, apps &amp; more with Canvas</i>. Gemini Apps Help. Retrieved December 3, 2026, from <a href="https://support.google.com/gemini/answer/16047321">https://support.google.com/gemini/answer/16047321</a></li>
+<li>Anthropic. (n.d.). <i>Share artifacts</i>. Claude Help Center. Retrieved December 3, 2026, from <a href="https://support.claude.com/en/articles/9547008">https://support.claude.com/en/articles/9547008</a></li>
+<li>도구 관련 자료 전체는 <a href="index.html#refs">1회기 참고 자료</a>를 봅니다.</li>
+</ol>
+<p class="foot">커리어캐쳐 안은경 · 서비스 화면과 요금제별 기능은 자주 바뀌므로 운영 1주 전에 다시 확인합니다.</p>
+</div></section>
+
+<script>
+(() => {
+/* 웹 구조 켜고 끄기 시연 */
+const $ = (id) => document.getElementById(id);
+const places = ['제주', '강릉', '여수', '경주', '부산', '전주'];
+let i = 0;
+$('demoBtn').addEventListener('click', () => { if (!$('tJs').checked) return; i = (i + 1) % places.length; $('demoOut').textContent = places[i]; });
+const upd = () => {
+  const h = $('tHtml').checked, c = $('tCss').checked, j = $('tJs').checked;
+  $('demoCard').hidden = !h; $('demoEmpty').hidden = h;
+  $('stage').classList.toggle('css-on', c);
+  $('demoMsg').textContent = !h ? 'HTML을 끄면 보여 줄 내용 자체가 사라집니다.'
+    : !c && !j ? '꾸밈도 동작도 없는, 글자만 있는 문서가 되었습니다.'
+    : !c ? 'CSS를 끄면 내용과 버튼은 그대로지만 꾸밈이 사라집니다. 버튼은 여전히 작동합니다.'
+    : !j ? 'JavaScript를 끄면 모양은 그대로지만 버튼을 눌러도 아무 일이 없습니다.'
+    : '세 가지가 모두 켜져 있습니다. 버튼을 눌러 보세요.';
+};
+['tHtml', 'tCss', 'tJs'].forEach((id) => $(id).addEventListener('change', upd));
+
+/* 자기 점검 점수 */
+const sels = [...document.querySelectorAll('select[data-w]')];
+const score = () => {
+  let t = 0, n = 0;
+  sels.forEach((s) => { if (s.value) { t += Number(s.dataset.w) * Number(s.value); n++; } });
+  $('score').textContent = n ? Math.round(t) + '점' : '–';
+  $('scoreNote').textContent = n && n < sels.length ? '(' + (sels.length - n) + '개 항목 미선택)' : '';
+};
+sels.forEach((s) => s.addEventListener('change', score));
+window.addEventListener('load', score);
+})();
+</script>
+<script src="../travel/app.js?v=20261203s"></script>
+</body>
+</html>

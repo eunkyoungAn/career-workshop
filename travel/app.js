@@ -1,7 +1,7 @@
 /* AI활용 여행콘텐츠 기획실무 교안 사이트 공통 스크립트
    입력 내용은 이 브라우저의 로컬 저장 공간에만 저장하며, 어디로도 전송하지 않습니다. */
 (() => {
-const KEY = 'travel-course-v1';
+const KEY = document.body.dataset.store || 'travel-course-v1';
 const PAGE = document.body.dataset.page || 'p';
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -9,6 +9,30 @@ let store = {};
 try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store = {}; }
 store.v = store.v || {}; store.done = store.done || {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+
+/* 하늘 장식: 비행기·구름 그림을 한 번 정의하고 머리말에 띄웁니다. (꾸밈용, 스크린리더에서 숨김) */
+const defs = document.createElement('div');
+defs.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+  '<symbol id="plane" viewBox="0 0 160 80">' +
+  '<path d="M44 33 L24 6 H40 L64 33Z" fill="#ff5a36" stroke="#12233d" stroke-width="3" stroke-linejoin="round"/>' +
+  '<path d="M22 46 Q22 32 42 32 H118 Q146 32 154 44 Q146 56 120 56 H42 Q22 56 22 46Z" fill="#fff" stroke="#12233d" stroke-width="3"/>' +
+  '<path d="M132 36 Q144 38 150 44 H134Z" fill="#2f9be0"/>' +
+  '<path d="M40 50 H140" stroke="#ff5a36" stroke-width="3" stroke-linecap="round"/>' +
+  '<g fill="#2f9be0"><circle cx="66" cy="42" r="3.6"/><circle cx="80" cy="42" r="3.6"/><circle cx="94" cy="42" r="3.6"/><circle cx="108" cy="42" r="3.6"/><circle cx="122" cy="42" r="3.6"/></g>' +
+  '<path d="M84 48 L62 76 H78 L110 48Z" fill="#cfe9fb" stroke="#12233d" stroke-width="3" stroke-linejoin="round"/>' +
+  '<path d="M34 46 L18 62 H28 L46 48Z" fill="#cfe9fb" stroke="#12233d" stroke-width="2.5" stroke-linejoin="round"/>' +
+  '</symbol>' +
+  '<symbol id="cloud" viewBox="0 0 120 60"><path d="M22 54 a16 16 0 0 1 2-31 a24 24 0 0 1 44-8 a18 18 0 0 1 30 14 a13 13 0 0 1 -2 25z" fill="#fff"/></symbol>' +
+  '</defs></svg>';
+document.body.prepend(defs.firstChild);
+const hero = document.querySelector('.hero');
+if (hero) {
+  const sky = document.createElement('div');
+  sky.className = 'sky'; sky.setAttribute('aria-hidden', 'true');
+  sky.innerHTML = '<svg class="cl k1"><use href="#cloud"/></svg><svg class="cl k2"><use href="#cloud"/></svg><svg class="cl k3"><use href="#cloud"/></svg>' +
+    '<svg class="pl p1"><use href="#plane"/></svg><svg class="pl p2"><use href="#plane"/></svg><svg class="pl p3"><use href="#plane"/></svg>';
+  hero.prepend(sky);
+}
 
 /* 안내 메시지 */
 const toast = document.createElement('div');
@@ -35,7 +59,8 @@ document.addEventListener('click', async (e) => {
 
 /* 입력값 저장과 프롬프트 채우기 */
 const fields = $$('[data-b]');
-const labels = { from: '출발지', dest: '여행지', dates: '날짜·기간', people: '인원·동행자', budget: '전체 예산', purpose: '여행 목적·취향', must: '꼭 하고 싶은 것', avoid: '피하고 싶은 것', cond: '숙소·이동·체력 조건' };
+const labels = { from: '출발지', dest: '여행지', dates: '날짜·기간', people: '인원·동행자', budget: '전체 예산', purpose: '여행 목적·취향', must: '꼭 하고 싶은 것', avoid: '피하고 싶은 것', cond: '숙소·이동·체력 조건',
+  t_area: '분야', t_name: '서비스 이름', t_prob: '해결할 문제', t_user: '사용자', t_when: '사용 상황', f1: '핵심 기능 1', f2: '핵심 기능 2', f3: '핵심 기능 3', io_in: '입력', io_proc: '처리', io_out: '출력', flow: '사용자 흐름', screen: '화면 구성', look: '디자인 느낌', fb1: '고칠 점 1', fb2: '고칠 점 2', fb3: '고칠 점 3' };
 fields.forEach((f) => {
   labels[f.dataset.b] = f.dataset.label || f.closest('label')?.firstChild?.textContent.trim() || f.dataset.b;
   if (store.v[f.dataset.b] == null && f.dataset.def != null) store.v[f.dataset.b] = f.dataset.def;
@@ -78,6 +103,8 @@ function progress() {
 }
 labs.forEach((d) => {
   const id = PAGE + ':' + d.id;
+  const s = d.querySelector('summary');
+  if (s && !s.querySelector('.cb')) { const c = document.createElement('span'); c.className = 'cb'; c.setAttribute('aria-hidden', 'true'); s.prepend(c); }
   const cb = d.querySelector('.donebox input');
   if (store.done[id]) { d.classList.add('done'); if (cb) cb.checked = true; }
   if (cb) cb.addEventListener('change', () => {
