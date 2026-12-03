@@ -69,3 +69,13 @@ GitHub Pages 설정에서 `main` 브랜치의 `/ (root)`를 배포 소스로 지
 - `ai-kids/index.html`: 1회기, 내 자녀에게 맞는 AI 활용 활동 만들기(ADDIE)
 - `ai-kids/session2.html`: 2회기, 아이의 반응으로 다시 만드는 우리 집 AI 활동(디자인 씽킹)
 - 입력 내용은 방문자 브라우저의 로컬 저장 공간에만 저장되며 서버로 전송하지 않습니다.
+
+## AI활용 여행콘텐츠 기획실무 · 바이브코딩 과정 교안 (`travel/`)
+
+커리어캐쳐 2회기(회기당 3시간) 과정의 교안 사이트입니다. 코딩 경험이 없는 성인을 대상으로 하며, 같은 GitHub Pages에서 `/travel/` 경로로 열립니다.
+
+- `travel/index.html`: 과정 설계(대상·시간·학습목표·활동·평가), 실습 방식 두 가지, 1회기(MCP 이해, 프롬프트 복사 실습 6개, 여행 콘텐츠 기획)
+- `travel/session2.html`: 2회기(API와 API 키, Apps Script와 바이브코딩, 여행 플래너 웹앱 만들기·배포, 고치고 늘리기, 나만의 도구 기획)
+- `travel/code/Code.gs.txt`, `travel/code/Index.html.txt`: 2회기 실습용 Apps Script 완성 코드. API 키는 코드에 쓰지 않고 스크립트 속성 `GEMINI_API_KEY`에서 읽습니다.
+- 여행 조건 입력값과 실습 완료 표시는 방문자 브라우저의 로컬 저장 공간에만 저장합니다.
+- Gemini 모델 이름(`MODEL`), 요금·한도, 각 서비스 메뉴 이름은 운영 1주 전에 다시 확인합니다.

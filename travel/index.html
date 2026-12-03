@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI활용 여행콘텐츠 기획실무 · 1회기</title>
+<meta name="description" content="AI활용 여행콘텐츠 기획실무 바이브코딩 과정 1회기: AI 도구와 MCP 이해, 프롬프트 복사 실습으로 여행 계획과 콘텐츠 기획안 만들기">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261203">
+</head>
+<body data-page="s1">
+<nav aria-label="교안 목차"><div class="in">
+<a class="brand" href="index.html">AI 여행콘텐츠 기획실무</a>
+<a href="index.html" aria-current="page">1회기</a>
+<a href="session2.html">2회기</a>
+<a href="#course">과정 설계</a>
+<a href="#p1">1부 MCP</a>
+<a href="#p2">2부 여행 조건</a>
+<a href="#p3">3부 실습</a>
+<a href="#wrap">마무리</a>
+<span id="prog" aria-live="polite"></span>
+</div></nav>
+
+<header class="hero"><div class="in">
+<div class="pass">
+<div class="main">
+<p class="kicker">AI TRAVEL CONTENT · VIBE CODING · 1회기</p>
+<h1>AI와 대화해 여행을 설계하고, 콘텐츠로 만들기</h1>
+<p class="lead">1회기에서는 AI가 외부 서비스와 어떻게 연결되는지(MCP)를 이해합니다. 이어서 준비된 프롬프트를 복사해 여행 브리프, 일정표, 검증 기록, 여행 콘텐츠 기획안을 차례로 만듭니다.</p>
+<div class="meta">
+<div><b>대상</b>코딩 경험이 없는 성인</div>
+<div><b>시간</b>3시간 (휴식 20분 포함)</div>
+<div><b>도구</b>ChatGPT 프로젝트, Gemini</div>
+<div><b>실습 방식</b>프롬프트 복사 → 결과 검토 → 수정 요청</div>
+</div>
+</div>
+<aside class="stub" aria-label="1회기 요약">
+<div><small>SESSION</small><span class="code">TR-01</span></div>
+<div class="out"><small>오늘의 결과물</small>ChatGPT 프로젝트 1개<br>여행 브리프 · 일정표<br>확인 기록 · 콘텐츠 기획안</div>
+<div class="out"><small>다음 회기</small><a href="session2.html">TR-02 바이브코딩으로 여행 플래너 사이트 만들기 →</a></div>
+</aside>
+</div>
+<p class="legend"><span><span class="tag t-src">자료 근거</span> 공식 문서·기관 자료에서 확인한 내용</span><span><span class="tag t-gen">일반 지식</span> 널리 알려진 사실</span><span><span class="tag t-sug">추론·제안</span> 강사의 설계·제안</span><span><span class="chk">확인 필요</span> 운영 전 다시 확인할 것</span></p>
+</div></header>
+
+<!-- 과정 설계 -->
+<section class="band white" id="course"><div class="in">
+<div class="part"><span class="no">COURSE</span><h2>과정 설계: 2회기 × 3시간</h2></div>
+<p>대상, 시간, 학습목표, 활동, 평가를 먼저 정하고 그에 맞춰 교안을 구성했습니다. 기존 강의 자료(2026. 8. 21. ChatGPT 여행 플래닝, 2026. 8. 27. 바이브코딩 여행 플래너)를 바탕으로 MCP, API 키, 실습 방식 설명을 보강했습니다. <span class="tag t-sug">추론·제안</span></p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>구분</th><th>1회기 · TR-01 (이 페이지)</th><th>2회기 · <a href="session2.html">TR-02</a></th></tr></thead>
+<tbody>
+<tr><td>주제</td><td>AI와 대화해 여행을 설계하고 콘텐츠로 만들기</td><td>바이브코딩으로 나만의 AI 여행 플래너 사이트 만들기</td></tr>
+<tr><td>학습목표</td><td>① 일반 채팅·프로젝트·앱(MCP 연결)의 차이를 설명한다.<br>② 여행 조건을 정리해 AI가 임의로 정하지 않게 요청한다.<br>③ AI 결과에서 확인이 필요한 정보를 찾아 실제 정보로 고친다.<br>④ 여행 계획을 블로그·카드뉴스·숏폼 중 하나의 콘텐츠 기획안으로 바꾼다.</td><td>① API와 API 키의 뜻을 설명하고 MCP와 구분한다.<br>② Gemini API 키를 발급해 코드 밖(스크립트 속성)에 안전하게 저장한다.<br>③ Apps Script로 여행 플래너 웹앱을 배포하고 동작을 확인한다.<br>④ 오류와 기능 추가를 AI에게 요청해 고치는 바이브코딩 과정을 경험한다.</td></tr>
+<tr><td>주요 활동</td><td>MCP 연결 예시 살펴보기, 여행 조건 작성, 프롬프트 복사 실습 6개</td><td>API 키 발급, 코드 붙여넣기와 배포, 고치기·늘리기 프롬프트, 나만의 도구 기획</td></tr>
+<tr><td>평가</td><td>결과물 점검표(브리프, '확인 필요' 3개 이상, 실제 정보 반영, 콘텐츠 기획안) + 확인 문제 3개</td><td>웹앱 동작 확인(일정 생성·지도·항공·캘린더), 코드에 API 키가 없는지 점검, 기능 1개 수정, 기획 프롬프트 1개</td></tr>
+</tbody></table></div>
+
+<h3 id="method">실습 방식 두 가지</h3>
+<p>두 회기는 실습하는 방식이 다릅니다. 1회기는 <b>프롬프트 복사형</b>, 2회기는 <b>바이브코딩형</b>입니다. <span class="tag t-sug">추론·제안</span></p>
+<div class="two">
+<div class="box sun">
+<h4>1회기 · 프롬프트 복사형</h4>
+<ol class="steps">
+<li>사이트의 <b>여행 조건</b> 칸에 내 정보를 적습니다. 아래 프롬프트에 자동으로 들어갑니다(주황색 글자).</li>
+<li>프롬프트 상자의 <b>복사</b> 버튼을 누르고 ChatGPT나 Gemini 입력창에 붙여 넣습니다.</li>
+<li>결과를 <b>점검 질문</b>으로 확인합니다. 틀리거나 빠진 것이 있으면 수정 요청 프롬프트를 보냅니다.</li>
+<li>실습을 마치면 <b>완료</b>에 표시합니다. 위쪽에 진행률이 나타납니다.</li>
+</ol>
+<p class="src">결과물: AI와 나눈 대화와 정리된 표·문서. 코드는 다루지 않습니다.</p>
+</div>
+<div class="box sea">
+<h4>2회기 · 바이브코딩형</h4>
+<ol class="steps">
+<li>만들고 싶은 기능을 <b>말로 설명하는 요청문</b>을 AI에 보내 코드를 받습니다. 막히면 사이트의 <b>완성 코드</b>를 복사합니다.</li>
+<li>Apps Script 편집기에 붙여 넣고, API 키를 <b>스크립트 속성</b>에 저장합니다.</li>
+<li>실행하고 배포해 실제 웹사이트 주소를 받습니다.</li>
+<li>오류 메시지나 바꾸고 싶은 점을 다시 AI에게 말해 <b>고치고 늘립니다</b>.</li>
+</ol>
+<p class="src">결과물: 내 구글 계정에서 동작하는 여행 플래너 웹앱 주소. <a href="session2.html">2회기 교안 보기</a></p>
+</div>
+</div>
+</div></section>
+
+<!-- 시간표 -->
+<section class="band" id="plan"><div class="in">
+<div class="part"><span class="no">TR-01</span><h2>1회기 시간표</h2></div>
+<ol class="sched">
+<li><span class="t">00:00–00:15</span><span>오리엔테이션: 사전설문, 오늘의 결과물 미리보기</span><span class="m">15분</span></li>
+<li><span class="t">00:15–00:45</span><span><a href="#p1">1부. AI는 어떻게 바깥 서비스와 연결될까: 채팅·프로젝트·앱, MCP</a></span><span class="m">30분</span></li>
+<li><span class="t">00:45–01:00</span><span><a href="#p2">2부. AI가 정하지 않도록, 여행 조건 먼저 쓰기</a></span><span class="m">15분</span></li>
+<li class="rest"><span class="t">01:00–01:10</span><span>휴식</span><span class="m">10분</span></li>
+<li class="lab"><span class="t">01:10–02:00</span><span><a href="#p3">3부. 실습 1~3: 프로젝트 지침, 여행 브리프, 일정 초안</a></span><span class="m">50분</span></li>
+<li class="rest"><span class="t">02:00–02:10</span><span>휴식</span><span class="m">10분</span></li>
+<li class="lab"><span class="t">02:10–02:45</span><span><a href="#lab4">3부. 실습 4~6: 후보 검증, 완성 패키지, 여행 콘텐츠 기획</a></span><span class="m">35분</span></li>
+<li><span class="t">02:45–03:00</span><span><a href="#wrap">마무리: 최종 점검, 확인 문제, 2회기 준비</a></span><span class="m">15분</span></li>
+</ol>
+</div></section>
+
+<!-- 1부 MCP -->
+<section class="band white" id="p1"><div class="in">
+<div class="part"><span class="no">1부</span><h2>AI는 어떻게 바깥 서비스와 연결될까</h2><span class="time">00:15–00:45 · 30분</span></div>
+
+<h3 style="margin-top:.6em"><span class="sub">1-1</span>같은 AI도 쓰는 방식에 따라 할 수 있는 일이 다릅니다</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>방식</th><th>무엇을 하나</th><th>여행 준비에서</th><th>한계</th></tr></thead>
+<tbody>
+<tr><td>일반 채팅</td><td>질문하고 답을 받습니다.</td><td>아이디어, 일정 초안, 표 정리</td><td>대화가 길어지면 앞의 조건을 놓칩니다. 매번 조건을 다시 설명해야 합니다.</td></tr>
+<tr><td>프로젝트</td><td>지침, 채팅, 파일을 한곳에 모아 같은 맥락에서 이어 갑니다. <span class="tag t-src">자료 근거</span></td><td>예산·여행 속도·출력 형식을 지침으로 고정하고, 확인한 정보를 계속 쌓습니다.</td><td>최신 가격·재고는 알지 못합니다. 직접 확인해야 합니다.</td></tr>
+<tr><td>앱·커넥터<br>(MCP 연결)</td><td>AI가 외부 서비스에 접속해 정보를 조회하거나 작업을 실행합니다.</td><td>숙소·항공 후보 조회, 캘린더 등록, 드라이브 자료 읽기</td><td>연결한 서비스 범위 안에서만 동작합니다. 권한과 개인정보를 확인해야 합니다.</td></tr>
+</tbody></table></div>
+<p class="src">출처: OpenAI Help Center, <a href="https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt">Using Projects in ChatGPT</a>. 메뉴 이름과 사용 가능 범위는 요금제·화면에 따라 다를 수 있습니다. <span class="chk">운영 1주 전 확인 필요</span></p>
+
+<h3><span class="sub">1-2</span>MCP란 무엇인가</h3>
+<div class="two">
+<div>
+<p class="say"><b>MCP(Model Context Protocol)</b>는 AI 애플리케이션을 외부 시스템, 즉 데이터·도구·작업 흐름에 연결하는 <b>오픈소스 표준</b>입니다. <span class="tag t-src">자료 근거</span></p>
+<p>공식 문서는 MCP를 <b>AI 애플리케이션의 USB-C 포트</b>에 비유합니다. USB-C 하나로 여러 기기를 연결하듯, MCP라는 한 가지 방식으로 여러 AI와 여러 서비스를 연결합니다. <span class="tag t-src">자료 근거</span></p>
+<p>여행에 빗대면 <b>여행용 멀티 어댑터</b>입니다. 나라마다 콘센트 모양이 달라도 어댑터 하나면 충전기를 그대로 쓸 수 있습니다. 서비스마다 연결 방법이 달라도 MCP 규칙을 따르면 AI가 같은 방식으로 꺼내 씁니다. <span class="tag t-sug">추론·제안</span></p>
+</div>
+<div class="box">
+<h4>MCP가 나오기까지</h4>
+<ul>
+<li><b>2024. 11. 25.</b> Anthropic이 MCP를 공개했습니다. <span class="tag t-src">자료 근거</span></li>
+<li><b>2025. 10. 6.</b> OpenAI가 ChatGPT 앱과 Apps SDK를 발표했습니다. Apps SDK는 MCP를 기반으로 만들어졌고, Booking.com과 Expedia가 첫 협력사에 포함되었습니다. <span class="tag t-src">자료 근거</span></li>
+<li><b>2025. 12. 9.</b> Anthropic이 MCP를 리눅스 재단 산하 Agentic AI Foundation(AAIF)에 기증했습니다. 이 재단은 Anthropic, Block, OpenAI가 함께 세웠고 Google, Microsoft, AWS 등이 지원합니다. <span class="tag t-src">자료 근거</span></li>
+</ul>
+<p class="src">특정 회사의 기능이 아니라 여러 AI 회사가 함께 쓰는 연결 규칙이라는 점이 중요합니다.</p>
+</div>
+</div>
+
+<h3><span class="sub">1-3</span>MCP를 이루는 세 가지 역할</h3>
+<div class="three">
+<div class="box"><h4>호스트(AI 앱)</h4><p>내가 대화하는 AI 프로그램입니다. 예: ChatGPT, Claude, 일부 코딩 도구. 호스트 안의 <b>MCP 클라이언트</b>가 서버와 연결을 맡습니다.</p></div>
+<div class="box"><h4>MCP 서버</h4><p>외부 서비스가 AI에게 내놓는 창구입니다. 예: 캘린더 서버, 숙소 검색 서버, 드라이브 서버.</p></div>
+<div class="box"><h4>서버가 내놓는 것</h4><p><b>도구(Tools)</b>: AI가 실행하는 기능(검색, 일정 등록)<br><b>리소스(Resources)</b>: AI가 읽는 자료(파일, 기록)<br><b>프롬프트(Prompts)</b>: 미리 만든 작업 틀</p></div>
+</div>
+<p class="src">출처: Model Context Protocol 공식 문서, <a href="https://modelcontextprotocol.io/docs/getting-started/intro">What is the Model Context Protocol (MCP)?</a> <span class="tag t-src">자료 근거</span></p>
+
+<h3><span class="sub">1-4</span>여행 준비에서 보는 MCP 사용 예시</h3>
+<p>예시를 눌러 요청이 어떤 길로 오가는지 확인해 보세요.</p>
+<div class="seg" data-show="MCPX" data-out="mcpOut" role="group" aria-label="MCP 사용 예시">
+<button type="button" data-k="hotel">숙소 찾기</button>
+<button type="button" data-k="cal">일정을 캘린더에</button>
+<button type="button" data-k="drive">자료로 콘텐츠 만들기</button>
+<button type="button" data-k="none">연결이 없을 때</button>
+</div>
+<div class="flow" aria-live="polite">
+<div class="node" id="n1"></div><div class="arrow">→<small>요청</small></div>
+<div class="node hl" id="n2"></div><div class="arrow">→<small>실행</small></div>
+<div class="node" id="n3"></div>
+</div>
+<div class="flowout" id="mcpOut" aria-live="polite"></div>
+
+<h3><span class="sub">1-5</span>MCP 연결을 쓸 때 지킬 것 <span class="tag t-sug">추론·제안</span></h3>
+<div class="two">
+<ul class="checks">
+<li><b>권한 화면을 읽고</b> 연결합니다. 읽기만 하는지, 쓰기·삭제까지 하는지 봅니다.</li>
+<li>예약·결제·발송처럼 <b>되돌리기 어려운 작업은 AI가 확인을 물을 때 직접 판단</b>합니다.</li>
+<li>여권번호, 카드번호 같은 민감 정보는 대화에 넣지 않습니다.</li>
+</ul>
+<ul class="checks">
+<li>연결한 서비스의 웹페이지나 문서 안에 AI를 속이는 문장(프롬프트 인젝션)이 숨어 있을 수 있습니다. OpenAI도 개발자 모드 안내에서 이 위험을 경고합니다. <span class="tag t-src">자료 근거</span></li>
+<li>앱·커넥터 기능은 요금제와 국가에 따라 다릅니다. <span class="chk">수강생 계정에서 사용 가능 여부 확인 필요</span></li>
+</ul>
+</div>
+<p class="src">출처: OpenAI Help Center, <a href="https://help.openai.com/en/articles/12584461">Developer mode and MCP apps in ChatGPT</a></p>
+</div></section>
+
+<!-- 2부 여행 조건 -->
+<section class="band" id="p2"><div class="in">
+<div class="part"><span class="no">2부</span><h2>AI가 정하지 않도록, 여행 조건 먼저 쓰기</h2><span class="time">00:45–01:00 · 15분</span></div>
+<p>조건이 비어 있으면 AI가 빈칸을 그럴듯하게 채웁니다. 무릎이 안 좋은 친구와 가는데 하루 2만 보 일정이 나오는 이유입니다. 아래 칸에 내 여행 조건을 적으면 3부의 프롬프트에 <mark style="background:var(--sunsoft);color:var(--red)">주황색 글자</mark>로 자동으로 들어갑니다. <span class="tag t-sug">추론·제안</span></p>
+<form class="form box" id="brief" onsubmit="return false">
+<label>출발지<input type="text" data-b="from" data-label="출발지" data-def="인천"></label>
+<label>여행지<input type="text" data-b="dest" data-label="여행지" data-def="일본 시즈오카"></label>
+<label>날짜·기간<input type="text" data-b="dates" data-label="날짜·기간" data-def="2027년 4월 8일~11일(3박 4일)"></label>
+<label>인원·동행자<input type="text" data-b="people" data-label="인원·동행자" data-def="40대 부부 2명"></label>
+<label>전체 예산<input type="text" data-b="budget" data-label="전체 예산" data-def="항공·숙박 포함 200만 원"></label>
+<label>여행 목적·취향<input type="text" data-b="purpose" data-label="여행 목적·취향" data-def="힐링, 후지산 전망, 자연 풍경"></label>
+<label>꼭 하고 싶은 것<input type="text" data-b="must" data-label="꼭 하고 싶은 것" data-def="온천 1박, 후지산 보기, 녹차 체험"></label>
+<label>피하고 싶은 것<input type="text" data-b="avoid" data-label="피하고 싶은 것" data-def="무리한 일정, 잦은 숙소 이동, 등산"></label>
+<label class="wide">숙소·이동·체력 조건<input type="text" data-b="cond" data-label="숙소·이동·체력 조건" data-def="대중교통 중심, 역에서 도보 10분 이내 숙소, 하루 걷기 1만 보 이내"></label>
+<div class="wide row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<button type="button" class="btn" data-reset="brief">예시로 되돌리기</button>
+<button type="button" class="btn" data-clear="brief">모두 지우기</button>
+<span class="saved" aria-live="polite"></span>
+</div>
+</form>
+<p class="src">입력한 내용은 이 브라우저에만 저장되며 서버로 보내지 않습니다. 예시는 기존 강의(2026. 8. 21.)의 시즈오카 사례를 날짜만 바꿔 쓴 것입니다.</p>
+</div></section>
+
+<!-- 3부 실습 -->
+<section class="band white" id="p3"><div class="in">
+<div class="part"><span class="no">3부</span><h2>프롬프트 복사 실습</h2><span class="time">01:10–02:45 · 휴식 제외 85분</span></div>
+<p>실습 제목을 누르면 펼쳐집니다. 프롬프트를 복사해 붙여 넣고, 결과를 점검 질문으로 확인한 뒤 <b>완료</b>에 표시하세요.</p>
+
+<div class="labs">
+
+<details class="lab" id="lab1">
+<summary><span class="num">실습 1</span><span><b>여행 전용 프로젝트와 기본 지침 만들기</b><small>ChatGPT · 10분 · 같은 맥락에서 계속 작업할 공간 만들기</small></span><span class="arr"></span></summary>
+<div class="body">
+<ol class="steps">
+<li>ChatGPT 사이드바에서 <b>새 프로젝트</b>를 누릅니다.</li>
+<li>이름을 <code>나의 AI 여행 플래닝</code>으로 정합니다.</li>
+<li>프로젝트 설정의 <b>지침</b> 칸에 아래 내용을 붙여 넣습니다.</li>
+<li>이 프로젝트 안에서 새 채팅을 시작합니다. 이후 실습은 모두 이 채팅에서 합니다.</li>
+</ol>
+<div class="prompt"><div class="ph"><span>프로젝트 지침</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>당신은 나의 AI 여행 계획 파트너입니다.
+1. 확인되지 않은 가격·운영시간·예약 가능 여부는 추정하지 말고 '확인 필요'로 표시하세요.
+2. 일정은 이동·식사·휴식을 포함해 표로 작성하세요.
+3. 내가 직접 확인해 알려 준 정보를 가장 먼저 반영하세요.
+4. 내가 주지 않은 조건은 임의로 만들지 말고, 일정·비용에 영향을 주는 것만 질문하세요.
+5. 출처가 있는 정보는 출처 이름을 함께 적으세요.
+6. 결과는 한국어로, 표 → 핵심 요약 3줄 → 확인할 것 순서로 정리하세요.</pre></div>
+<p class="src">메뉴 이름은 계정과 화면에 따라 다를 수 있습니다. 프로젝트를 쓸 수 없는 계정이면 새 채팅 첫 메시지로 지침을 보내고 같은 채팅에서 이어 갑니다.</p>
+<label class="donebox"><input type="checkbox"> 프로젝트 이름과 지침이 저장되었다</label>
+</div>
+</details>
+
+<details class="lab" id="lab2">
+<summary><span class="num">실습 2</span><span><b>여행 조건을 '여행 브리프'로 정리하기</b><small>ChatGPT · 15분 · 2부에서 쓴 조건이 자동으로 들어갑니다</small></span><span class="arr"></span></summary>
+<div class="body">
+<div class="prompt"><div class="ph"><span>복사 프롬프트 · 여행 브리프</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre data-tpl>아래 내용을 '여행 브리프' 표로 정리해 줘.
+빠진 조건 가운데 일정·비용에 영향을 주는 항목만 질문해 줘.
+내가 주지 않은 정보는 임의로 만들지 마.
+
+[나의 여행 조건]
+- 출발지/여행지: {{from}} → {{dest}}
+- 날짜·기간: {{dates}}
+- 인원·동행자: {{people}}
+- 전체 예산: {{budget}}
+- 여행 목적·취향: {{purpose}}
+- 꼭 하고 싶은 것: {{must}}
+- 피하고 싶은 것: {{avoid}}
+- 숙소·이동·체력 조건: {{cond}}</pre></div>
+<h4>점검 질문</h4>
+<ul class="checks"><li>날짜와 인원이 맞는가?</li><li>예산이 내가 쓴 금액 그대로인가?</li><li>취향과 꼭 할 것이 빠짐없이 들어갔는가?</li><li>AI가 임의로 더한 내용은 없는가?</li></ul>
+<h4>마음에 들지 않으면 이렇게 고칩니다</h4>
+<div class="prompt"><div class="ph"><span>수정 요청 예시</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>여행 브리프 중 숙소 선호를 수정해 줘. 저렴한 숙소보다 역에서 도보 10분 이내인 숙소를 우선하고 싶어. 나머지 조건은 그대로 둬.</pre></div>
+<label class="donebox"><input type="checkbox"> 여행 브리프 표를 확인하고 필요한 곳을 고쳤다</label>
+</div>
+</details>
+
+<details class="lab" id="lab3">
+<summary><span class="num">실습 3</span><span><b>'검토할 수 있는' 일정 초안 받기</b><small>ChatGPT · 20분 · 장소 나열이 아니라 시간·이동·비용·확인 상태가 보이는 표</small></span><span class="arr"></span></summary>
+<div class="body">
+<div class="prompt"><div class="ph"><span>복사 프롬프트 · 일정 초안</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre data-tpl>위 여행 브리프를 기준으로 {{dates}} 일자별 일정 초안을 작성해 줘.
+각 행에 시간, 장소·활동, 이동 방법, 예상 이동시간, 예상 비용, 확인할 정보를 넣어 줘.
+식사·휴식·체크인 시간과 비가 올 때의 대안도 넣어 줘.
+{{cond}} 조건을 지켰는지 마지막에 한 줄로 점검해 줘.
+확실하지 않은 내용은 '확인 필요'로 표시해 줘.</pre></div>
+<div class="scroll"><table class="stack"><thead><tr><th>일정표에 꼭 보여야 할 것</th><th>왜 필요한가</th></tr></thead><tbody>
+<tr><td>시간</td><td>언제 움직이는지 보여야 무리한 일정을 찾을 수 있습니다.</td></tr>
+<tr><td>이동</td><td>어떻게, 얼마나 걸리는지 보여야 체력 조건을 지켰는지 판단합니다.</td></tr>
+<tr><td>비용</td><td>확정 금액인지 예상 금액인지 구분해야 예산을 관리합니다.</td></tr>
+<tr><td>확인</td><td>무엇을 다시 확인할지 적혀 있어야 다음 실습에서 검증합니다.</td></tr>
+</tbody></table></div>
+<label class="donebox"><input type="checkbox"> 이동·식사·휴식이 들어간 일정표와 '확인 필요' 항목 3개 이상을 받았다</label>
+</div>
+</details>
+
+<details class="lab" id="lab4">
+<summary><span class="num">실습 4</span><span><b>Gemini로 실제 후보 찾고, 확인한 정보로 일정 고치기</b><small>Gemini → ChatGPT · 15분 · 후보 탐색은 AI, 예약과 최종 판단은 나</small></span><span class="arr"></span></summary>
+<div class="body">
+<p>Gemini는 Google 항공편·호텔 정보를 찾아 줄 수 있지만, 직접 예약·변경·체크인을 하지는 않습니다. <span class="tag t-src">자료 근거</span> <span class="src">(<a href="https://support.google.com/gemini/answer/16622256">Gemini 앱 도움말</a>)</span></p>
+<h4>① Gemini에서 후보 찾기</h4>
+<div class="prompt"><div class="ph"><span>복사 프롬프트 · Gemini 후보 탐색</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre data-tpl>{{from}}에서 {{dest}}로 가는 {{dates}} 왕복 항공편과 숙소 후보를 찾아 줘. 인원은 {{people}}이야.
+항공은 출도착 시간·수하물·경유·총비용으로,
+숙소는 총 숙박비·위치·취소 조건으로 비교해 줘.
+숙소 조건: {{cond}}
+예약 가능한 링크와 정보를 확인한 시점도 표시해 줘.</pre></div>
+<p>결과가 나오면 <code>각 순위별로 매칭하고, 표로 정리해서 보여 줘</code>라고 한 번 더 요청해 비교하기 쉽게 만듭니다.</p>
+<h4>② 링크를 열어 직접 확인하기</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>확인할 것</th></tr></thead><tbody>
+<tr><td>가격</td><td>세금·수수료를 포함한 최종 결제 금액</td></tr>
+<tr><td>시간</td><td>출도착 시간, 체크인·영업시간</td></tr>
+<tr><td>조건</td><td>수하물, 취소·환불 규정</td></tr>
+<tr><td>동선</td><td>Google 지도에서 이동시간·환승</td></tr>
+<tr><td>예약</td><td>지금 선택할 수 있는지</td></tr>
+</tbody></table></div>
+<h4>③ 확인한 정보를 ChatGPT 프로젝트에 다시 넣기</h4>
+<div class="prompt"><div class="ph"><span>복사 프롬프트 · 검증 후 수정</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>[여기에 내가 확인한 항공·숙소 정보를 붙여 넣기]
+
+위 정보는 내가 실제 화면에서 확인한 내용이야.
+기존 추정값을 이 정보로 바꾸고, 공항·숙소 이동시간과 체크인 시간을 반영해 일정을 다시 작성해 줘.
+바뀐 부분은 변경 전·후와 이유를 표로 알려 줘.</pre></div>
+<h4>점검 질문</h4>
+<ul class="checks"><li>총예산 안에 들어오는가?</li><li>동선이 줄었는가?</li><li>휴식 시간이 확보되었는가?</li><li>꼭 하고 싶은 일정이 그대로 있는가?</li></ul>
+<label class="donebox"><input type="checkbox"> 직접 확인한 정보로 일정을 고쳤다</label>
+</div>
+</details>
+
+<details class="lab" id="lab5">
+<summary><span class="num">실습 5</span><span><b>완성 패키지: 예산표·체크리스트·현지 표현·동선표</b><small>ChatGPT · 10분 · 네 가지 중 두 가지를 골라 실습</small></span><span class="arr"></span></summary>
+<div class="body">
+<p>같은 프로젝트 안이라 여행 조건과 확정 후보를 다시 설명하지 않아도 됩니다.</p>
+<div class="two">
+<div class="prompt"><div class="ph"><span>예산표</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>지금까지 확인한 정보로 여행 예산표를 만들어 줘.
+항공, 숙박, 식비, 관광·체험, 현지 교통, 기타, 예비비(전체의 10%)로 나눠 줘.
+확정 비용과 예상 비용을 구분하고, 총액과 1인당 비용을 계산해 줘.</pre></div>
+<div class="prompt"><div class="ph"><span>체크리스트</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>여행 조건과 계절을 반영해 준비물과 할 일 체크리스트를 만들어 줘.
+예약 전, 출발 1주 전, 출발 전날, 출발·귀국 당일로 나눠 줘.</pre></div>
+<div class="prompt"><div class="ph"><span>현지 표현</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre data-tpl>{{dest}} 여행에서 자주 쓸 표현을 식당 주문, 길·대중교통 묻기, 숙소 이용, 쇼핑·결제 상황별로 3개씩 정리해 줘.
+한국어, 현지어, 한국어 발음, 쓰는 상황을 표로 작성하고, 꼭 외우면 좋은 표현 3개를 따로 골라 줘.</pre></div>
+<div class="prompt"><div class="ph"><span>동선표</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>최종 일정의 둘째 날 동선을 표로 정리해 줘.
+출발 장소, 교통수단, 환승 여부, 예상 소요시간, 예상 요금, 하차 장소, 돌아오는 마지막 교통편 확인 방법을 넣어 줘.
+실시간 운행 정보는 Google 지도나 교통기관 공식 안내에서 다시 확인해야 한다고 표시해 줘.</pre></div>
+</div>
+<p class="src">번역 결과는 다른 번역 도구로 거꾸로 번역해 뜻이 맞는지 한 번 더 확인합니다.</p>
+<label class="donebox"><input type="checkbox"> 두 가지 이상 완성했다</label>
+</div>
+</details>
+
+<details class="lab" id="lab6">
+<summary><span class="num">실습 6</span><span><b>여행 계획을 콘텐츠 기획안으로 바꾸기</b><small>ChatGPT · 10분 · 블로그·카드뉴스·숏폼 중 하나</small></span><span class="arr"></span></summary>
+<div class="body">
+<p>여행 계획은 그대로 콘텐츠의 뼈대가 됩니다. 일정표는 목차가 되고, '확인 필요' 항목은 독자에게 줄 실용 정보가 됩니다. <span class="tag t-sug">추론·제안</span></p>
+<div class="three">
+<div class="prompt"><div class="ph"><span>블로그 글 기획</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre data-tpl>이 프로젝트의 최종 일정으로 '{{people}}의 {{dest}} 여행' 블로그 글 기획안을 만들어 줘.
+1) 검색에 쓸 제목 후보 3개
+2) 소제목 목차
+3) 소제목마다 넣을 실용 정보와 사진 아이디어
+4) 독자가 직접 확인해야 할 정보 목록
+가격·운영시간은 '작성일 기준, 방문 전 확인'으로 표시해 줘.</pre></div>
+<div class="prompt"><div class="ph"><span>카드뉴스 기획</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre data-tpl>이 프로젝트의 최종 일정으로 {{dest}} 여행 카드뉴스 6장 문안을 만들어 줘.
+표지 1장, 일자별 핵심 3장, 예산 요약 1장, 준비 체크 1장으로 구성해 줘.
+장마다 제목 15자 이내, 본문 40자 이내, 넣을 이미지 설명을 표로 정리해 줘.</pre></div>
+<div class="prompt"><div class="ph"><span>숏폼 영상 대본</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre data-tpl>이 프로젝트의 최종 일정으로 {{dest}} 여행 60초 숏폼 대본을 만들어 줘.
+처음 3초 훅, 장면 6개, 마지막 행동 유도 문장으로 나누고,
+장면마다 화면 구성, 자막, 내레이션, 길이(초)를 표로 정리해 줘.</pre></div>
+</div>
+<div class="warn"><b>주의</b> 콘텐츠에 쓰는 사진은 직접 찍은 것이나 이용 조건을 확인한 것만 씁니다. 사람이 나오는 사진은 동의를 받습니다. AI가 쓴 가격·운영시간은 게시 전 공식 정보와 대조합니다. <span class="tag t-sug">추론·제안</span></div>
+<label class="donebox"><input type="checkbox"> 콘텐츠 기획안 1개를 완성했다</label>
+</div>
+</details>
+
+<details class="lab" id="lab7">
+<summary><span class="num">더 해보기</span><span><b>여행 중 문제가 생기면?</b><small>시간이 남거나 과제로 · 세 가지 상황 중 하나</small></span><span class="arr"></span></summary>
+<div class="body">
+<div class="three">
+<div class="prompt"><div class="ph"><span>비가 온다</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>셋째 날 비 예보가 있어. 기존 예약은 그대로 두고, 야외 일정 2개를 동선이 가까운 실내 일정으로 바꿔 줘. 바꾼 이유도 알려 줘.</pre></div>
+<div class="prompt"><div class="ph"><span>예산이 넘쳤다</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>예산을 넘었어. 꼭 하고 싶은 일정은 지키면서 지출을 15% 줄이는 방법을 줄일 순서대로 표로 보여 줘.</pre></div>
+<div class="prompt"><div class="ph"><span>알레르기가 있다</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre data-tpl>나는 갑각류 알레르기가 있어. {{dest}} 식당 직원에게 보여 줄 현지어 설명문을 써 주고, 한국어 뜻과 다시 번역한 문장도 함께 보여 줘.</pre></div>
+</div>
+<p class="src">피드백 기준: 원래 조건을 유지했는가, 실제 정보와 충돌하지 않는가, 바꾼 이유를 설명했는가, 최종 선택은 내가 했는가.</p>
+<label class="donebox"><input type="checkbox"> 한 가지 상황의 대안을 만들었다</label>
+</div>
+</details>
+
+</div>
+</div></section>
+
+<!-- 마무리 -->
+<section class="band" id="wrap"><div class="in">
+<div class="part"><span class="no">마무리</span><h2>내 프로젝트만 보고 실제 여행을 준비할 수 있나요?</h2><span class="time">02:45–03:00 · 15분</span></div>
+<div class="two">
+<div class="box">
+<h3 style="margin-top:0">결과물 점검표</h3>
+<ul class="checks">
+<li><b>여행 브리프</b>: 조건과 우선순위가 보인다.</li>
+<li><b>최종 일정표</b>: 이동·식사·휴식이 들어 있다.</li>
+<li><b>실제 후보</b>: 가격·시간·조건을 직접 확인했다.</li>
+<li><b>예산표</b>: 확정·예상·예비비가 나뉘어 있다.</li>
+<li><b>체크리스트·현지 표현</b>: 준비 시점과 필수 표현이 있다.</li>
+<li><b>콘텐츠 기획안</b>: 블로그·카드뉴스·숏폼 중 하나가 있다.</li>
+</ul>
+<p class="src">마지막으로 프로젝트에서 '확인 필요' 항목을 모두 찾아 표시하세요.</p>
+</div>
+<div>
+<h3 style="margin-top:0">확인 문제</h3>
+<div class="quiz">
+<div class="qa" data-ans="1" data-why="가격·좌석·운영시간은 계속 바뀌고, AI는 예약을 확정해 주지 않습니다. 링크를 열어 최종 금액과 조건을 직접 확인합니다.">
+<p><b>Q1.</b> AI가 찾아 준 항공·숙소 정보를 가장 먼저 확인해야 하는 이유는?</p>
+<div class="opts"><button type="button">AI는 늘 틀리기 때문에</button><button type="button">가격·예약 가능 여부는 변하고, AI가 예약을 확정해 주지 않기 때문에</button><button type="button">Gemini보다 ChatGPT가 정확하기 때문에</button></div><p class="fb" aria-live="polite"></p></div>
+<div class="qa" data-ans="2" data-why="MCP는 AI 앱과 외부 서비스를 잇는 공통 연결 규칙입니다. 특정 AI 모델이나 특정 회사의 앱 이름이 아닙니다.">
+<p><b>Q2.</b> MCP를 가장 바르게 설명한 것은?</p>
+<div class="opts"><button type="button">Anthropic이 만든 새 AI 모델</button><button type="button">여행 예약 전용 앱</button><button type="button">AI 앱을 외부 데이터·도구에 연결하는 공통 표준</button></div><p class="fb" aria-live="polite"></p></div>
+<div class="qa" data-ans="0" data-why="프로젝트는 지침과 대화, 파일을 한곳에 모아 같은 맥락을 이어 줍니다. 조건을 매번 다시 설명하지 않아도 됩니다.">
+<p><b>Q3.</b> 여행 준비를 '프로젝트'에서 하면 좋은 점은?</p>
+<div class="opts"><button type="button">조건과 확인한 정보가 쌓여 매번 다시 설명하지 않아도 된다</button><button type="button">최신 항공권 가격을 자동으로 알려 준다</button><button type="button">예약까지 대신 해 준다</button></div><p class="fb" aria-live="polite"></p></div>
+</div>
+</div>
+</div>
+
+<h3>2회기 준비물</h3>
+<div class="note"><b>꼭 챙겨 오세요</b> PC(크롬 브라우저 권장), 개인 구글 계정(Gmail)과 비밀번호. 회사·학교 계정은 관리자 설정 때문에 Apps Script나 Google AI Studio가 막혀 있을 수 있어 개인 계정을 권장합니다. <span class="tag t-gen">일반 지식</span></div>
+<p><a class="btn sun" href="session2.html" style="display:inline-block;text-decoration:none;padding:10px 18px">2회기 교안으로 이동 →</a></p>
+</div></section>
+
+<section class="band white" id="refs"><div class="in">
+<h2>참고 자료</h2>
+<ol class="refs">
+<li>Anthropic. (2024, November 25). <i>Introducing the Model Context Protocol</i>. <a href="https://www.anthropic.com/news/model-context-protocol">https://www.anthropic.com/news/model-context-protocol</a></li>
+<li>Anthropic. (2025, December 9). <i>Donating the Model Context Protocol and establishing the Agentic AI Foundation</i>. <a href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation">https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation</a></li>
+<li>Model Context Protocol. (n.d.). <i>What is the Model Context Protocol (MCP)?</i> Retrieved December 3, 2026, from <a href="https://modelcontextprotocol.io/docs/getting-started/intro">https://modelcontextprotocol.io/docs/getting-started/intro</a></li>
+<li>OpenAI. (2025, October 6). <i>Introducing apps in ChatGPT and the new Apps SDK</i>. <a href="https://openai.com/index/introducing-apps-in-chatgpt/">https://openai.com/index/introducing-apps-in-chatgpt/</a></li>
+<li>OpenAI. (n.d.). <i>Developer mode and MCP apps in ChatGPT</i>. OpenAI Help Center. Retrieved December 3, 2026, from <a href="https://help.openai.com/en/articles/12584461">https://help.openai.com/en/articles/12584461</a></li>
+<li>OpenAI. (n.d.). <i>Using projects in ChatGPT</i>. OpenAI Help Center. <a href="https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt">https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt</a></li>
+<li>Google. (n.d.). <i>Gemini 앱 도움말: 항공편·호텔 정보 찾기</i>. <a href="https://support.google.com/gemini/answer/16622256">https://support.google.com/gemini/answer/16622256</a> <span class="chk">문서 제목 확인 필요</span></li>
+</ol>
+<p class="foot">커리어캐쳐 안은경 · 기존 강의 자료(2026. 8. 21., 8. 27.)를 바탕으로 재구성했습니다. 서비스 화면과 요금제별 기능은 자주 바뀌므로 운영 1주 전에 다시 확인합니다.</p>
+</div></section>
+
+<script>
+window.MCPX = {
+ hotel: {
+  nodes: {n1: '<b>ChatGPT</b><small>호스트 · 대화하는 AI 앱</small>', n2: '<b>Booking.com 앱</b><small>MCP 기반 Apps SDK로 만든 연결</small>', n3: '<b>Booking.com</b><small>숙소 검색 서비스</small>'},
+  html: '<b>내 요청</b> "파리에서 11/21~11/24, 성인 2명, 주차 가능한 호텔 찾아 줘"<ol><li>ChatGPT가 연결된 Booking.com 앱의 검색 <b>도구</b>를 고릅니다.</li><li>앱이 Booking.com에서 조건에 맞는 호텔을 조회합니다.</li><li>사진·가격·편의시설이 대화창 안에 카드로 나타납니다. 예약은 Booking.com에서 내가 확정합니다.</li></ol><p class="src">OpenAI 발표(2025. 10. 6.)의 시연 사례입니다. 국가·언어에 따라 사용할 수 없을 수 있습니다. <span class="tag t-src">자료 근거</span> <span class="chk">한국 계정 사용 가능 여부 확인 필요</span></p>'
+ },
+ cal: {
+  nodes: {n1: '<b>Claude 등 AI 앱</b><small>호스트</small>', n2: '<b>캘린더 커넥터</b><small>MCP 서버</small>', n3: '<b>Google 캘린더</b><small>내 일정</small>'},
+  html: '<b>내 요청</b> "확정한 여행 일정을 내 캘린더에 날짜별로 넣어 줘"<ol><li>AI가 캘린더 서버의 일정 만들기 <b>도구</b>를 고릅니다.</li><li>쓰기 작업이므로 AI가 등록 전에 내용을 보여 주고 확인을 묻습니다.</li><li>확인하면 캘린더에 일정이 생깁니다.</li></ol><p class="src">Claude·ChatGPT 모두 Google 캘린더 연결을 제공하지만 요금제와 지역별로 범위가 다릅니다. <span class="tag t-gen">일반 지식</span> <span class="chk">수강생 계정에서 확인 필요</span> 2회기에는 같은 기능을 Apps Script로 직접 만듭니다.</p>'
+ },
+ drive: {
+  nodes: {n1: '<b>AI 앱</b><small>호스트</small>', n2: '<b>드라이브 커넥터</b><small>MCP 서버 · 리소스 제공</small>', n3: '<b>Google 드라이브</b><small>여행 메모·사진 목록</small>'},
+  html: '<b>내 요청</b> "드라이브의 \'시즈오카 답사 메모\' 문서로 블로그 글 목차를 만들어 줘"<ol><li>AI가 드라이브 서버에서 문서를 <b>리소스</b>로 읽어 옵니다.</li><li>읽은 내용을 바탕으로 목차와 초안을 씁니다.</li><li>내가 확인하고 고쳐서 게시합니다.</li></ol><p class="src">파일을 일일이 복사해 붙여 넣지 않아도 된다는 점이 핵심입니다. 공유하면 안 되는 문서가 같은 폴더에 있지 않은지 먼저 봅니다. <span class="tag t-sug">추론·제안</span></p>'
+ },
+ none: {
+  nodes: {n1: '<b>일반 채팅</b><small>연결 없음</small>', n2: '<b>학습한 지식만</b><small>외부 조회 없음</small>', n3: '<b>그럴듯한 답</b><small>최신이 아닐 수 있음</small>'},
+  html: '<b>내 요청</b> "다음 달 시즈오카 료칸 가격 알려 줘"<ol><li>연결된 서비스가 없으면 AI는 학습한 지식으로만 답합니다.</li><li>가격·재고처럼 계속 바뀌는 정보는 틀리거나 오래되었을 수 있습니다.</li><li>그래서 1회기 실습은 <b>"확인 필요"로 표시하게 하고 직접 확인하는 방식</b>으로 진행합니다.</li></ol><p class="src">일부 AI는 웹 검색 기능을 따로 갖고 있어 결과가 다를 수 있습니다. <span class="tag t-gen">일반 지식</span></p>'
+ }
+};
+</script>
+<script src="app.js?v=20261203"></script>
+</body>
+</html>

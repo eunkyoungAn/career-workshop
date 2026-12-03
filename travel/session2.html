@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI활용 여행콘텐츠 기획실무 · 2회기</title>
+<meta name="description" content="AI활용 여행콘텐츠 기획실무 바이브코딩 과정 2회기: API와 API 키 이해, Apps Script로 AI 여행 플래너 웹앱 만들기">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261203">
+</head>
+<body data-page="s2">
+<nav aria-label="교안 목차"><div class="in">
+<a class="brand" href="index.html">AI 여행콘텐츠 기획실무</a>
+<a href="index.html">1회기</a>
+<a href="session2.html" aria-current="page">2회기</a>
+<a href="#p1">1부 API 키</a>
+<a href="#p2">2부 바이브코딩</a>
+<a href="#p3">3부 만들기</a>
+<a href="#p4">4부 고치기</a>
+<a href="#wrap">마무리</a>
+<span id="prog" aria-live="polite"></span>
+</div></nav>
+
+<header class="hero"><div class="in">
+<div class="pass">
+<div class="main">
+<p class="kicker">AI TRAVEL CONTENT · VIBE CODING · 2회기</p>
+<h1>바이브코딩으로 나만의 AI 여행 플래너 사이트 만들기</h1>
+<p class="lead">말로 설명하고, AI가 만든 코드를 실행하고, 결과를 보며 다시 고칩니다. Gemini API 키를 안전하게 연결해 여행지와 날짜를 넣으면 일정을 만들고, 지도와 항공권 검색을 열고, 구글 캘린더에 저장하는 웹앱을 완성합니다.</p>
+<div class="meta">
+<div><b>대상</b>코딩 경험이 없는 성인</div>
+<div><b>시간</b>3시간 (휴식 20분 포함)</div>
+<div><b>도구</b>Google Apps Script, Google AI Studio, Gemini·ChatGPT</div>
+<div><b>실습 방식</b>바이브코딩: 요청문 → 코드 → 실행 → 고치기</div>
+</div>
+</div>
+<aside class="stub" aria-label="2회기 요약">
+<div><small>SESSION</small><span class="code">TR-02</span></div>
+<div class="out"><small>오늘의 결과물</small>내 구글 계정에서 동작하는<br>AI 여행 플래너 웹앱 주소<br>+ 나만의 도구 기획 요청문</div>
+<div class="out"><small>준비물</small>PC, 개인 구글 계정</div>
+</aside>
+</div>
+<p class="legend"><span><span class="tag t-src">자료 근거</span> 공식 문서·기관 자료에서 확인한 내용</span><span><span class="tag t-gen">일반 지식</span> 널리 알려진 사실</span><span><span class="tag t-sug">추론·제안</span> 강사의 설계·제안</span><span><span class="chk">확인 필요</span> 운영 전 다시 확인할 것</span></p>
+</div></header>
+
+<section class="band white" id="plan"><div class="in">
+<div class="part"><span class="no">TR-02</span><h2>2회기 시간표와 평가</h2></div>
+<div class="two">
+<ol class="sched">
+<li><span class="t">00:00–00:15</span><span>1회기 돌아보기, 오늘 만들 웹앱 미리보기</span><span class="m">15분</span></li>
+<li><span class="t">00:15–00:45</span><span><a href="#p1">1부. API와 API 키: 내 앱이 AI를 부르는 방법</a></span><span class="m">30분</span></li>
+<li><span class="t">00:45–01:00</span><span><a href="#p2">2부. 바이브코딩과 Apps Script, 실습 방식 고르기</a></span><span class="m">15분</span></li>
+<li class="rest"><span class="t">01:00–01:10</span><span>휴식</span><span class="m">10분</span></li>
+<li class="lab"><span class="t">01:10–02:00</span><span><a href="#p3">3부. 실습 1~5: 키 발급부터 배포·동작 확인까지</a></span><span class="m">50분</span></li>
+<li class="rest"><span class="t">02:00–02:10</span><span>휴식</span><span class="m">10분</span></li>
+<li class="lab"><span class="t">02:10–02:45</span><span><a href="#p4">4부. 실습 6~7: 바이브코딩으로 고치고 늘리기, 나만의 도구 기획</a></span><span class="m">35분</span></li>
+<li><span class="t">02:45–03:00</span><span><a href="#wrap">마무리: 점검, 확인 문제, 키·배포 정리</a></span><span class="m">15분</span></li>
+</ol>
+<div class="box">
+<h3 style="margin-top:0">학습목표</h3>
+<ol><li>API와 API 키의 뜻을 설명하고 MCP와 구분한다.</li><li>Gemini API 키를 발급해 코드 밖(스크립트 속성)에 저장한다.</li><li>Apps Script로 여행 플래너 웹앱을 배포하고 동작을 확인한다.</li><li>오류와 기능 추가를 AI에게 요청해 고치는 바이브코딩을 경험한다.</li></ol>
+<h3>평가</h3>
+<ul class="checks"><li>웹앱에서 일정 생성·지도·항공 검색·캘린더 저장이 된다.</li><li>Code.gs와 Index.html 어디에도 API 키가 적혀 있지 않다.</li><li>바이브코딩으로 기능 1개를 고치거나 더했다.</li><li>나만의 도구 기획 요청문 1개를 만들었다.</li></ul>
+</div>
+</div>
+</div></section>
+
+<!-- 1부 API -->
+<section class="band" id="p1"><div class="in">
+<div class="part"><span class="no">1부</span><h2>API와 API 키: 내 앱이 AI를 부르는 방법</h2><span class="time">00:15–00:45 · 30분</span></div>
+
+<h3 style="margin-top:.6em"><span class="sub">1-1</span>API는 프로그램끼리 쓰는 '주문 창구'입니다</h3>
+<div class="two">
+<div>
+<p class="say"><b>API(Application Programming Interface)</b>는 한 프로그램이 다른 프로그램의 기능을 정해진 형식으로 요청하고 결과를 받는 창구입니다. <span class="tag t-gen">일반 지식</span></p>
+<p>호텔 프런트를 떠올려 보세요. 손님은 주방에 직접 들어가지 않고 프런트에 정해진 방식으로 룸서비스를 주문합니다. 프런트가 주방에 전하고 음식을 객실로 보내 줍니다. 오늘 만들 웹앱이 손님이고, <b>Gemini API</b>가 프런트, Gemini 모델이 주방입니다. <span class="tag t-sug">추론·제안</span></p>
+</div>
+<div class="box sea">
+<h4>오늘 웹앱이 Gemini를 부르는 순서</h4>
+<ol class="steps">
+<li>웹앱이 여행 조건을 요청문으로 만듭니다.</li>
+<li>Gemini API 주소로 요청문과 <b>API 키</b>를 함께 보냅니다.</li>
+<li>Google이 키를 확인하고 사용량을 기록합니다.</li>
+<li>Gemini가 만든 일정이 웹앱으로 돌아옵니다.</li>
+</ol>
+</div>
+</div>
+
+<h3><span class="sub">1-2</span>API 키는 '내 이름으로 청구되는 객실 카드키'입니다</h3>
+<div class="two">
+<div>
+<p><b>API 키</b>는 "이 요청은 누가 보냈는가"를 확인하는 긴 문자열입니다. Gemini API 키는 Google Cloud 프로젝트에 연결되어 있고, 사용량과 한도도 그 프로젝트 기준으로 계산됩니다. <span class="tag t-src">자료 근거</span></p>
+<p>카드키를 주운 사람도 내 방 문을 열고 룸서비스를 시킬 수 있습니다. 청구서는 내 방으로 옵니다. API 키가 새어 나가면 다른 사람이 <b>내 한도와 요금으로</b> AI를 쓸 수 있습니다. <span class="tag t-sug">추론·제안</span></p>
+</div>
+<div class="warn">
+<b>Google이 안내하는 키 관리 원칙</b> <span class="tag t-src">자료 근거</span>
+<ul class="checks">
+<li>키 보안은 사용자 책임입니다.</li>
+<li>Git 같은 버전 관리 시스템이나 공개 문서에 올리지 않습니다.</li>
+<li>브라우저·모바일 앱에서 직접 부르지 말고 <b>서버 쪽</b>에서 호출합니다.</li>
+<li>키에 사용 범위 제한을 걸고, 새어 나갔다면 새 키로 바꿉니다.</li>
+</ul>
+<p class="src">출처: Google AI for Developers, <a href="https://ai.google.dev/gemini-api/docs/api-key">Using Gemini API keys</a></p>
+</div>
+</div>
+
+<h3><span class="sub">1-3</span>무료로 써도 되나요?</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>항목</th><th>무료 등급</th><th>유료 등급</th></tr></thead>
+<tbody>
+<tr><td>사용 한도</td><td>테스트용으로 낮게 정해져 있습니다. 모델마다 다릅니다.</td><td>결제 계정을 연결하면 더 높아집니다.</td></tr>
+<tr><td>입력·응답 데이터</td><td><b>Google 제품 개선에 쓰일 수 있습니다.</b></td><td>제품 개선에 쓰지 않습니다.</td></tr>
+<tr><td>한도 계산</td><td colspan="2">키가 아니라 프로젝트 단위로 계산합니다. 하루 요청 한도는 태평양 시간 자정에 초기화됩니다.</td></tr>
+</tbody></table></div>
+<p class="src">출처: Google AI for Developers, <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API pricing</a>, <a href="https://ai.google.dev/gemini-api/docs/rate-limits">Rate limits</a> <span class="tag t-src">자료 근거</span> 모델별 분당·일일 한도 수치와 요금은 자주 바뀌므로 표에 적지 않았습니다. <span class="chk">운영 1주 전 확인 필요</span></p>
+<div class="note"><b>수업 규칙</b> 무료 등급에서는 이름, 연락처, 여권번호 같은 개인정보를 요청문에 넣지 않습니다. 여행지·날짜·취향 정도만 넣습니다. <span class="tag t-sug">추론·제안</span></div>
+
+<h3><span class="sub">1-4</span>MCP와 API 키는 무엇이 다른가요?</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>구분</th><th>MCP 연결 (1회기)</th><th>API 키로 직접 호출 (오늘)</th></tr></thead>
+<tbody>
+<tr><td>누가 연결하나</td><td>AI 앱(ChatGPT, Claude 등)이 외부 서비스에 연결합니다.</td><td>내가 만든 프로그램이 AI에 연결합니다.</td></tr>
+<tr><td>방향</td><td>AI → 서비스. AI가 도구를 골라 씁니다.</td><td>내 앱 → AI. 내 코드가 정한 때에 AI를 부릅니다.</td></tr>
+<tr><td>열쇠</td><td>보통 로그인과 권한 동의 화면으로 연결합니다.</td><td>API 키를 내가 직접 보관합니다.</td></tr>
+<tr><td>여행 예시</td><td>ChatGPT에서 숙소 앱으로 호텔 검색</td><td>내 웹앱 버튼을 누르면 Gemini가 일정 생성</td></tr>
+<tr><td>장점</td><td>코딩 없이 바로 씁니다.</td><td>화면과 기능을 내 마음대로 정합니다.</td></tr>
+</tbody></table></div>
+<p class="src">두 방식은 함께 쓰이기도 합니다. MCP 서버를 만드는 개발자는 서버 안에서 서비스의 API 키를 씁니다. <span class="tag t-gen">일반 지식</span></p>
+
+<h3><span class="sub">1-5</span>안전한 행동일까요?</h3>
+<div class="quiz">
+<div class="qa" data-ans="1" data-why="카톡방·메신저에 올린 글은 복사·전달되어 통제할 수 없습니다. 키는 본인 화면에서 바로 스크립트 속성에 넣습니다."><p>단체 카톡방에 내 API 키를 올려 강사에게 확인해 달라고 한다.</p><div class="opts"><button type="button">안전</button><button type="button">위험</button></div><p class="fb" aria-live="polite"></p></div>
+<div class="qa" data-ans="0" data-why="스크립트 속성은 코드 밖에 저장되어 코드를 복사·공유해도 키가 따라가지 않고, 웹앱 방문자의 브라우저로도 보내지지 않습니다."><p>Apps Script의 '스크립트 속성'에 키를 저장하고 코드에서는 이름(GEMINI_API_KEY)으로 꺼내 쓴다.</p><div class="opts"><button type="button">안전</button><button type="button">위험</button></div><p class="fb" aria-live="polite"></p></div>
+<div class="qa" data-ans="1" data-why="화면 파일(HTML)은 방문자 브라우저로 그대로 전달됩니다. 페이지 소스를 열면 누구나 키를 볼 수 있습니다."><p>Index.html 안의 자바스크립트에 키를 적어 화면에서 Gemini를 바로 부른다.</p><div class="opts"><button type="button">안전</button><button type="button">위험</button></div><p class="fb" aria-live="polite"></p></div>
+<div class="qa" data-ans="0" data-why="키가 노출되었다고 의심되면 Google AI Studio에서 그 키를 삭제하고 새 키를 만들어 스크립트 속성 값만 바꾸면 됩니다."><p>실수로 화면 공유에 키가 보였다. AI Studio에서 키를 삭제하고 새 키를 만든다.</p><div class="opts"><button type="button">안전</button><button type="button">위험</button></div><p class="fb" aria-live="polite"></p></div>
+</div>
+</div></section>
+
+<!-- 2부 바이브코딩 -->
+<section class="band white" id="p2"><div class="in">
+<div class="part"><span class="no">2부</span><h2>바이브코딩과 Apps Script</h2><span class="time">00:45–01:00 · 15분</span></div>
+<div class="two">
+<div>
+<h3 style="margin-top:.6em"><span class="sub">2-1</span>바이브코딩이란</h3>
+<p class="say">코드를 한 줄씩 직접 짜는 대신, <b>원하는 것을 말로 설명하고 AI가 만든 코드를 실행해 보며 고쳐 가는 방식</b>입니다.</p>
+<p>이 말은 Andrej Karpathy가 2025년 2월 X(옛 트위터) 게시물에서 처음 썼습니다. <span class="tag t-gen">일반 지식</span></p>
+<p>코드를 몰라도 시작할 수 있지만 <b>확인은 사람의 몫</b>입니다. 키가 코드에 들어가지 않았는지, 권한 화면이 무엇을 요구하는지, 결과가 맞는지는 내가 봅니다. <span class="tag t-sug">추론·제안</span></p>
+</div>
+<div>
+<h3 style="margin-top:.6em"><span class="sub">2-2</span>Google Apps Script</h3>
+<ul class="checks">
+<li>Google 서비스의 반복 업무를 자동화하는 도구입니다.</li>
+<li>프로그램을 설치하지 않고 브라우저에서 코드를 씁니다.</li>
+<li>코드는 Drive에 저장되고 Google 서버에서 실행됩니다.</li>
+<li>캘린더, 드라이브, Gmail, 시트, 지도 같은 서비스와 연결되고, 웹앱으로 배포할 수 있습니다.</li>
+</ul>
+<p class="src">출처: Google for Developers, <a href="https://developers.google.com/apps-script">Apps Script</a>, <a href="https://developers.google.com/apps-script/guides/web">Web Apps</a> <span class="tag t-src">자료 근거</span></p>
+</div>
+</div>
+
+<h3><span class="sub">2-3</span>오늘 만들 웹앱의 구조</h3>
+<div class="flow">
+<div class="node"><b>Index.html</b><small>화면 · 방문자 브라우저에서 동작<br>입력칸, 결과 표, 지도·항공 버튼</small></div>
+<div class="arrow">⇄<small>google.script.run</small></div>
+<div class="node hl"><b>Code.gs</b><small>Google 서버에서 동작<br>스크립트 속성에서 키를 꺼내 Gemini 호출<br>캐시, 캘린더 등록</small></div>
+<div class="arrow">→<small>API 키와 함께 요청</small></div>
+<div class="node"><b>Gemini API · Google 캘린더</b><small>일정 생성, 날짜별 일정 저장</small></div>
+</div>
+<p>API 키는 <b>Code.gs 쪽, 그것도 코드 밖의 스크립트 속성</b>에만 있습니다. 방문자 브라우저로 가는 Index.html에는 키가 없습니다. 1-2에서 본 "서버 쪽에서 호출" 원칙을 지키는 구조입니다. <span class="tag t-sug">추론·제안</span></p>
+
+<h3><span class="sub">2-4</span>오늘의 실습 방식 고르기</h3>
+<div class="two">
+<div class="box sea"><h4>길 A · 바이브코딩으로 코드 받기</h4><p>실습 2의 <b>요청문</b>을 Gemini나 ChatGPT에 붙여 넣어 코드를 받습니다. AI마다 결과가 달라 오류가 날 수 있습니다. 오류를 고치는 과정 자체가 연습입니다.</p></div>
+<div class="box sun"><h4>길 B · 완성 코드 복사하기</h4><p>강사가 검토한 <b>완성 코드</b>를 복사합니다. 시간 안에 반드시 동작하는 웹앱을 만들 수 있습니다.</p></div>
+</div>
+<p class="note"><b>권장 진행</b> 코딩 경험이 없는 분은 3부를 <b>길 B</b>로 먼저 완성하고, 4부에서 바이브코딩으로 고치고 늘립니다. 시간이 넉넉하거나 경험이 있으면 처음부터 길 A로 도전합니다. <span class="tag t-sug">추론·제안</span></p>
+</div></section>
+
+<!-- 3부 실습 -->
+<section class="band" id="p3"><div class="in">
+<div class="part"><span class="no">3부</span><h2>AI 여행 플래너 만들기</h2><span class="time">01:10–02:00 · 50분</span></div>
+<p>순서대로 진행합니다. 실습 제목을 누르면 펼쳐지고, 끝나면 <b>완료</b>에 표시합니다. 화면의 메뉴 이름은 바뀔 수 있으니 비슷한 이름을 찾아 누르세요.</p>
+<div class="labs">
+
+<details class="lab" id="lab1">
+<summary><span class="num">실습 1</span><span><b>Gemini API 키 만들기</b><small>Google AI Studio · 8분</small></span><span class="arr"></span></summary>
+<div class="body">
+<ol class="steps">
+<li><a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a>에 개인 구글 계정으로 로그인합니다. 처음이면 약관 동의 화면이 나옵니다.</li>
+<li>왼쪽 메뉴(또는 대시보드)에서 <b>API 키</b>(Get API key)를 누릅니다.</li>
+<li><b>API 키 만들기</b>를 누릅니다. 프로젝트를 고르라고 하면 기본 프로젝트를 고르거나 새로 만듭니다.</li>
+<li>만들어진 키 옆의 복사 버튼을 누릅니다. <b>어디에도 붙여 넣지 말고</b> 실습 3으로 갑니다.</li>
+</ol>
+<div class="warn"><b>막히면</b> "키를 만들 권한이 없습니다"가 나오면 회사·학교 계정일 가능성이 큽니다. 개인 Gmail 계정으로 다시 로그인합니다. <span class="tag t-src">자료 근거</span> (<a href="https://ai.google.dev/gemini-api/docs/api-key">Using Gemini API keys</a>)</div>
+<label class="donebox"><input type="checkbox"> API 키를 만들고 복사했다</label>
+</div>
+</details>
+
+<details class="lab" id="lab2">
+<summary><span class="num">실습 2</span><span><b>Apps Script 프로젝트 만들고 코드 넣기</b><small>Apps Script · 12분 · 길 A 또는 길 B</small></span><span class="arr"></span></summary>
+<div class="body">
+<ol class="steps">
+<li><a href="https://script.google.com/" target="_blank" rel="noopener">script.google.com</a>에서 <b>새 프로젝트</b>를 누릅니다.</li>
+<li>위쪽의 '제목 없는 프로젝트'를 눌러 이름을 <code>AI 여행 플래너</code>로 바꿉니다.</li>
+<li><code>Code.gs</code>의 기존 내용을 모두 지우고 아래 Code.gs 코드를 붙여 넣습니다.</li>
+<li>파일 옆 <b>+</b> → <b>HTML</b>을 누르고 이름을 <code>Index</code>로 적습니다(.html은 자동으로 붙습니다). 내용을 지우고 Index.html 코드를 붙여 넣습니다.</li>
+<li><b>저장</b>(Ctrl+S, Mac은 ⌘+S)을 누릅니다.</li>
+</ol>
+
+<h4>길 A · 바이브코딩 요청문</h4>
+<p>Gemini나 ChatGPT에 붙여 넣고, 받은 코드를 위 순서대로 넣습니다. 여행 조건 칸은 비워 두고 시작해도 됩니다.</p>
+<div class="prompt"><div class="ph"><span>복사 프롬프트 · 여행 플래너 코드 만들기</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>Google Apps Script로 'AI 여행 플래너' 웹앱을 만들고 싶어. 나는 코딩을 처음 해.
+
+[파일]
+- Code.gs: 서버 코드
+- Index.html: 화면
+
+[기능]
+1. 화면에서 출발지, 여행지, 출발일, 도착일, 인원, 예산, 여행 테마를 입력한다.
+2. [AI 일정 만들기]를 누르면 Code.gs가 Gemini API(generateContent)를 불러 날짜별 일정을 JSON으로 받는다. 각 일정에는 시간, 장소, 할 일, 이동, 예상 비용, 확인할 것을 넣고, 확실하지 않은 정보는 '확인 필요'로 표시하게 한다.
+3. 결과를 날짜별 표로 보여 주고, 장소마다 Google 지도 검색 링크를 단다.
+4. [구글 항공권 검색] 버튼은 출발지·여행지·날짜로 Google Flights 검색 창을 새 탭으로 연다.
+5. [구글 캘린더에 저장] 버튼은 날짜마다 종일 일정을 만든다.
+6. 같은 조건의 결과는 CacheService로 6시간 저장한다.
+
+[꼭 지킬 것]
+- API 키는 코드에 쓰지 말고 PropertiesService 스크립트 속성 GEMINI_API_KEY에서 읽어.
+- Gemini 호출은 Code.gs에서만 하고 Index.html에는 키를 두지 마.
+- 모델 이름은 MODEL 상수 하나로 관리해.
+- 오류가 나면 화면에 이유를 한국어로 보여 줘.
+- 휴대폰에서도 보기 좋게 만들어 줘.
+
+두 파일의 전체 코드를 각각 따로 보여 주고, 붙여 넣는 순서와 배포 방법을 초보자용으로 설명해 줘.</pre></div>
+
+<h4>길 B · 완성 코드</h4>
+<div class="prompt code" data-src="code/Code.gs.txt"><div class="ph"><span>Code.gs</span><span><a class="btn" href="code/Code.gs.txt" download="Code.gs" style="text-decoration:none;display:inline-flex;align-items:center">파일로 받기</a> <button type="button" class="btn" data-copy>복사</button></span></div><pre>불러오는 중…</pre></div>
+<div class="prompt code" data-src="code/Index.html.txt"><div class="ph"><span>Index.html</span><span><a class="btn" href="code/Index.html.txt" download="Index.html" style="text-decoration:none;display:inline-flex;align-items:center">파일로 받기</a> <button type="button" class="btn" data-copy>복사</button></span></div><pre>불러오는 중…</pre></div>
+<p class="src">Code.gs 맨 위의 <code>MODEL</code>은 Gemini 모델 이름입니다. 모델은 자주 바뀌므로 <a href="https://ai.google.dev/gemini-api/docs/models">Gemini 모델 목록</a>에서 현재 이름을 확인합니다. <span class="chk">운영 1주 전 확인 필요</span></p>
+<label class="donebox"><input type="checkbox"> Code.gs와 Index.html을 넣고 저장했다</label>
+</div>
+</details>
+
+<details class="lab" id="lab3">
+<summary><span class="num">실습 3</span><span><b>API 키를 스크립트 속성에 저장하고 연결 확인하기</b><small>Apps Script · 10분 · 권한 승인 포함</small></span><span class="arr"></span></summary>
+<div class="body">
+<h4>① 키 저장</h4>
+<ol class="steps">
+<li>왼쪽의 톱니바퀴 <b>프로젝트 설정</b>을 누릅니다.</li>
+<li>맨 아래 <b>스크립트 속성</b> → <b>스크립트 속성 추가</b>를 누릅니다.</li>
+<li>속성에 <code>GEMINI_API_KEY</code>, 값에 실습 1에서 복사한 키를 붙여 넣고 <b>스크립트 속성 저장</b>을 누릅니다.</li>
+</ol>
+<p class="src">출처: Google for Developers, <a href="https://developers.google.com/apps-script/guides/properties">Properties Service</a> <span class="tag t-src">자료 근거</span></p>
+<h4>② 연결 확인과 권한 승인</h4>
+<ol class="steps">
+<li>왼쪽 <b>편집기</b>(&lt;&gt;)로 돌아가 Code.gs를 엽니다.</li>
+<li>위쪽 함수 목록에서 <code>testConnection</code>을 고르고 <b>실행</b>을 누릅니다.</li>
+<li><b>권한 검토</b> → 내 계정 선택. "Google에서 확인하지 않은 앱" 화면이 나오면 <b>고급</b> → <b>AI 여행 플래너(으)로 이동</b> → <b>허용</b>을 누릅니다.</li>
+<li>아래 <b>실행 로그</b>에 <code>연결 성공</code>이 나오면 준비가 끝났습니다.</li>
+</ol>
+<div class="warn"><b>왜 경고가 나오나요?</b> 내가 방금 만든 앱은 Google의 심사를 받지 않았기 때문입니다. 권한 화면에는 이 앱이 하려는 일(외부 서비스 연결, 캘린더 관리)이 나옵니다. <b>내가 넣은 코드일 때만</b> 허용합니다. 다른 사람이 보낸 스크립트는 코드를 확인하기 전에 허용하지 않습니다. <span class="tag t-sug">추론·제안</span></div>
+<h4>실행 로그에 오류가 나오면</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>메시지</th><th>뜻</th><th>해결</th></tr></thead><tbody>
+<tr><td>API 키가 없습니다</td><td>스크립트 속성을 찾지 못함</td><td>속성 이름이 <code>GEMINI_API_KEY</code>와 글자 하나까지 같은지 봅니다.</td></tr>
+<tr><td>요청 실패(400) 또는 (403)</td><td>키가 틀렸거나 막힘</td><td>키를 다시 복사해 값만 바꿉니다. 앞뒤 공백을 지웁니다.</td></tr>
+<tr><td>요청 실패(404)</td><td>모델 이름이 없음</td><td><code>MODEL</code>을 모델 목록의 현재 이름으로 바꿉니다.</td></tr>
+<tr><td>요청 실패(429)</td><td>사용 한도 초과</td><td>1~2분 뒤 다시 시도합니다. 수업 중에는 같은 버튼을 연달아 누르지 않습니다.</td></tr>
+</tbody></table></div>
+<p class="src">HTTP 상태 코드의 일반적인 뜻을 정리했습니다. 실제 원인은 오류 메시지 본문에서 확인합니다. <span class="tag t-gen">일반 지식</span></p>
+<label class="donebox"><input type="checkbox"> 실행 로그에서 '연결 성공'을 확인했다</label>
+</div>
+</details>
+
+<details class="lab" id="lab4">
+<summary><span class="num">실습 4</span><span><b>웹앱으로 배포하기</b><small>Apps Script · 8분 · 내 웹앱 주소 받기</small></span><span class="arr"></span></summary>
+<div class="body">
+<ol class="steps">
+<li>오른쪽 위 <b>배포</b> → <b>새 배포</b>를 누릅니다.</li>
+<li>유형 선택 옆 톱니바퀴 → <b>웹 앱</b>을 고릅니다.</li>
+<li>설명에 <code>1차</code>, 실행 사용자는 <b>나</b>, 액세스 권한이 있는 사용자는 <b>나만</b>으로 정합니다.</li>
+<li><b>배포</b>를 누르고 나오는 <b>웹 앱 URL</b>을 복사해 새 탭에서 엽니다.</li>
+</ol>
+<div class="warn"><b>액세스 권한을 '모든 사용자'로 바꾸면</b> 주소를 아는 누구나 내 API 한도를 쓰고, 실행 사용자가 '나'이므로 <b>내 캘린더</b>에 일정이 생깁니다. 수업에서는 '나만'으로 두고, 발표할 때는 화면 공유로 보여 줍니다. <span class="tag t-sug">추론·제안</span></div>
+<div class="note"><b>코드를 고친 뒤에는</b> 배포 → <b>배포 관리</b> → 연필(수정) → 버전에서 <b>새 버전</b> → 배포를 눌러야 웹앱 주소에 반영됩니다. 빠르게 확인할 때는 배포 → <b>배포 테스트</b>의 주소(/dev로 끝남)를 쓰면 저장한 최신 코드가 바로 보입니다. <span class="tag t-src">자료 근거</span> (<a href="https://developers.google.com/apps-script/guides/web">Web Apps</a>)</div>
+<label class="donebox"><input type="checkbox"> 웹 앱 URL을 열었다</label>
+</div>
+</details>
+
+<details class="lab" id="lab5">
+<summary><span class="num">실습 5</span><span><b>동작 확인하기</b><small>내 웹앱 · 12분 · 1회기 여행 조건으로 테스트</small></span><span class="arr"></span></summary>
+<div class="body">
+<p>1회기에 쓴 여행 조건을 넣어 봅니다. 아래는 이 브라우저에 저장된 조건입니다.</p>
+<div class="prompt"><div class="ph"><span>내 여행 조건 (1회기 입력값)</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre data-tpl>출발지: {{from}}
+여행지: {{dest}}
+날짜: {{dates}}
+인원: {{people}}
+예산: {{budget}}
+테마와 스타일: {{purpose}} / 꼭: {{must}} / 피할 것: {{avoid}} / {{cond}}</pre></div>
+<div class="scroll"><table class="stack"><thead><tr><th>확인할 것</th><th>이렇게 되면 성공</th></tr></thead><tbody>
+<tr><td>AI 일정 만들기</td><td>10~30초 뒤 날짜별 표가 나오고 '확인할 것' 칸이 채워진다.</td></tr>
+<tr><td>지도에서 보기</td><td>장소마다 링크를 누르면 Google 지도 검색 결과가 열린다.</td></tr>
+<tr><td>구글 항공권 검색</td><td>출발지·여행지·날짜가 들어간 Google Flights 검색이 새 탭에서 열린다.</td></tr>
+<tr><td>구글 캘린더에 저장</td><td>"○개 일정을 저장했습니다"가 나오고 내 캘린더의 여행 날짜에 종일 일정이 생긴다.</td></tr>
+<tr><td>같은 조건 다시 만들기</td><td>저장된 결과가 바로 나온다(캐시).</td></tr>
+</tbody></table></div>
+<p class="src">지도 링크는 Google 지도 URL 형식(<a href="https://developers.google.com/maps/documentation/urls/get-started">Maps URLs</a>)을 따릅니다. <span class="tag t-src">자료 근거</span> 항공권 검색은 Google Flights 검색창에 문장을 넘기는 방식이라 결과 화면이 바뀔 수 있습니다. <span class="chk">운영 전 확인 필요</span></p>
+<div class="warn"><b>AI 일정은 초안입니다.</b> 1회기처럼 '확인 필요' 항목은 공식 정보로 확인합니다. 캘린더에 저장한 일정도 확인 뒤에 고칩니다.</div>
+<label class="donebox"><input type="checkbox"> 네 가지 기능이 모두 동작했다</label>
+</div>
+</details>
+</div>
+</div></section>
+
+<!-- 4부 바이브코딩 -->
+<section class="band white" id="p4"><div class="in">
+<div class="part"><span class="no">4부</span><h2>바이브코딩으로 고치고 늘리기</h2><span class="time">02:10–02:45 · 35분</span></div>
+<div class="box">
+<h3 style="margin-top:0">바이브코딩 규칙 다섯 가지 <span class="tag t-sug">추론·제안</span></h3>
+<ol>
+<li><b>한 번에 한 가지</b>만 요청합니다. 여러 기능을 한꺼번에 바꾸면 어디서 고장 났는지 모릅니다.</li>
+<li>고치기 전에 지금 코드를 메모장에 복사해 둡니다. 안 되면 되돌립니다.</li>
+<li>AI에게 <b>현재 코드 전체</b>를 함께 주고, <b>바뀐 파일 전체</b>를 다시 받습니다.</li>
+<li>"API 키는 스크립트 속성에서 읽는 방식을 유지해"를 매번 붙입니다.</li>
+<li>저장 → 배포 테스트 주소로 확인 → 잘 되면 새 버전으로 배포합니다.</li>
+</ol>
+</div>
+<div class="labs">
+
+<details class="lab" id="lab6">
+<summary><span class="num">실습 6</span><span><b>오류 고치기와 기능 하나 더하기</b><small>Gemini·ChatGPT + Apps Script · 20분</small></span><span class="arr"></span></summary>
+<div class="body">
+<h4>오류가 났을 때</h4>
+<div class="prompt"><div class="ph"><span>복사 프롬프트 · 오류 고치기</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>Google Apps Script 웹앱에서 오류가 났어. 나는 코딩 초보야.
+
+[내가 한 일]
+(예: AI 일정 만들기 버튼을 눌렀다)
+
+[나온 오류 메시지 그대로]
+(여기에 붙여 넣기)
+
+[기대한 결과]
+(예: 날짜별 일정 표가 나와야 한다)
+
+[현재 Code.gs]
+(전체 붙여 넣기)
+
+[현재 Index.html]
+(전체 붙여 넣기)
+
+원인을 쉬운 말로 설명하고, 고친 파일 전체를 다시 보여 줘.
+API 키는 스크립트 속성 GEMINI_API_KEY에서 읽는 방식을 유지해.</pre></div>
+
+<h4>기능 하나 더하기 (하나를 고르세요)</h4>
+<div class="three">
+<div class="prompt"><div class="ph"><span>예산 합계 표시</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>아래 여행 플래너에 기능을 하나 더해 줘.
+일정 결과 맨 위에 날짜별 예상 비용 합계와 전체 합계를 표로 보여 줘.
+Gemini에게 각 일정의 예상 비용을 숫자(원) 칸으로도 받도록 JSON 형식을 바꿔 줘.
+바뀐 파일 전체를 보여 주고, API 키는 스크립트 속성에서 읽는 방식을 유지해.
+
+[현재 Code.gs]
+(붙여 넣기)
+[현재 Index.html]
+(붙여 넣기)</pre></div>
+<div class="prompt"><div class="ph"><span>구글 문서로 저장</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>아래 여행 플래너에 [구글 문서로 저장] 버튼을 더해 줘.
+누르면 DocumentApp으로 새 문서를 만들고, 제목·요약·날짜별 일정 표·준비 팁을 넣은 뒤 문서 링크를 화면에 보여 줘.
+바뀐 파일 전체를 보여 주고, API 키는 스크립트 속성에서 읽는 방식을 유지해.
+
+[현재 Code.gs]
+(붙여 넣기)
+[현재 Index.html]
+(붙여 넣기)</pre></div>
+<div class="prompt"><div class="ph"><span>여행 콘텐츠 초안 버튼</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre>아래 여행 플래너에 [블로그 초안 만들기] 버튼을 더해 줘.
+누르면 지금 일정으로 Gemini에게 블로그 제목 후보 3개, 소제목 목차, 소제목별 본문 초안을 요청해 화면 아래에 보여 줘.
+가격·운영시간은 '방문 전 확인'으로 표시하게 하고, [복사] 버튼도 달아 줘.
+바뀐 파일 전체를 보여 주고, API 키는 스크립트 속성에서 읽는 방식을 유지해.
+
+[현재 Code.gs]
+(붙여 넣기)
+[현재 Index.html]
+(붙여 넣기)</pre></div>
+</div>
+<p class="src">새 기능이 다른 Google 서비스(예: 문서)를 쓰면 실행할 때 권한 승인 화면이 다시 나옵니다. 실습 3과 같은 방법으로 확인하고 허용합니다.</p>
+<label class="donebox"><input type="checkbox"> 기능 하나를 고치거나 더해 동작을 확인했다</label>
+</div>
+</details>
+
+<details class="lab" id="lab7">
+<summary><span class="num">실습 7</span><span><b>나만의 문제를 푸는 도구 기획하기</b><small>15분 · 질문에 답하면 바이브코딩 요청문이 만들어집니다</small></span><span class="arr"></span></summary>
+<div class="body">
+<p>여행 플래너를 만든 방법은 다른 문제에도 그대로 쓸 수 있습니다. 평소 겪는 문제 하나를 골라 아래 칸을 채우세요. 오른쪽 요청문에 자동으로 들어갑니다.</p>
+<div class="two">
+<form class="form box" id="vibe" onsubmit="return false" style="grid-template-columns:1fr">
+<label>내가 평소에 겪는 문제<textarea data-b="vp" data-label="내가 겪는 문제" data-def="여행 사진과 메모가 흩어져 있어 블로그 글을 쓸 때마다 다시 정리하느라 시간이 오래 걸린다."></textarea></label>
+<label>누가 쓰나요<input type="text" data-b="vu" data-label="사용자" data-def="나 혼자, 휴대폰과 PC에서"></label>
+<label>무엇을 넣으면<input type="text" data-b="vi" data-label="입력" data-def="여행지, 날짜, 짧은 메모 여러 줄"></label>
+<label>무엇이 나오면 좋겠나요<input type="text" data-b="vo" data-label="결과" data-def="날짜별로 정리된 여행 기록과 블로그 글 목차"></label>
+<label>연결할 Google 서비스<input type="text" data-b="vg" data-label="Google 서비스" data-def="구글 시트에 기록 저장, 구글 문서로 글 초안 만들기"></label>
+<label>꼭 지킬 조건<input type="text" data-b="vr" data-label="조건" data-def="개인정보는 넣지 않는다, 버튼은 3개 이내로 단순하게"></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn" data-reset="vibe">예시로 되돌리기</button><button type="button" class="btn" data-clear="vibe">모두 지우기</button><span class="saved" aria-live="polite"></span></div>
+</form>
+<div class="prompt" style="margin-top:0"><div class="ph"><span>복사 프롬프트 · 나만의 도구 기획</span><button type="button" class="btn" data-copy>복사</button></div>
+<pre data-tpl>Google Apps Script로 나만의 도구를 만들고 싶어. 나는 코딩 초보야.
+
+[해결하고 싶은 문제]
+{{vp}}
+
+[사용자] {{vu}}
+[입력] {{vi}}
+[원하는 결과] {{vo}}
+[연결할 Google 서비스] {{vg}}
+[꼭 지킬 조건] {{vr}}
+
+코드를 쓰기 전에 먼저
+1) 이 도구의 화면 구성과 기능 목록을 표로 정리하고,
+2) 만들기 전에 나에게 꼭 물어봐야 할 질문 3개를 해 줘.
+내가 답하면 Code.gs와 Index.html 전체 코드를 만들어 줘.
+AI API를 쓴다면 API 키는 스크립트 속성에서 읽게 해 줘.</pre></div>
+</div>
+<p class="src">기존 강의(2026. 8. 27.)의 질문 "내가 평소에 겪는 문제는? 해결하고 싶은 문제 한 가지는?"을 요청문으로 이어지게 만들었습니다. 입력 내용은 이 브라우저에만 저장됩니다.</p>
+<label class="donebox"><input type="checkbox"> 나만의 도구 기획 요청문을 AI에 보내 기능 목록을 받았다</label>
+</div>
+</details>
+</div>
+</div></section>
+
+<!-- 마무리 -->
+<section class="band" id="wrap"><div class="in">
+<div class="part"><span class="no">마무리</span><h2>점검하고, 안전하게 정리하기</h2><span class="time">02:45–03:00 · 15분</span></div>
+<div class="two">
+<div class="box">
+<h3 style="margin-top:0">결과물 점검표</h3>
+<ul class="checks">
+<li>웹 앱 URL에서 일정 생성·지도·항공 검색·캘린더 저장이 된다.</li>
+<li>Code.gs와 Index.html에서 Ctrl+F로 내 키의 앞 글자를 검색해도 나오지 않는다.</li>
+<li>웹앱 액세스 권한이 '나만'이다.</li>
+<li>바이브코딩으로 기능 하나를 고치거나 더했다.</li>
+<li>나만의 도구 기획 요청문을 만들었다.</li>
+</ul>
+<h3>수업 후 정리</h3>
+<ul class="checks">
+<li>더 쓰지 않을 키는 Google AI Studio의 API 키 화면에서 삭제합니다.</li>
+<li>공유 PC를 썼다면 구글 계정에서 로그아웃합니다.</li>
+<li>웹앱을 그만 쓸 때는 배포 → 배포 관리에서 배포를 보관합니다.</li>
+</ul>
+</div>
+<div>
+<h3 style="margin-top:0">확인 문제</h3>
+<div class="quiz">
+<div class="qa" data-ans="2" data-why="API 키는 요청한 사람을 확인하고 사용량·요금을 그 사람(프로젝트) 앞으로 기록하는 열쇠입니다.">
+<p><b>Q1.</b> API 키의 역할로 가장 알맞은 것은?</p>
+<div class="opts"><button type="button">AI 답변을 더 정확하게 만든다</button><button type="button">웹앱 디자인을 바꾼다</button><button type="button">누가 요청했는지 확인하고 사용량을 기록한다</button></div><p class="fb" aria-live="polite"></p></div>
+<div class="qa" data-ans="0" data-why="방문자 브라우저로 전달되는 Index.html에 키를 두면 누구나 볼 수 있습니다. 키는 서버 쪽 Code.gs가 스크립트 속성에서 꺼내 씁니다.">
+<p><b>Q2.</b> 오늘 웹앱에서 API 키를 두면 안 되는 곳은?</p>
+<div class="opts"><button type="button">Index.html</button><button type="button">스크립트 속성</button><button type="button">Google AI Studio의 키 목록</button></div><p class="fb" aria-live="polite"></p></div>
+<div class="qa" data-ans="1" data-why="MCP는 AI 앱이 외부 서비스에 연결하는 표준이고, 오늘은 내 앱이 API 키로 AI를 직접 불렀습니다. 방향이 반대입니다.">
+<p><b>Q3.</b> 1회기의 MCP 연결과 오늘의 방식을 바르게 비교한 것은?</p>
+<div class="opts"><button type="button">둘 다 API 키를 강사에게 받아 쓴다</button><button type="button">MCP는 AI 앱이 서비스에 연결하고, 오늘은 내 앱이 키로 AI를 부른다</button><button type="button">MCP는 Google만 쓰는 기술이다</button></div><p class="fb" aria-live="polite"></p></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="band white" id="refs"><div class="in">
+<h2>참고 자료</h2>
+<ol class="refs">
+<li>Google AI for Developers. (n.d.). <i>Using Gemini API keys</i>. Retrieved December 3, 2026, from <a href="https://ai.google.dev/gemini-api/docs/api-key">https://ai.google.dev/gemini-api/docs/api-key</a></li>
+<li>Google AI for Developers. (n.d.). <i>Gemini Developer API pricing</i>. Retrieved December 3, 2026, from <a href="https://ai.google.dev/gemini-api/docs/pricing">https://ai.google.dev/gemini-api/docs/pricing</a></li>
+<li>Google AI for Developers. (n.d.). <i>Rate limits</i>. Retrieved December 3, 2026, from <a href="https://ai.google.dev/gemini-api/docs/rate-limits">https://ai.google.dev/gemini-api/docs/rate-limits</a></li>
+<li>Google AI for Developers. (n.d.). <i>Gemini models</i>. Retrieved December 3, 2026, from <a href="https://ai.google.dev/gemini-api/docs/models">https://ai.google.dev/gemini-api/docs/models</a></li>
+<li>Google for Developers. (n.d.). <i>Web Apps</i>. Apps Script. <a href="https://developers.google.com/apps-script/guides/web">https://developers.google.com/apps-script/guides/web</a></li>
+<li>Google for Developers. (n.d.). <i>Properties Service</i>. Apps Script. <a href="https://developers.google.com/apps-script/guides/properties">https://developers.google.com/apps-script/guides/properties</a></li>
+<li>Google for Developers. (n.d.). <i>Quotas for Google Services</i>. Apps Script. <a href="https://developers.google.com/apps-script/guides/services/quotas">https://developers.google.com/apps-script/guides/services/quotas</a></li>
+<li>Google for Developers. (n.d.). <i>Get started with Maps URLs</i>. <a href="https://developers.google.com/maps/documentation/urls/get-started">https://developers.google.com/maps/documentation/urls/get-started</a></li>
+<li>MCP 관련 자료는 <a href="index.html#refs">1회기 참고 자료</a>를 봅니다.</li>
+</ol>
+<p class="foot">커리어캐쳐 안은경 · 기존 강의 자료(2026. 8. 27. 바이브코딩 여행 플래너)를 바탕으로 재구성했습니다. 실습 코드는 교육용 예시이며, 모델 이름·요금·화면 메뉴는 운영 1주 전에 다시 확인합니다.</p>
+</div></section>
+
+<script src="app.js?v=20261203"></script>
+</body>
+</html>
