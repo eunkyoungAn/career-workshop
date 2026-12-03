@@ -253,3 +253,10 @@ textarea{min-height:76px;resize:vertical}
 .box p:last-child,.note p:last-child{margin-bottom:0}
 .refs-band{padding-block:32px}
 .refs-band h2{font-size:22px}
+
+/* 도구 버전 전환 (ChatGPT 유료 / Gemini 무료) */
+body[data-ver=gpt] [data-v=gem],body[data-ver=gem] [data-v=gpt],body:not([data-ver]) [data-v=gem]{display:none!important}
+.ver{display:inline-flex;flex-wrap:wrap;gap:4px;margin-top:20px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px}
+.ver button{font:inherit;font-size:16px;font-weight:700;min-height:44px;border:0;background:transparent;color:var(--ink);padding:6px 20px;border-radius:999px;cursor:pointer}
+.ver button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ver-note{margin:10px 0 0;font-size:15px;color:var(--ink)}
