@@ -8,13 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261204b">
+<link rel="stylesheet" href="style.css?v=20261204c">
 </head>
 <body data-page="s1">
 <nav aria-label="교안 목차"><div class="in">
 <a class="brand" href="index.html">AI 여행콘텐츠 기획실무</a>
 <a href="index.html" aria-current="page">1회기</a>
 <a href="session2.html">2회기</a>
+<a href="#pre">사전 설문</a>
 <a href="#p1">MCP</a>
 <a href="#p2">여행 조건</a>
 <a href="#p3">실습</a>
@@ -26,7 +27,37 @@
 <p class="kicker">1회기</p>
 <h1>AI와 대화해 여행을 설계하고, 콘텐츠로 만들기</h1>
 <p class="lead">AI가 지도·캘린더 같은 다른 앱과 어떻게 연결되는지 알아보고, 준비된 프롬프트를 복사해 여행 일정과 콘텐츠 기획안을 만듭니다.</p>
+<p><a class="btn sun" href="#pre" style="display:inline-block;text-decoration:none;padding:10px 20px;margin-top:18px">사전 설문부터 시작하기 →</a></p>
 </div></header>
+
+<!-- 사전 설문 -->
+<section class="band white" id="pre"><div class="in">
+<div class="part"><h2>시작 전에: 사전 설문 · 나의 AI 활용도</h2></div>
+<p>오늘 수업을 듣기 전, 지금 내가 어디쯤 있는지 체크합니다. 3분이면 됩니다. 응답은 <b>이 브라우저에만</b> 저장되고 어디로도 보내지 않습니다.</p>
+<div class="survey box">
+<h4>1. AI(Gemini, ChatGPT 등)를 얼마나 써 봤나요?</h4>
+<div class="sv-opts" role="radiogroup" aria-label="AI 사용 경험">
+<label><input type="radio" name="sv-use" value="0"> 거의 써 본 적 없다</label>
+<label><input type="radio" name="sv-use" value="1"> 가끔 궁금한 것을 물어본다</label>
+<label><input type="radio" name="sv-use" value="2"> 생활이나 업무에 자주 쓴다</label>
+</div>
+<h4>2. 지금 <b>혼자서</b> 할 수 있는 것에 모두 체크하세요.</h4>
+<div class="sv-list">
+<label class="sv-item"><input type="checkbox" data-sv="pre" data-k="k1"><span>AI에 지침을 저장해 두고, 같은 방식으로 계속 일을 시킬 수 있다</span></label>
+<label class="sv-item"><input type="checkbox" data-sv="pre" data-k="k2"><span>AI가 지도·캘린더 같은 다른 앱과 어떻게 연결되는지 설명할 수 있다</span></label>
+<label class="sv-item"><input type="checkbox" data-sv="pre" data-k="k3"><span>여행 조건(인원·예산·취향·꼭 할 것·피할 것)을 정리해 AI에 줄 수 있다</span></label>
+<label class="sv-item"><input type="checkbox" data-sv="pre" data-k="k4"><span>이동·식사·휴식이 들어간 일정표 초안을 AI로 받을 수 있다</span></label>
+<label class="sv-item"><input type="checkbox" data-sv="pre" data-k="k5"><span>Gemini로 실제 항공권·숙소 후보를 찾을 수 있다</span></label>
+<label class="sv-item"><input type="checkbox" data-sv="pre" data-k="k6"><span>직접 확인한 가격·정보로 일정과 예산을 고칠 수 있다</span></label>
+<label class="sv-item"><input type="checkbox" data-sv="pre" data-k="k7"><span>예산표·준비물 체크리스트·현지 표현을 AI로 만들 수 있다</span></label>
+<label class="sv-item"><input type="checkbox" data-sv="pre" data-k="k8"><span>여행 계획을 블로그·카드뉴스·숏폼 기획으로 바꿀 수 있다</span></label>
+</div>
+<h4>3. 이번 과정에서 꼭 내 손으로 완성하고 싶은 것은?</h4>
+<textarea class="sv-goal" id="sv-goal" rows="2" placeholder="예: 올가을 부모님과 떠나는 3박 4일 일본 온천 여행 계획 완성"></textarea>
+<p><button type="button" class="btn sun" id="sv-go">내 활용도 보기</button></p>
+</div>
+<div class="sv-result" id="sv-result" hidden aria-live="polite"></div>
+</div></section>
 
 <!-- 1부 -->
 <section class="band white" id="p1"><div class="in">
@@ -325,6 +356,22 @@
 <div class="opts"><button type="button">AI 앱을 외부 데이터·도구에 연결하는 공통 규칙</button><button type="button">여행 예약 전용 AI 모델</button></div><p class="fb" aria-live="polite"></p></div>
 </div>
 </div>
+<div class="survey box" id="post">
+<h3 style="margin-top:0">사전 설문과 비교하기</h3>
+<p>수업을 마친 지금, 혼자서 할 수 있는 것에 다시 체크해 보세요. 처음 체크한 것과 나란히 보여 줍니다.</p>
+<div class="sv-list">
+<label class="sv-item"><input type="checkbox" data-sv="post" data-k="k1"><span>AI에 지침을 저장해 두고, 같은 방식으로 계속 일을 시킬 수 있다</span></label>
+<label class="sv-item"><input type="checkbox" data-sv="post" data-k="k2"><span>AI가 지도·캘린더 같은 다른 앱과 어떻게 연결되는지 설명할 수 있다</span></label>
+<label class="sv-item"><input type="checkbox" data-sv="post" data-k="k3"><span>여행 조건(인원·예산·취향·꼭 할 것·피할 것)을 정리해 AI에 줄 수 있다</span></label>
+<label class="sv-item"><input type="checkbox" data-sv="post" data-k="k4"><span>이동·식사·휴식이 들어간 일정표 초안을 AI로 받을 수 있다</span></label>
+<label class="sv-item"><input type="checkbox" data-sv="post" data-k="k5"><span>Gemini로 실제 항공권·숙소 후보를 찾을 수 있다</span></label>
+<label class="sv-item"><input type="checkbox" data-sv="post" data-k="k6"><span>직접 확인한 가격·정보로 일정과 예산을 고칠 수 있다</span></label>
+<label class="sv-item"><input type="checkbox" data-sv="post" data-k="k7"><span>예산표·준비물 체크리스트·현지 표현을 AI로 만들 수 있다</span></label>
+<label class="sv-item"><input type="checkbox" data-sv="post" data-k="k8"><span>여행 계획을 블로그·카드뉴스·숏폼 기획으로 바꿀 수 있다</span></label>
+</div>
+<p><button type="button" class="btn sun" id="sv-cmp">처음과 비교하기</button></p>
+<div class="sv-result" id="sv-cmpout" hidden aria-live="polite"></div>
+</div>
 <div class="note"><b>2회기 준비물</b> PC와 개인 구글 계정(Gmail). 회사·학교 계정은 막혀 있을 수 있습니다.</div>
 <p><a class="btn sun" href="session2.html" style="display:inline-block;text-decoration:none;padding:10px 18px">2회기로 이동 →</a></p>
 </div></section>
@@ -350,6 +397,61 @@ window.MCPX = {
  }
 };
 </script>
-<script src="app.js?v=20261204b"></script>
+<script>
+/* 사전 설문 · 나의 AI 활용도 (응답은 이 브라우저에만 저장) */
+(() => {
+const KEY = 'travel-survey-v1';
+const ITEMS = {"k1": {"t": "AI에 지침을 저장해 두고, 같은 방식으로 계속 일을 시킬 수 있다", "go": "lab1", "where": "실습 1 · 여행 전용 스킬 만들기"}, "k2": {"t": "AI가 지도·캘린더 같은 다른 앱과 어떻게 연결되는지 설명할 수 있다", "go": "mcplab", "where": "1부 · 미니 MCP 실습"}, "k3": {"t": "여행 조건(인원·예산·취향·꼭 할 것·피할 것)을 정리해 AI에 줄 수 있다", "go": "lab2", "where": "실습 2 · 여행 브리프"}, "k4": {"t": "이동·식사·휴식이 들어간 일정표 초안을 AI로 받을 수 있다", "go": "lab3", "where": "실습 3 · 일정 초안"}, "k5": {"t": "Gemini로 실제 항공권·숙소 후보를 찾을 수 있다", "go": "lab4", "where": "실습 4 · 실제 후보 찾기"}, "k6": {"t": "직접 확인한 가격·정보로 일정과 예산을 고칠 수 있다", "go": "lab4", "where": "실습 4 · 확인한 정보로 고치기"}, "k7": {"t": "예산표·준비물 체크리스트·현지 표현을 AI로 만들 수 있다", "go": "lab5", "where": "실습 5 · 완성 패키지"}, "k8": {"t": "여행 계획을 블로그·카드뉴스·숏폼 기획으로 바꿀 수 있다", "go": "lab6", "where": "실습 6 · 콘텐츠 기획안"}};
+const ORDER = Object.keys(ITEMS);
+let sv = {};
+try { sv = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+sv.pre = sv.pre || {}; sv.post = sv.post || {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(sv)); } catch (e) {} };
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+// 저장된 응답 되살리기
+$$('[data-sv]').forEach((c) => { c.checked = !!sv[c.dataset.sv][c.dataset.k];
+  c.addEventListener('change', () => { sv[c.dataset.sv][c.dataset.k] = c.checked; save(); }); });
+$$('input[name=sv-use]').forEach((r) => { r.checked = sv.use === r.value; r.addEventListener('change', () => { sv.use = r.value; save(); }); });
+const goal = $('#sv-goal'); goal.value = sv.goal || ''; goal.addEventListener('input', () => { sv.goal = goal.value; save(); });
+const LV = [
+  { max: 2, name: '출발 준비', msg: '오늘 실습을 순서대로 따라오면 됩니다. 처음 보는 화면이 많을 테니 실습 1~3을 천천히, 빠짐없이 해 보세요.' },
+  { max: 5, name: '이륙', msg: '기본은 이미 되어 있습니다. 아래 아직 체크하지 못한 실습에 시간을 더 쓰면 오늘 가장 많이 얻어 갑니다.' },
+  { max: 8, name: '순항', msg: '대부분 혼자 할 수 있습니다. 결과를 더 정교하게 다듬고, 실습 6 콘텐츠 기획과 2회기 웹앱 만들기에 도전해 보세요.' }
+];
+const n = (o) => ORDER.filter((k) => o[k]).length;
+const link = (k) => '<a href="#' + ITEMS[k].go + '" data-open="' + ITEMS[k].go + '">' + ITEMS[k].where + '</a>';
+const useTxt = { '0': 'AI를 거의 써 보지 않은', '1': 'AI를 가끔 쓰는', '2': 'AI를 자주 쓰는' };
+const showPre = () => {
+  const c = n(sv.pre), lv = LV.find((l) => c <= l.max);
+  const todo = ORDER.filter((k) => !sv.pre[k]);
+  const out = $('#sv-result');
+  out.innerHTML = '<div class="sv-head"><span class="sv-lv">' + lv.name + ' 단계</span><span class="sv-n">' + c + ' / 8</span></div>' +
+    '<div class="sv-bar"><i style="width:' + (c / 8 * 100) + '%"></i></div>' +
+    '<p>' + (sv.use ? useTxt[sv.use] + ' 분이고, ' : '') + '지금 8가지 중 <b>' + c + '가지</b>를 혼자 할 수 있습니다. ' + lv.msg + '</p>' +
+    (todo.length ? '<h4>오늘 특히 집중할 곳</h4><ul class="sv-todo">' + todo.map((k) => '<li><span>' + ITEMS[k].t + '</span>' + link(k) + '</li>').join('') + '</ul>'
+      : '<p><b>모두 체크했습니다.</b> 오늘은 결과물의 완성도를 높이는 데 집중해 보세요.</p>') +
+    (sv.goal ? '<p class="sv-goalout"><b>나의 목표</b> ' + sv.goal.replace(/[<>&]/g, (x) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[x]) + '</p>' : '') +
+    '<p class="src">수업이 끝나면 맨 아래 <a href="#post">사전 설문과 비교하기</a>에서 다시 체크해 달라진 점을 확인합니다.</p>';
+  out.hidden = false;
+};
+const showPost = () => {
+  const a = n(sv.pre), b = n(sv.post);
+  const gained = ORDER.filter((k) => sv.post[k] && !sv.pre[k]);
+  const still = ORDER.filter((k) => !sv.post[k]);
+  const out = $('#sv-cmpout');
+  out.innerHTML = '<div class="sv-cmp"><div><small>수업 전</small><b>' + a + '</b></div><span>→</span><div><small>지금</small><b>' + b + '</b></div><div class="plus"><small>늘어난 것</small><b>+' + Math.max(0, b - a) + '</b></div></div>' +
+    (gained.length ? '<h4>오늘 새로 할 수 있게 된 것</h4><ul class="checks">' + gained.map((k) => '<li>' + ITEMS[k].t + '</li>').join('') + '</ul>' : '') +
+    (still.length ? '<h4>한 번 더 복습할 곳</h4><ul class="sv-todo">' + still.map((k) => '<li><span>' + ITEMS[k].t + '</span>' + link(k) + '</li>').join('') + '</ul>' : '<p><b>8가지를 모두 혼자 할 수 있게 되었습니다.</b></p>') +
+    (a === 0 && !Object.keys(sv.pre).length ? '<p class="src">사전 설문을 하지 않았다면 <a href="#pre">맨 위 사전 설문</a>부터 체크해 주세요.</p>' : '');
+  out.hidden = false;
+};
+$('#sv-go').addEventListener('click', () => { sv.preDone = true; save(); showPre(); $('#sv-result').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('#sv-cmp').addEventListener('click', showPost);
+if (sv.preDone) showPre();
+// 결과의 실습 링크를 누르면 그 실습 상자를 열어 줍니다.
+document.addEventListener('click', (e) => { const a = e.target.closest('a[data-open]'); if (!a) return; const d = document.getElementById(a.dataset.open); if (d && d.tagName === 'DETAILS') d.open = true; });
+})();
+</script>
+<script src="app.js?v=20261204c"></script>
 </body>
 </html>

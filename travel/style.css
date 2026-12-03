@@ -301,3 +301,60 @@ textarea{min-height:76px;resize:vertical}
 .rule p{margin:0 auto;font-size:16px;line-height:1.7;max-width:none}
 .rule p b{color:var(--c)}
 @media (max-width:760px){.rules{grid-template-columns:1fr}.rule{text-align:left;display:grid;grid-template-columns:76px 1fr;column-gap:16px;padding:20px 18px}.rule .badge{width:76px;height:76px;margin:0;grid-row:1/3}.rule .badge svg{width:44px;height:44px}.rule .no{top:12px;left:10px;width:28px;height:28px;font-size:16px;line-height:28px}}
+
+/* 밝은 화면 안내도 (AI Studio, Apps Script) */
+.mock.light{background:#fff;color:#1f1f1f;border:1.5px solid #cfd8e3}
+.mock.light .rail{border-right-color:#e3e8ef;background:#f6f8fb}
+.mock.light .rail svg{stroke:#5f6368}
+.mock.light .rail i.on{background:#e8f0fe}
+.mock.light .dim,.mock.light .row small{color:#5f6368}
+.mock.light .row{border-top-color:#e3e8ef}
+.mock.light .ico{background:#e8f0fe;color:#1a73e8}
+.mock.light .mbtn{background:#1a73e8;color:#fff}
+.mock.light .mbtn.ghost{background:#fff;color:#1a73e8;border:1px solid #c6d4ea}
+.mock.light .fld{border-color:#cfd8e3;color:#5f6368}
+.mock.light .fld b{color:#1f1f1f}
+.mock.light .menu{background:#fff;border-color:#d6dde6;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.mock.light .menu span{color:#1f1f1f}
+.mock.light .menu span.on{background:#e8f0fe;color:#1f1f1f}
+.mock .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid #e3e8ef;margin-bottom:10px}
+.mock .bar .sp{flex:1}
+.mock .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfd8e3;border-radius:6px;padding:4px 10px;font-size:13.5px;background:#fff;color:#1f1f1f}
+.mock .chip.on,.mock .row.on,.mock .fld.on{box-shadow:0 0 0 3px var(--sun)}
+.mock .row.on{border-radius:8px;padding-inline:8px}
+.mock .key{font-family:'JetBrains Mono',monospace;font-size:13px;color:#5f6368}
+.mock .cols{display:grid;grid-template-columns:150px 1fr;gap:14px}
+.mock .files{border-right:1px solid #e3e8ef;padding-right:10px;font-size:13.5px}
+.mock .files div{padding:5px 8px;border-radius:6px}
+.mock .files div.cur{background:#e8f0fe}
+.mock .code{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#5f6368;background:#f6f8fb;border-radius:6px;padding:10px;line-height:1.7}
+.mock .dlg{border:1px solid #d6dde6;border-radius:12px;padding:14px;margin-top:10px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.mock .dlg .h{font-weight:700;margin-bottom:6px}
+@media (max-width:640px){.mock .cols{grid-template-columns:1fr}.mock .files{border-right:0;border-bottom:1px solid #e3e8ef;padding:0 0 8px}}
+
+/* 사전 설문 · 나의 AI 활용도 */
+.survey h4{margin:22px 0 10px;font-size:18px}
+.survey h4:first-child{margin-top:0}
+.sv-opts{display:flex;flex-wrap:wrap;gap:10px}
+.sv-opts label,.sv-item{display:flex;align-items:flex-start;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;background:#fff;cursor:pointer;font-size:16px;line-height:1.55}
+.sv-opts label:has(input:checked),.sv-item:has(input:checked){border-color:var(--sea);background:#eef7ff}
+.sv-opts input,.sv-item input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--sea)}
+.sv-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sv-goal{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical}
+.sv-result{margin-top:22px;background:#fff;border:2px solid var(--sea);border-radius:20px;padding:24px}
+.sv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sv-lv{font-family:Jua,sans-serif;font-size:28px;color:var(--sea)}
+.sv-n{font-family:Jua,sans-serif;font-size:22px}
+.sv-bar{height:14px;border-radius:999px;background:#e3eef8;margin:10px 0 16px;overflow:hidden}
+.sv-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sea),var(--sun));border-radius:999px}
+.sv-todo{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.sv-todo li{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#f7fbff}
+.sv-todo a{font-weight:700;color:var(--sea);white-space:nowrap}
+.sv-goalout{background:var(--hl);border-radius:10px;padding:10px 14px}
+.sv-cmp{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sv-cmp div{border:1.5px solid var(--line);border-radius:14px;padding:10px 20px;text-align:center;background:#fff}
+.sv-cmp small{display:block;color:var(--mute);font-size:13px}
+.sv-cmp b{font-family:Jua,sans-serif;font-size:30px;font-weight:400}
+.sv-cmp .plus b{color:var(--sun)}
+#post{margin-top:24px}
+@media (max-width:760px){.sv-list{grid-template-columns:1fr}}

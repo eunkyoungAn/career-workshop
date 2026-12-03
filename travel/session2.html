@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261204b">
+<link rel="stylesheet" href="style.css?v=20261204c">
 </head>
 <body data-page="s2">
 <nav aria-label="교안 목차"><div class="in">
@@ -98,11 +98,21 @@
 <summary><span class="num">실습 1</span><span><b>Gemini API 키 만들기</b><small>Google AI Studio</small></span><span class="arr"></span></summary>
 <div class="body">
 <ol class="steps">
-<li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>에 개인 구글 계정으로 로그인</li>
+<li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>에 개인 구글 계정으로 로그인 <span class="pin">1</span></li>
 <li>처음이면 <b>약관에 동의</b>합니다. 기본 프로젝트와 API 키가 자동으로 만들어집니다.</li>
-<li>키가 안 보이면 <b>API 키 만들기</b>(Create API key)를 누릅니다.</li>
-<li>키를 복사하고, 어디에도 붙여 넣지 말고 실습 3으로</li>
+<li>키가 안 보이면 <b>API 키 만들기</b>(Create API key) <span class="pin">2</span></li>
+<li>키 옆 <b>복사</b> <span class="pin">3</span>. 어디에도 붙여 넣지 말고 실습 3으로</li>
 </ol>
+<div class="mock light" role="img" aria-label="Google AI Studio API 키 화면 안내도">
+<div class="rail" aria-hidden="true"></div>
+<div class="main">
+<div class="bar"><span class="chip on">aistudio.google.com/apikey <span class="pin">1</span></span></div>
+<div class="head"><b>API 키</b><span class="mbtn on">＋ API 키 만들기 <span class="pin">2</span></span></div>
+<div class="row"><span class="ico">K</span><span style="flex:1"><b>Default Gemini API Key</b><small>Default Gemini Project</small></span><span class="key">AIza••••••••</span><span class="chip on">복사 <span class="pin">3</span></span></div>
+</div>
+</div>
+<p class="mockcap">실제 화면을 단순하게 그린 안내도입니다. 주황 번호 순서대로 누르세요. 버튼 위치와 이름은 조금 다를 수 있습니다.</p>
+
 <div class="note">결제 정보는 넣지 않습니다. 결제를 연결하지 않으면 무료 한도를 넘어도 요금이 나가지 않고 잠시 멈출 뿐입니다.</div>
 <div class="warn">무료 등급에서 보낸 내용은 Google 제품 개선에 쓰일 수 있습니다. 이름·연락처·여권번호 같은 개인정보는 넣지 않습니다.</div>
 <div class="warn">"권한이 없습니다"가 나오면 회사·학교 계정일 수 있습니다. 개인 Gmail로 다시 로그인합니다.</div>
@@ -114,11 +124,26 @@
 <summary><span class="num">실습 2</span><span><b>Apps Script에 코드 넣기</b><small>길 A 또는 길 B</small></span><span class="arr"></span></summary>
 <div class="body">
 <ol class="steps">
-<li><a href="https://script.google.com/" target="_blank" rel="noopener">script.google.com</a> → <b>새 프로젝트</b> → 이름 <code>AI 여행 플래너</code></li>
-<li><code>Code.gs</code> 내용을 지우고 Code.gs 코드 붙여 넣기</li>
-<li><b>+</b> → <b>HTML</b> → 이름 <code>Index</code> → Index.html 코드 붙여 넣기</li>
-<li><b>저장</b>(Ctrl+S)</li>
+<li><a href="https://script.google.com/" target="_blank" rel="noopener">script.google.com</a> → 왼쪽 위 <b>새 프로젝트</b> <span class="pin">1</span></li>
+<li>위쪽 '제목 없는 프로젝트'를 눌러 이름 <code>AI 여행 플래너</code> <span class="pin">2</span></li>
+<li><code>Code.gs</code> 내용을 모두 지우고 Code.gs 코드 붙여 넣기 <span class="pin">3</span></li>
+<li>'파일' 옆 <b>+</b> → <b>HTML</b> → 이름 <code>Index</code> → Index.html 코드 붙여 넣기 <span class="pin">4</span></li>
+<li><b>저장</b>(Ctrl+S) <span class="pin">5</span></li>
 </ol>
+<div class="mock light" role="img" aria-label="Apps Script 편집기 화면 안내도">
+<div class="rail" aria-hidden="true"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.5"/></svg></i><i class="on"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></i></div>
+<div class="main">
+<div class="bar"><span class="mbtn on">＋ 새 프로젝트 <span class="pin">1</span></span><span class="dim" style="margin:0">script.google.com 첫 화면</span></div>
+<div class="bar"><span class="chip on">AI 여행 플래너 <span class="pin">2</span></span><span class="sp"></span><span class="chip on">저장 <span class="pin">5</span></span><span class="chip">▶ 실행</span><span class="chip">testConnection ▾</span><span class="mbtn">배포 ▾</span></div>
+<div class="cols">
+<div class="files"><div><b>파일</b> <span class="chip on" style="padding:0 8px">＋ <span class="pin">4</span></span></div><div class="cur">Code.gs</div><div>Index.html</div></div>
+<div class="code" style="box-shadow:0 0 0 3px var(--sun)">const MODEL = 'gemini-3.5-flash-lite';<br>function doGet() { … }<br>… <span class="pin">3</span></div>
+</div>
+<div class="menu" style="margin-top:12px"><span>스크립트</span><span class="on">HTML <span class="pin">4</span></span></div>
+</div>
+</div>
+<p class="mockcap">왼쪽 아이콘 중 &lt;&gt; 모양이 편집기입니다. 실제 화면을 단순하게 그린 안내도라 버튼 위치는 조금 다를 수 있습니다.</p>
+
 <h4>길 A · 바이브코딩 요청문</h4>
 <div class="prompt"><div class="ph"><span>여행 플래너 코드 만들기</span><button type="button" class="btn" data-copy>복사</button></div>
 <pre>Google Apps Script로 'AI 여행 플래너' 웹앱(Code.gs, Index.html)을 만들어 줘. 나는 코딩을 처음 해.
@@ -145,12 +170,34 @@
 <summary><span class="num">실습 3</span><span><b>API 키 저장하고 연결 확인</b><small>스크립트 속성 · 권한 승인</small></span><span class="arr"></span></summary>
 <div class="body">
 <ol class="steps">
-<li>톱니바퀴 <b>프로젝트 설정</b> → <b>스크립트 속성 추가</b></li>
-<li>속성 <code>GEMINI_API_KEY</code>, 값에 내 키 → <b>저장</b></li>
-<li>편집기로 돌아가 함수 <code>testConnection</code> 선택 → <b>실행</b></li>
-<li><b>권한 검토</b> → 내 계정 → <b>고급</b> → <b>이동</b> → <b>허용</b></li>
+<li>왼쪽 아이콘 줄 맨 아래 톱니바퀴 <b>프로젝트 설정</b> <span class="pin">1</span></li>
+<li>화면 아래 <b>스크립트 속성 추가</b> <span class="pin">2</span></li>
+<li>속성 <code>GEMINI_API_KEY</code>, 값에 내 키 → <b>스크립트 속성 저장</b> <span class="pin">3</span></li>
+<li>&lt;&gt; 편집기로 돌아가 함수 <code>testConnection</code> 선택 → <b>실행</b> <span class="pin">4</span></li>
+<li><b>권한 검토</b> → 내 계정 → <b>고급</b> → <b>(프로젝트 이름)(으)로 이동</b> → <b>허용</b> <span class="pin">5</span></li>
 <li>실행 로그에 <code>연결 성공</code>이 나오면 완료</li>
 </ol>
+<div class="mock light" role="img" aria-label="Apps Script 프로젝트 설정의 스크립트 속성 화면 안내도">
+<div class="rail" aria-hidden="true"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.5"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></i><i class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span class="pin">1</span></i></div>
+<div class="main">
+<p class="ttl" style="margin-top:0">프로젝트 설정</p>
+<p class="dim">… 아래로 내리면</p>
+<div class="head"><b>스크립트 속성</b><span class="mbtn ghost on">스크립트 속성 추가 <span class="pin">2</span></span></div>
+<div class="fld on"><b>속성</b>GEMINI_API_KEY</div>
+<div class="fld on"><b>값</b>AIza… (복사한 내 키)</div>
+<span class="mbtn on">스크립트 속성 저장 <span class="pin">3</span></span>
+</div>
+</div>
+<div class="mock light" role="img" aria-label="함수 실행과 권한 승인 화면 안내도">
+<div class="rail" aria-hidden="true"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.5"/></svg></i><i class="on"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></i></div>
+<div class="main">
+<div class="bar"><span class="chip">AI 여행 플래너</span><span class="sp"></span><span class="chip on">testConnection ▾ <span class="pin">4</span></span><span class="chip on">▶ 실행</span></div>
+<div class="dlg"><div class="h">권한 검토 필요</div><span class="mbtn">권한 검토</span> → 내 계정 → <span class="chip">고급</span> → <span class="chip">AI 여행 플래너(으)로 이동</span> → <span class="mbtn on">허용 <span class="pin">5</span></span></div>
+<div class="code" style="margin-top:10px">실행 로그 · 연결 성공</div>
+</div>
+</div>
+<p class="mockcap">실제 화면을 단순하게 그린 안내도입니다. 주황 번호 순서대로 누르세요. 버튼 위치와 이름은 조금 다를 수 있습니다.</p>
+
 <div class="warn">"확인하지 않은 앱" 경고는 내가 만든 앱이 심사를 받지 않아서 나옵니다. <b>내가 넣은 코드일 때만</b> 허용합니다.</div>
 <div class="scroll"><table class="stack"><thead><tr><th>오류</th><th>해결</th></tr></thead><tbody>
 <tr><td>API 키가 없습니다</td><td>속성 이름이 <code>GEMINI_API_KEY</code>와 똑같은지 확인</td></tr>
@@ -166,10 +213,28 @@
 <summary><span class="num">실습 4</span><span><b>웹앱으로 배포하기</b><small>내 웹앱 주소 받기</small></span><span class="arr"></span></summary>
 <div class="body">
 <ol class="steps">
-<li><b>배포</b> → <b>새 배포</b> → 유형 <b>웹 앱</b></li>
-<li>실행 사용자 <b>나</b>, 액세스 권한 <b>나만</b> → <b>배포</b></li>
-<li><b>웹 앱 URL</b>을 새 탭에서 열기</li>
+<li>오른쪽 위 <b>배포</b> → <b>새 배포</b> <span class="pin">1</span></li>
+<li>'유형 선택' 옆 톱니바퀴 → <b>웹 앱</b> <span class="pin">2</span></li>
+<li>다음 사용자 인증 정보로 실행 <b>나</b>, 액세스 권한이 있는 사용자 <b>나만</b> → <b>배포</b> <span class="pin">3</span></li>
+<li><b>웹 앱 URL</b>을 복사해 새 탭에서 열기 <span class="pin">4</span></li>
 </ol>
+<div class="mock light" role="img" aria-label="Apps Script 새 배포 화면 안내도">
+<div class="rail" aria-hidden="true"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.5"/></svg></i><i class="on"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></i></div>
+<div class="main">
+<div class="bar"><span class="chip">AI 여행 플래너</span><span class="sp"></span><span class="mbtn on">배포 ▾ <span class="pin">1</span></span></div>
+<div class="menu" style="margin:0 0 10px"><span class="on">새 배포</span><span>배포 관리</span></div>
+<div class="dlg">
+<div class="h">새 배포</div>
+<div class="fld on"><b>유형 선택 ⚙</b>웹 앱 <span class="pin">2</span></div>
+<div class="fld on"><b>다음 사용자 인증 정보로 실행</b>나</div>
+<div class="fld on"><b>액세스 권한이 있는 사용자</b>나만</div>
+<span class="mbtn on">배포 <span class="pin">3</span></span>
+<div class="fld on" style="margin-top:12px"><b>웹 앱 URL</b>https://script.google.com/macros/s/…/exec <span class="pin">4</span></div>
+</div>
+</div>
+</div>
+<p class="mockcap">실제 화면을 단순하게 그린 안내도입니다. 주황 번호 순서대로 누르세요. 버튼 위치와 이름은 조금 다를 수 있습니다.</p>
+
 <div class="warn">'모든 사용자'로 열면 주소를 아는 누구나 내 API 한도를 쓰고 내 캘린더에 일정이 생깁니다. 수업에서는 <b>나만</b>으로 둡니다.</div>
 <div class="note">코드를 고친 뒤에는 <b>배포 관리</b> → 수정 → <b>새 버전</b>으로 다시 배포해야 반영됩니다.</div>
 <label class="donebox"><input type="checkbox"> 웹앱을 열었다</label>
@@ -267,6 +332,6 @@
 </div></section>
 
 
-<script src="app.js?v=20261204b"></script>
+<script src="app.js?v=20261204c"></script>
 </body>
 </html>
