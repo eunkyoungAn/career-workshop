@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261203z">
+<link rel="stylesheet" href="style.css?v=20261204a">
 </head>
 <body data-page="s1">
 <nav aria-label="교안 목차"><div class="in">
@@ -41,7 +41,7 @@
 <div class="three">
 <div class="box"><h4>일반 채팅</h4><p>묻고 답을 받습니다. 대화가 길어지면 앞의 조건을 놓칩니다.</p></div>
 <div class="box"><h4>스킬</h4><p>지침과 참고 파일을 저장해 두고, 대화에서 불러 쓰는 나만의 작업 방식입니다. 개인 계정이면 구독 없이 만들 수 있습니다.</p></div>
-<div class="box sea"><h4>연결된 앱</h4><p>Google 지도·항공편·호텔·캘린더와 이어져 있어, 따로 설치하지 않아도 정보를 찾아옵니다.</p></div>
+<div class="box sea"><h4>커넥터 (연결된 앱)</h4><p>Google 지도·항공편·호텔·캘린더와 이어져 있어, 따로 설치하지 않아도 정보를 찾아옵니다.</p></div>
 </div>
 
 <h3><span class="sub">1-2</span>MCP란?</h3>
@@ -49,17 +49,35 @@
 <p>여행에 빗대면 <b>여행용 멀티 어댑터</b>입니다. 나라마다 콘센트가 달라도 어댑터 하나면 충전기를 그대로 쓰듯, 서비스마다 방식이 달라도 MCP 규칙을 따르면 AI가 같은 방식으로 꺼내 씁니다.</p>
 
 <h3><span class="sub">1-3</span>미니 MCP 실습: Gemini가 다른 앱에 물어보게 하기</h3>
-<p>Gemini는 Google 지도·항공편·호텔 정보를 스스로 찾아보고, <b>연결된 앱</b>을 켜면 내 캘린더·드라이브·Gmail까지 다룹니다. 같은 Gemini에게 질문만 바꿔 보내며 <b>언제 다른 앱을 부르는지</b> 눈으로 확인합니다.</p>
+<p>Gemini는 Google 지도·항공편·호텔 정보를 스스로 찾아보고, <b>커넥터</b>로 Google Workspace를 연결하면 내 캘린더·드라이브·Gmail까지 다룹니다. 같은 Gemini에게 질문만 바꿔 보내며 <b>언제 다른 앱을 부르는지</b> 눈으로 확인합니다.</p>
 <div class="labs">
 <details class="lab" id="mcplab">
 <summary><span class="num">미니 실습</span><span><b>세 가지 질문으로 연결 확인하기</b><small>지도 찾기 · 캘린더에 넣기 · 연결이 필요 없는 질문</small></span><span class="arr"></span></summary>
 <div class="body">
 <h4>① 연결 상태 보기</h4>
 <ol class="steps">
-<li><a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a> 왼쪽 아래 <b>설정</b> → <b>연결된 앱</b> (안 보이면 개인 맞춤 지능 메뉴 안에 있습니다)</li>
-<li><b>Google Workspace</b>가 켜져 있는지 확인하고, 꺼져 있으면 켭니다. 이 연결이 있어야 캘린더·드라이브·Gmail을 쓸 수 있습니다.</li>
+<li><a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a> 왼쪽 아이콘 줄의 <b>맞춤설정</b>(육각형 아이콘) <span class="pin">1</span> → 위쪽 <b>커넥터</b> 탭 <span class="pin">2</span></li>
+<li><b>Google Workspace</b> <span class="pin">3</span>가 연결되어 있는지 확인하고, 아니면 연결합니다. 이 연결이 있어야 캘린더·드라이브·Gmail을 쓸 수 있습니다.</li>
 <li>Google 지도·항공편·호텔은 따로 켜지 않아도 공개 정보를 찾아봅니다.</li>
 </ol>
+<div class="mock" role="img" aria-label="Gemini 맞춤설정 화면 안내도: 커넥터 탭의 Google Workspace">
+<div class="rail" aria-hidden="true">
+<i><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></i>
+<i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg></i>
+<i><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg></i>
+<i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M9 15c0-4 6-2 6-6"/></svg></i>
+<i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></i>
+<i class="on"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><circle cx="12" cy="12" r="3"/></svg><span class="pin">1</span></i>
+</div>
+<div class="main">
+<div class="tabs"><span>탐색</span><span class="cur on">커넥터 <span class="pin">2</span></span><span>스킬</span></div>
+<p class="ttl">Gemini 맞춤설정</p>
+<p class="dim">앱과 스킬을 추가하여 더 스마트해진 Gemini를 경험해 보세요</p>
+<div class="row"><span class="ico" style="color:#ea4335">M</span><span><b>Google Workspace <span class="pin">3</span></b><small>Gmail, 캘린더, 드라이브, 문서</small></span></div>
+<div class="row"><span class="ico" style="color:#8ab4f8">N</span><span><b>Gemini Notebook</b><small>노트북을 Gemini에서 프로젝트처럼 사용</small></span></div>
+</div>
+</div>
+<p class="mockcap">실제 화면을 단순하게 그린 안내도입니다. 메뉴 이름은 조금 다를 수 있습니다.</p>
 <div class="warn">회사·학교 계정은 관리자가 연결을 막아 두었을 수 있습니다. 개인 Gmail 계정으로 진행합니다.</div>
 
 <h4>② 질문 세 개 보내기</h4>
@@ -142,11 +160,39 @@
 <summary><span class="num">실습 1</span><span><b>여행 전용 스킬 만들기</b><small>같은 지침으로 계속 작업할 공간</small></span><span class="arr"></span></summary>
 <div class="body">
 <ol class="steps">
-<li>PC 브라우저로 <a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a> 접속 → 왼쪽 사이드바 <b>맞춤설정</b> (안 보이면 <b>더보기</b>) → 위쪽 <b>스킬</b></li>
-<li><b>만들기</b> → <b>수동으로 만들기</b></li>
-<li>이름 <code>my-travel-planner</code>, 설명 <code>여행 조건 정리, 일정표, 콘텐츠 기획을 도와주는 스킬</code>, <b>요청 사항</b>에 아래 지침을 붙여 넣고 위쪽 <b>만들기</b></li>
+<li>PC 브라우저로 <a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a> 접속 → 왼쪽 아이콘 줄에서 <b>맞춤설정</b>(위에서 여섯 번째, 육각형 아이콘) <span class="pin">1</span></li>
+<li>'Gemini 맞춤설정' 화면 위쪽 탭에서 <b>스킬</b> <span class="pin">2</span></li>
+<li><b>만들기</b> <span class="pin">3</span> → <b>수동으로 만들기</b> <span class="pin">4</span></li>
+<li>이름 <code>my-travel-planner</code>, 설명 <code>여행 조건 정리, 일정표, 콘텐츠 기획을 도와주는 스킬</code>, <b>요청 사항</b>에 아래 지침을 붙여 넣고 <b>만들기</b> <span class="pin">5</span></li>
 <li>새 채팅 입력창에 <b>/</b> (또는 <b>@</b>)를 치고 <code>my-travel-planner</code>를 골라 대화 시작 (이후 실습은 모두 이 채팅에서)</li>
 </ol>
+<div class="mock" role="img" aria-label="Gemini 맞춤설정 화면 안내도: 왼쪽 맞춤설정 아이콘, 위쪽 스킬 탭">
+<div class="rail" aria-hidden="true">
+<i><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></i>
+<i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg></i>
+<i><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg></i>
+<i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M9 15c0-4 6-2 6-6"/></svg></i>
+<i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></i>
+<i class="on"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><circle cx="12" cy="12" r="3"/></svg><span class="pin">1</span></i>
+</div>
+<div class="main">
+<div class="tabs"><span>탐색</span><span>커넥터</span><span class="cur on">스킬 <span class="pin">2</span></span></div>
+<p class="ttl">Gemini 맞춤설정</p>
+<p class="dim">앱과 스킬을 추가하여 더 스마트해진 Gemini를 경험해 보세요</p>
+<div class="head"><b>스킬</b><span class="mbtn on">＋ 만들기 <span class="pin">3</span></span></div>
+<div class="menu"><span class="on">수동으로 만들기 <span class="pin">4</span></span></div>
+</div>
+</div>
+<div class="mock" role="img" aria-label="스킬 만들기 입력 화면 안내도: 이름, 설명, 요청 사항, 만들기 버튼">
+<div class="rail" aria-hidden="true"></div>
+<div class="main">
+<div class="head"><b>새 스킬</b><span class="mbtn on">만들기 <span class="pin">5</span></span></div>
+<div class="fld"><b>이름</b>my-travel-planner</div>
+<div class="fld"><b>설명</b>여행 조건 정리, 일정표, 콘텐츠 기획을 도와주는 스킬</div>
+<div class="fld"><b>요청 사항</b>아래 지침 붙여 넣기</div>
+</div>
+</div>
+<p class="mockcap">실제 화면을 단순하게 그린 안내도입니다. 주황 번호 순서대로 누르세요. 버튼 위치와 이름은 조금 다를 수 있습니다.</p>
 <p class="src">2026년 11월부터 Gem은 스킬로 바뀌었습니다. 만 18세 이상 개인 Google 계정으로 로그인하면 쓸 수 있고, 회사·학교 계정은 아직 안 될 수 있습니다.</p>
 <div class="prompt"><div class="ph"><span>지침</span><button type="button" class="btn" data-copy>복사</button></div>
 <pre>당신은 나의 AI 여행 계획 파트너입니다.
@@ -272,15 +318,15 @@
 <script>
 window.MCPX = {
  hotel: {
-  nodes: {n1: '<b>Gemini</b><small>내가 대화하는 AI</small>', n2: '<b>Google 호텔·항공편</b><small>연결된 앱</small>', n3: '<b>Google 검색 정보</b><small>가격·위치·후기</small>'},
+  nodes: {n1: '<b>Gemini</b><small>내가 대화하는 AI</small>', n2: '<b>Google 호텔·항공편</b><small>Google 서비스</small>', n3: '<b>Google 검색 정보</b><small>가격·위치·후기</small>'},
   html: '<b>내 요청</b> "시즈오카, 성인 2명, 역 근처 온천 료칸 찾아 줘" → 가격·위치를 비교해 보여 주고 예약 사이트 링크를 줍니다. 예약은 내가 그 사이트에서 확정합니다.'
  },
  cal: {
-  nodes: {n1: '<b>Gemini</b><small>내가 대화하는 AI</small>', n2: '<b>Google 캘린더</b><small>연결된 앱 (Workspace)</small>', n3: '<b>내 캘린더</b><small>여행 일정</small>'},
-  html: '<b>내 요청</b> "4월 8일 오전 10시 인천 출발 일정을 캘린더에 넣어 줘" → 연결된 앱에서 Google Workspace를 켜 두어야 합니다. 2회기에는 이 기능을 직접 만듭니다.'
+  nodes: {n1: '<b>Gemini</b><small>내가 대화하는 AI</small>', n2: '<b>Google 캘린더</b><small>커넥터 (Workspace)</small>', n3: '<b>내 캘린더</b><small>여행 일정</small>'},
+  html: '<b>내 요청</b> "4월 8일 오전 10시 인천 출발 일정을 캘린더에 넣어 줘" → 맞춤설정의 커넥터에서 Google Workspace를 연결해 두어야 합니다. 2회기에는 이 기능을 직접 만듭니다.'
  },
  drive: {
-  nodes: {n1: '<b>Gemini</b><small>내가 대화하는 AI</small>', n2: '<b>Google 드라이브</b><small>연결된 앱 (Workspace)</small>', n3: '<b>내 드라이브</b><small>여행 메모</small>'},
+  nodes: {n1: '<b>Gemini</b><small>내가 대화하는 AI</small>', n2: '<b>Google 드라이브</b><small>커넥터 (Workspace)</small>', n3: '<b>내 드라이브</b><small>여행 메모</small>'},
   html: '<b>내 요청</b> "드라이브의 답사 메모로 블로그 목차를 만들어 줘" → 파일을 복사해 붙여 넣지 않아도 Gemini가 읽어 옵니다.'
  },
  none: {
@@ -289,6 +335,6 @@ window.MCPX = {
  }
 };
 </script>
-<script src="app.js?v=20261203z"></script>
+<script src="app.js?v=20261204a"></script>
 </body>
 </html>

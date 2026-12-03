@@ -254,3 +254,34 @@ textarea{min-height:76px;resize:vertical}
 .refs-band{padding-block:32px}
 .refs-band h2{font-size:22px}
 
+
+/* Gemini 화면 안내도 (실제 화면을 단순하게 그린 그림) */
+.mock{background:#131314;color:#e3e3e3;border-radius:16px;display:grid;grid-template-columns:58px 1fr;overflow:hidden;font-size:15px;margin:16px 0 6px;border:1px solid #2a2a2a}
+.mock .rail{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 0;border-right:1px solid #262626}
+.mock .rail i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;position:relative}
+.mock .rail svg{width:20px;height:20px;fill:none;stroke:#c4c7c5;stroke-width:1.8}
+.mock .rail i.on{background:#2d2f31;box-shadow:0 0 0 3px var(--sun)}
+.mock .rail i .pin{position:absolute;right:-12px;top:-8px}
+.mock .main{padding:16px 22px 20px;min-width:0}
+.mock .tabs{display:flex;gap:6px;flex-wrap:wrap}
+.mock .tabs span{padding:6px 16px;border-radius:999px;color:#e3e3e3}
+.mock .tabs span.cur{background:#2d2f31}
+.mock .tabs span.on{box-shadow:0 0 0 3px var(--sun)}
+.mock .ttl{font-size:21px;margin:18px 0 2px}
+.mock .dim{color:#a8abaf;font-size:13px;margin:0 0 12px}
+.mock .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #262626}
+.mock .row b{font-weight:500}
+.mock .row small{display:block;color:#a8abaf;font-size:12.5px}
+.mock .ico{width:34px;height:34px;border-radius:50%;background:#2d2f31;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700}
+.mock .head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mock .mbtn{display:inline-flex;align-items:center;gap:6px;background:#2d2f31;border-radius:999px;padding:6px 16px}
+.mock .mbtn.on{box-shadow:0 0 0 3px var(--sun)}
+.mock .menu{background:#1f1f20;border:1px solid #333;border-radius:10px;padding:6px;display:inline-block;margin-top:8px}
+.mock .menu span{display:block;padding:6px 14px;border-radius:6px;color:#c4c7c5}
+.mock .menu span.on{background:#2d2f31;color:#fff;box-shadow:0 0 0 3px var(--sun)}
+.mock .fld{border:1px solid #3c4043;border-radius:8px;padding:8px 12px;margin:8px 0;color:#a8abaf}
+.mock .fld b{color:#e3e3e3;font-weight:500;margin-right:8px}
+.pin{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 4px;border-radius:999px;background:var(--sun);color:#fff;font:700 13px/1 'Noto Sans KR',sans-serif;margin-left:6px;vertical-align:middle}
+.mockcap{font-size:13.5px;color:var(--mute);margin:0 0 14px}
+@media (max-width:640px){.mock{grid-template-columns:46px 1fr;font-size:14px}.mock .rail i{width:30px;height:30px}.mock .main{padding:14px}}
+.mock .pin,.mock .menu span.pin,.mock .tabs span.pin{display:inline-grid;padding:0 4px;min-width:22px;height:22px;border-radius:999px;background:var(--sun);color:#fff;box-shadow:none;margin-left:6px}
