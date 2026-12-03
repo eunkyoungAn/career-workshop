@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261203w">
+<link rel="stylesheet" href="style.css?v=20261203x">
 </head>
 <body data-page="s1">
 <nav aria-label="교안 목차"><div class="in">
@@ -26,8 +26,6 @@
 <p class="kicker">1회기</p>
 <h1>AI와 대화해 여행을 설계하고, 콘텐츠로 만들기</h1>
 <p class="lead">AI가 지도·캘린더 같은 다른 앱과 어떻게 연결되는지 알아보고, 준비된 프롬프트를 복사해 여행 일정과 콘텐츠 기획안을 만듭니다.</p>
-<div class="ver" role="group" aria-label="실습에 쓸 AI 고르기"><button type="button" data-ver="gpt">ChatGPT (유료)</button><button type="button" data-ver="gem">Gemini (무료)</button></div>
-<p class="ver-note">내가 쓰는 AI를 고르면 설명과 실습 순서가 그 도구에 맞게 바뀝니다.</p>
 </div></header>
 
 <!-- 1부 -->
@@ -35,17 +33,15 @@
 <div class="part"><h2>1부. AI는 다른 앱과 어떻게 연결될까</h2></div>
 
 <div class="chat">
-<div class="msg me"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff1ea"/><path d="M12 60c2-12 10-18 20-18s18 6 20 18z" fill="#ff5a36"/><circle cx="32" cy="27" r="12" fill="#ffd9c2"/><path d="M19 26c0-9 6-14 13-14s13 5 13 14c-3-4-8-6-13-6s-10 2-13 6z" fill="#3a2a20"/><circle cx="27.5" cy="28" r="1.6" fill="#12233d"/><circle cx="36.5" cy="28" r="1.6" fill="#12233d"/><path d="M28 33q4 3 8 0" stroke="#c0563a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div class="bub"><b class="who">수강생</b><span data-v="gpt">ChatGPT</span><span data-v="gem">Gemini</span>가 호텔도 찾아 주고 캘린더에 일정도 넣어 준다던데, AI가 그 사이트들을 다 아는 건가요?</div></div>
+<div class="msg me"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff1ea"/><path d="M12 60c2-12 10-18 20-18s18 6 20 18z" fill="#ff5a36"/><circle cx="32" cy="27" r="12" fill="#ffd9c2"/><path d="M19 26c0-9 6-14 13-14s13 5 13 14c-3-4-8-6-13-6s-10 2-13 6z" fill="#3a2a20"/><circle cx="27.5" cy="28" r="1.6" fill="#12233d"/><circle cx="36.5" cy="28" r="1.6" fill="#12233d"/><path d="M28 33q4 3 8 0" stroke="#c0563a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div class="bub"><b class="who">수강생</b>Gemini가 호텔도 찾아 주고 캘린더에 일정도 넣어 준다던데, AI가 그 사이트들을 다 아는 건가요?</div></div>
 <div class="msg co"><div class="bub"><b class="who">기장 코치</b>다 아는 게 아니라 <b>연결</b>된 거예요. 지도·호텔·캘린더 같은 앱이 AI와 이야기할 수 있는 길을 열어 두면, AI가 필요할 때 그 길로 물어보고 일을 맡겨요. 이렇게 연결하는 공통 규칙이 <span class="kw">MCP</span>예요.</div><svg class="av" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#dff1ff"/><use href="#plane" x="6" y="32" width="108" height="54"/></svg></div>
 </div>
 
 <h3><span class="sub">1-1</span>같은 AI도 쓰는 방식에 따라 할 수 있는 일이 다릅니다</h3>
 <div class="three">
 <div class="box"><h4>일반 채팅</h4><p>묻고 답을 받습니다. 대화가 길어지면 앞의 조건을 놓칩니다.</p></div>
-<div class="box" data-v="gpt"><h4>프로젝트</h4><p>지침·대화·파일을 한곳에 모아 같은 맥락으로 이어 갑니다.</p></div>
-<div class="box" data-v="gem"><h4>스킬</h4><p>지침과 참고 파일을 저장해 두고, 대화에서 불러 쓰는 나만의 작업 방식입니다. 개인 계정이면 구독 없이 만들 수 있습니다.</p></div>
-<div class="box sea" data-v="gpt"><h4>앱 (MCP)</h4><p>Booking.com, Google 캘린더 같은 앱을 연결해 정보를 찾거나 일을 처리합니다.</p></div>
-<div class="box sea" data-v="gem"><h4>연결된 앱</h4><p>Google 지도·항공편·호텔·캘린더와 이어져 있어, 따로 설치하지 않아도 정보를 찾아옵니다.</p></div>
+<div class="box"><h4>스킬</h4><p>지침과 참고 파일을 저장해 두고, 대화에서 불러 쓰는 나만의 작업 방식입니다. 개인 계정이면 구독 없이 만들 수 있습니다.</p></div>
+<div class="box sea"><h4>연결된 앱</h4><p>Google 지도·항공편·호텔·캘린더와 이어져 있어, 따로 설치하지 않아도 정보를 찾아옵니다.</p></div>
 </div>
 
 <h3><span class="sub">1-2</span>MCP란?</h3>
@@ -107,20 +103,15 @@
 <div class="labs">
 
 <details class="lab" id="lab1">
-<summary><span class="num">실습 1</span><span><b><span data-v="gpt">여행 전용 프로젝트 만들기</span><span data-v="gem">여행 전용 스킬 만들기</span></b><small>같은 지침으로 계속 작업할 공간</small></span><span class="arr"></span></summary>
+<summary><span class="num">실습 1</span><span><b>여행 전용 스킬 만들기</b><small>같은 지침으로 계속 작업할 공간</small></span><span class="arr"></span></summary>
 <div class="body">
-<ol class="steps" data-v="gpt">
-<li>ChatGPT 사이드바에서 <b>새 프로젝트</b> → 이름 <code>나의 AI 여행 플래닝</code></li>
-<li>프로젝트 설정의 <b>지침</b>에 아래 내용을 붙여 넣기</li>
-<li>프로젝트 안에서 새 채팅 시작 (이후 실습은 모두 여기서)</li>
-</ol>
-<ol class="steps" data-v="gem">
+<ol class="steps">
 <li>PC 브라우저로 <a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a> 접속 → 왼쪽 사이드바 <b>맞춤설정</b> (안 보이면 <b>더보기</b>) → 위쪽 <b>스킬</b></li>
 <li><b>만들기</b> → <b>수동으로 만들기</b></li>
 <li>이름 <code>my-travel-planner</code>, 설명 <code>여행 조건 정리, 일정표, 콘텐츠 기획을 도와주는 스킬</code>, <b>요청 사항</b>에 아래 지침을 붙여 넣고 위쪽 <b>만들기</b></li>
 <li>새 채팅 입력창에 <b>/</b> (또는 <b>@</b>)를 치고 <code>my-travel-planner</code>를 골라 대화 시작 (이후 실습은 모두 이 채팅에서)</li>
 </ol>
-<p class="src" data-v="gem">2026년 11월부터 Gem은 스킬로 바뀌었습니다. 만 18세 이상 개인 Google 계정으로 로그인하면 쓸 수 있고, 회사·학교 계정은 아직 안 될 수 있습니다.</p>
+<p class="src">2026년 11월부터 Gem은 스킬로 바뀌었습니다. 만 18세 이상 개인 Google 계정으로 로그인하면 쓸 수 있고, 회사·학교 계정은 아직 안 될 수 있습니다.</p>
 <div class="prompt"><div class="ph"><span>지침</span><button type="button" class="btn" data-copy>복사</button></div>
 <pre>당신은 나의 AI 여행 계획 파트너입니다.
 1. 확인되지 않은 가격·운영시간·예약 가능 여부는 '확인 필요'로 표시하세요.
@@ -128,7 +119,7 @@
 3. 내가 직접 확인한 정보를 가장 먼저 반영하세요.
 4. 내가 주지 않은 조건은 만들지 말고, 일정·비용에 영향을 주는 것만 질문하세요.
 5. 결과는 표 → 요약 3줄 → 확인할 것 순서로 정리하세요.</pre></div>
-<label class="donebox"><input type="checkbox"> <span data-v="gpt">프로젝트와 지침을 저장했다</span><span data-v="gem">스킬을 만들고 채팅에서 불러왔다</span></label>
+<label class="donebox"><input type="checkbox"> 스킬을 만들고 채팅에서 불러왔다</label>
 </div>
 </details>
 
@@ -168,14 +159,13 @@
 <details class="lab" id="lab4">
 <summary><span class="num">실습 4</span><span><b>실제 항공·숙소 후보 찾고, 확인한 정보로 고치기</b><small>후보 탐색은 AI, 예약과 최종 판단은 나</small></span><span class="arr"></span></summary>
 <div class="body">
-<p data-v="gpt">항공·숙소 후보는 무료로 쓸 수 있는 <b>Gemini</b>에서 찾고, 확인한 정보를 ChatGPT 프로젝트로 가져옵니다. Gemini는 Google 항공편·호텔 정보를 찾아 주지만 예약은 하지 않습니다.</p>
-<p data-v="gem">스킬을 불러온 같은 채팅에서 바로 찾습니다. Gemini는 Google 항공편·호텔 정보를 찾아 주지만 예약은 하지 않습니다.</p>
+<p>스킬을 불러온 같은 채팅에서 바로 찾습니다. Gemini는 Google 항공편·호텔 정보를 찾아 주지만 예약은 하지 않습니다.</p>
 <div class="prompt"><div class="ph"><span>① 후보 찾기</span><button type="button" class="btn" data-copy>복사</button></div>
 <pre data-tpl>{{from}}에서 {{dest}}로 가는 {{dates}} 왕복 항공편과 숙소 후보를 찾아 줘. 인원은 {{people}}이야.
 항공은 시간·수하물·경유·총비용으로, 숙소는 총 숙박비·위치·취소 조건으로 비교해 줘.
 예약 링크와 확인 시점도 표시해 줘.</pre></div>
 <p>② 링크를 열어 <b>최종 금액, 시간, 취소 조건, 예약 가능 여부</b>를 직접 확인합니다.</p>
-<div class="prompt"><div class="ph"><span><span data-v="gpt">③ ChatGPT 프로젝트에 다시 넣기</span><span data-v="gem">③ 같은 채팅에 다시 넣기</span></span><button type="button" class="btn" data-copy>복사</button></div>
+<div class="prompt"><div class="ph"><span>③ 같은 채팅에 다시 넣기</span><button type="button" class="btn" data-copy>복사</button></div>
 <pre>[내가 확인한 항공·숙소 정보 붙여 넣기]
 
 위 정보는 내가 직접 확인한 내용이야. 기존 추정값을 이 정보로 바꿔 일정을 다시 작성하고,
@@ -246,24 +236,6 @@
 <script>
 window.MCPX = {
  hotel: {
-  nodes: {n1: '<b>ChatGPT</b><small>내가 대화하는 AI</small>', n2: '<b>Booking.com 앱</b><small>MCP 기반 연결</small>', n3: '<b>Booking.com</b><small>숙소 검색</small>'},
-  html: '<b>내 요청</b> "파리, 성인 2명, 주차 가능한 호텔 찾아 줘" → 대화창 안에 호텔 사진·가격이 카드로 나옵니다. 예약은 Booking.com에서 내가 확정합니다.'
- },
- cal: {
-  nodes: {n1: '<b>AI 앱</b><small>Claude, ChatGPT 등</small>', n2: '<b>캘린더 커넥터</b><small>MCP 서버</small>', n3: '<b>Google 캘린더</b><small>내 일정</small>'},
-  html: '<b>내 요청</b> "확정한 여행 일정을 캘린더에 넣어 줘" → 쓰기 작업이라 AI가 등록 전에 확인을 묻습니다. 2회기에는 이 기능을 직접 만듭니다.'
- },
- drive: {
-  nodes: {n1: '<b>AI 앱</b><small>내가 대화하는 AI</small>', n2: '<b>드라이브 커넥터</b><small>MCP 서버</small>', n3: '<b>Google 드라이브</b><small>여행 메모</small>'},
-  html: '<b>내 요청</b> "드라이브의 답사 메모로 블로그 목차를 만들어 줘" → 파일을 복사해 붙여 넣지 않아도 AI가 읽어 옵니다.'
- },
- none: {
-  nodes: {n1: '<b>일반 채팅</b><small>연결 없음</small>', n2: '<b>학습한 지식만</b><small>외부 조회 없음</small>', n3: '<b>그럴듯한 답</b><small>최신이 아닐 수 있음</small>'},
-  html: '<b>내 요청</b> "다음 달 료칸 가격 알려 줘" → 연결이 없으면 오래되거나 틀린 가격이 나올 수 있습니다. 그래서 오늘 실습은 <b>"확인 필요" 표시 후 직접 확인</b>하는 방식으로 합니다.'
- }
-};
-window.MCPX_gem = {
- hotel: {
   nodes: {n1: '<b>Gemini</b><small>내가 대화하는 AI</small>', n2: '<b>Google 호텔·항공편</b><small>연결된 앱</small>', n3: '<b>Google 검색 정보</b><small>가격·위치·후기</small>'},
   html: '<b>내 요청</b> "시즈오카, 성인 2명, 역 근처 온천 료칸 찾아 줘" → 가격·위치를 비교해 보여 주고 예약 사이트 링크를 줍니다. 예약은 내가 그 사이트에서 확정합니다.'
  },
@@ -275,9 +247,12 @@ window.MCPX_gem = {
   nodes: {n1: '<b>Gemini</b><small>내가 대화하는 AI</small>', n2: '<b>Google 드라이브</b><small>연결된 앱 (Workspace)</small>', n3: '<b>내 드라이브</b><small>여행 메모</small>'},
   html: '<b>내 요청</b> "드라이브의 답사 메모로 블로그 목차를 만들어 줘" → 파일을 복사해 붙여 넣지 않아도 Gemini가 읽어 옵니다.'
  },
- none: window.MCPX.none
+ none: {
+  nodes: {n1: '<b>일반 채팅</b><small>연결 없음</small>', n2: '<b>학습한 지식만</b><small>외부 조회 없음</small>', n3: '<b>그럴듯한 답</b><small>최신이 아닐 수 있음</small>'},
+  html: '<b>내 요청</b> "다음 달 료칸 가격 알려 줘" → 연결이 없으면 오래되거나 틀린 가격이 나올 수 있습니다. 그래서 오늘 실습은 <b>"확인 필요" 표시 후 직접 확인</b>하는 방식으로 합니다.'
+ }
 };
 </script>
-<script src="app.js?v=20261203w"></script>
+<script src="app.js?v=20261203x"></script>
 </body>
 </html>

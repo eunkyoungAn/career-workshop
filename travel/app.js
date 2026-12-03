@@ -134,32 +134,14 @@ $$('table.stack').forEach((t) => {
   $$('tbody tr', t).forEach((tr) => $$('td', tr).forEach((td, i) => { if (h[i]) td.dataset.l = h[i]; }));
 });
 
-/* 도구 버전 전환: ChatGPT(유료) / Gemini(무료)
-   data-v="gpt" 또는 data-v="gem"이 붙은 요소는 고른 버전에서만 보입니다.
-   주소 뒤에 ?tool=gemini 또는 ?tool=chatgpt를 붙이면 그 버전으로 열립니다. */
-const VKEY = 'travel-tool';
-const okVer = (v) => v === 'gpt' || v === 'gem';
-let ver = ({ gemini: 'gem', chatgpt: 'gpt' })[new URLSearchParams(location.search).get('tool')] || '';
-if (!okVer(ver)) { try { ver = localStorage.getItem(VKEY); } catch (e) {} }
-if (!okVer(ver)) ver = 'gpt';
-const setVer = (v, keep) => {
-  ver = v; document.body.dataset.ver = v;
-  if (keep) { try { localStorage.setItem(VKEY, v); } catch (e) {} }
-  $$('.ver button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ver === v)));
-  document.dispatchEvent(new Event('verchange'));
-};
-$$('.ver button').forEach((b) => b.addEventListener('click', () => setVer(b.dataset.ver, true)));
-setVer(ver, false);
-
-/* 세그먼트 버튼으로 내용 바꾸기 (MCP 예시, API 비교 등)
-   window[이름_gpt], window[이름_gem]이 있으면 고른 버전의 내용을 씁니다. */
+/* 세그먼트 버튼으로 내용 바꾸기 (MCP 예시 등) */
 $$('.seg[data-show]').forEach((seg) => {
   const name = seg.dataset.show;
   const out = document.getElementById(seg.dataset.out);
   let cur = seg.querySelector('button').dataset.k;
   const render = (k) => {
     cur = k;
-    const data = window[name + '_' + ver] || window[name];
+    const data = window[name];
     const d = data[k];
     $$('button', seg).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
     Object.entries(d.nodes || {}).forEach(([id, html]) => { const n = document.getElementById(id); if (n) n.innerHTML = html; });
@@ -167,7 +149,6 @@ $$('.seg[data-show]').forEach((seg) => {
   };
   $$('button', seg).forEach((b) => b.addEventListener('click', () => render(b.dataset.k)));
   render(cur);
-  document.addEventListener('verchange', () => render(cur));
 });
 
 /* 실습 코드 불러오기 */
