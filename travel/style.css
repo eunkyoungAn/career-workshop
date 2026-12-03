@@ -358,3 +358,10 @@ textarea{min-height:76px;resize:vertical}
 .sv-cmp .plus b{color:var(--sun)}
 #post{margin-top:24px}
 @media (max-width:760px){.sv-list{grid-template-columns:1fr}}
+
+/* 미니 MCP 실습 뒤 '이 밖에도' 사례 */
+.more-h{margin:28px 0 12px;font-size:19px}
+.more .box{border-top:5px solid var(--sea)}
+.more .box h4{margin:8px 0 6px}
+.more .box p{font-size:15px;color:var(--ink);margin:0}
+.tagapp{display:inline-block;font-size:13px;font-weight:700;color:var(--sea);background:#e3f2fd;border-radius:999px;padding:3px 12px}
