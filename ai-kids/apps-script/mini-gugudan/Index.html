@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; min-height: 100vh; font-family: "Jua", sans-serif;
+         background: linear-gradient(#bfe6ff, #e8f6ff); color: #23466b;
+         display: flex; justify-content: center; align-items: flex-start; padding: 24px 12px; box-sizing: border-box; }
+  .cloud { position: fixed; background: #fff; border-radius: 50px; }
+  .cloud::before { content: ""; position: absolute; width: 50%; height: 140%; left: 18%; bottom: 30%; background: #fff; border-radius: 50%; }
+  .cloud.a { width: 120px; height: 40px; top: 70px; left: 4%; }
+  .cloud.b { width: 96px; height: 32px; bottom: 90px; right: 5%; }
+  .sun { position: fixed; top: 18px; right: 24px; width: 54px; height: 54px; border-radius: 50%;
+         background: #ffd84d; box-shadow: 0 0 0 10px rgba(255, 216, 77, .35); }
+  .card { position: relative; width: 100%; max-width: 420px; background: #fff;
+          border-radius: 28px; padding: 24px; box-shadow: 0 10px 30px rgba(35, 70, 107, .15); }
+  h1 { margin: 0 0 4px; font-size: 30px; font-weight: 400; text-align: center; }
+  .face { width: 64px; height: 40px; margin: 0 auto 8px; background: #8fd0ff; border-radius: 40px; position: relative; }
+  .face::before, .face::after { content: ""; position: absolute; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: #23466b; }
+  .face::before { left: 22px; } .face::after { right: 22px; }
+  p.hi { margin: 0 0 16px; text-align: center; color: #5b7a99; }
+  .btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  button { font: inherit; font-size: 20px; padding: 10px 0; border: 0;
+           border-radius: 50px; background: #dff1ff; color: #23466b; cursor: pointer; }
+  button:hover, button.on { background: #4fb3f6; color: #fff; }
+  ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 6px; }
+  li { background: #f2faff; border-radius: 14px; padding: 6px 14px; font-size: 20px; text-align: center;
+       animation: pop .3s ease both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+  <div class="sun"></div><div class="cloud a"></div><div class="cloud b"></div>
+  <div class="card">
+    <div class="face"></div>
+    <h1>하늘반 구구단</h1>
+    <p class="hi">외우고 싶은 단을 눌러 보세요</p>
+    <div class="btns" id="btns"></div>
+    <ul id="out"></ul>
+  </div>
+<script>
+  var btns = document.getElementById('btns');
+  for (var n = 2; n <= 9; n++) {
+    var b = document.createElement('button');
+    b.textContent = n + '단';
+    b.onclick = (function (k, el) { return function () { load(k, el); }; })(n, b);
+    btns.appendChild(b);
+  }
+  function load(n, el) {
+    document.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+    el.classList.add('on');
+    // Code.gs의 getGugudan(n)을 불러 결과를 받아 옵니다.
+    google.script.run.withSuccessHandler(show).getGugudan(n);
+  }
+  function show(lines) {
+    document.getElementById('out').innerHTML =
+      lines.map(function (t, i) { return '<li style="animation-delay:' + i * 0.05 + 's">' + t + '</li>'; }).join('');
+  }
+</script>
+</body>
+</html>
