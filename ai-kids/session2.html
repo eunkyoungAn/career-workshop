@@ -33,8 +33,19 @@
 .flow span{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:3px 12px}
 .flow i{font-style:normal;color:var(--red)}
 .why4{margin:0;padding-left:1.2em}.why4 li{margin-bottom:4px}
+.know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.kcard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.kcard h3{margin:0 0 10px;font-family:Jua,sans-serif;font-weight:400;font-size:22px;display:flex;align-items:center;gap:10px}
+.kcard dl{margin:0;display:grid;gap:10px}
+.kcard dt{font-weight:700;color:var(--red);font-size:15px}
+.kcard dd{margin:2px 0 0}
+.kcard ul{margin:4px 0 0;padding-left:1.2em}
+.pay{margin-top:12px;background:#fdecea;border:2px solid var(--red);border-radius:12px;padding:12px 14px;font-size:15px}
+.pay b{color:var(--red)}
+.pay ul{margin:6px 0 0;padding-left:1.2em}
+.src{font-size:13px;color:var(--mute);margin-top:10px}
 .status{font-weight:700}
-@media(max-width:700px){.stops{grid-template-columns:minmax(0,1fr);gap:10px}.stops::before{left:41px;right:auto;top:10px;bottom:10px;width:8px;height:auto}.stops li{flex-direction:row;text-align:left;gap:14px}.stops a{width:72px;height:72px;flex:none;font-size:15px}.goals{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.stops{grid-template-columns:minmax(0,1fr);gap:10px}.stops::before{left:41px;right:auto;top:10px;bottom:10px;width:8px;height:auto}.stops li{flex-direction:row;text-align:left;gap:14px}.stops a{width:72px;height:72px;flex:none;font-size:15px}.goals{grid-template-columns:minmax(0,1fr)}.know{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -75,6 +86,51 @@
 </div>
 </div></section>
 
+<section class="band" id="know"><div class="in">
+<h2>이것만은 알고 가기!</h2>
+<p>실습에서 계속 나오는 두 낱말입니다. 오늘 만드는 웹앱은 <b>앱스크립트</b>가 시트와 화면을 이어 주고, <b>API 키</b>로 내 Gemini AI를 불러 문제를 만듭니다.</p>
+<div class="know">
+<div class="kcard"><h3><span class="no">1</span>API 키</h3>
+<dl>
+<dt>개념</dt>
+<dd>내 프로그램이 AI 같은 외부 서비스를 쓸 때 "이 요청은 내 계정에서 온 것"이라고 알려 주는 <b>열쇠 문자열</b>입니다. 열쇠를 가진 사람은 누구나 내 계정 이름으로 AI를 쓸 수 있으므로, 비밀번호처럼 다룹니다.</dd>
+<dt>언제 사용하는가?</dt>
+<dd>내가 만든 웹앱이나 프로그램이 AI를 <b>직접 불러 결과를 받아 와야 할 때</b> 씁니다. 채팅 화면에서 AI와 대화할 때는 로그인으로 충분해서 키가 필요 없습니다.</dd>
+<dt>사례 예시</dt>
+<dd><ul>
+<li>오늘 실습: 웹앱에서 '학습지 만들기'를 누르면, 앱스크립트가 내 Gemini API 키로 AI에 요청해 문제 3개를 받아 옵니다.</li>
+<li>'비슷한 문제 추천'도 같은 키로 한 번 더 AI를 부릅니다.</li>
+<li>다른 예: 날씨 앱이 기상 서비스의 키로 날씨 정보를 받아 오는 것과 같은 원리입니다.</li>
+</ul></dd>
+</dl>
+<div class="pay"><b>유료 사용 안내</b>
+<ul>
+<li>Google AI Studio에서 처음 만든 키는 <b>무료 등급</b>으로 시작합니다. 정해진 사용 한도 안에서만 쓸 수 있고, 한도를 넘으면 잠시 막힐 뿐 돈이 나가지 않습니다.</li>
+<li><b>결제 계정을 연결하는 순간 유료 등급</b>으로 바뀌어, 쓴 만큼(입력·출력 글자 양 기준) 요금이 나옵니다. 오늘 수업에서는 결제를 연결하지 않습니다.</li>
+<li>무료 등급에서는 입력한 내용이 Google의 서비스 개선에 쓰일 수 있습니다. 아이 이름, 학교, 성적은 넣지 않습니다.</li>
+<li>키는 내 Apps Script의 스크립트 속성에만 넣고, 화면·시트 셀·채팅·단톡방에 붙이지 않습니다. 키가 퍼졌다면 AI Studio에서 바로 삭제하고 새로 만듭니다.</li>
+</ul></div>
+<p class="src">출처: Google, <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini Developer API pricing</a>, <a href="https://ai.google.dev/gemini-api/docs/billing">Billing</a>, <a href="https://ai.google.dev/gemini-api/docs/rate-limits">Rate limits</a> (2026년 12월 9일 확인). 한도와 요금은 바뀔 수 있으니 수업 전에 다시 확인합니다.</p>
+</div>
+<div class="kcard"><h3><span class="no">2</span>앱스크립트</h3>
+<dl>
+<dt>개념</dt>
+<dd>Google 시트, 문서, 드라이브 같은 Google 도구에 <b>붙여 쓰는 작은 프로그램</b>입니다. 별도 서버나 설치 없이 Google 계정만 있으면 무료로 쓸 수 있고, 만든 프로그램을 <b>웹앱 주소</b>로 열 수도 있습니다.</dd>
+<dt>언제 사용하는가?</dt>
+<dd>시트에 쌓인 자료를 읽고 쓰거나, 반복되는 일을 자동으로 처리하거나, 시트를 바탕으로 간단한 화면(웹앱)을 만들고 싶을 때 씁니다.</dd>
+<dt>사례 예시</dt>
+<dd><ul>
+<li>오늘 실습: 시트의 '단원 기준표'를 읽어 단원 목록을 보여 주고, AI가 만든 학습지를 '저장된 학습지' 탭에, 틀린 문항을 '오답노트' 탭에 적습니다.</li>
+<li>메뉴 '학습지 웹앱 &gt; 연결 시험'을 누르면 키 저장 여부와 AI 연결을 점검해 '연결 확인' 탭에 적습니다.</li>
+<li>다른 예: 설문 응답이 시트에 들어오면 담당자에게 메일을 보내기, 매주 출석 시트를 정리하기.</li>
+</ul></dd>
+</dl>
+<p class="ok" style="margin-top:12px">사본을 만들면 시트에 붙은 앱스크립트 코드도 함께 복사됩니다. 처음 실행할 때 "확인되지 않은 앱" 안내가 나오는 것은 내가 만든 스크립트이기 때문이며, 내 계정으로 허용하면 됩니다. 하루에 쓸 수 있는 양(예: 외부 호출 횟수)에 한도가 있지만, 오늘 실습에서 쓰는 양은 그보다 훨씬 적습니다.</p>
+<p class="src">출처: Google, <a href="https://developers.google.com/apps-script/overview">Apps Script overview</a>, <a href="https://developers.google.com/apps-script/guides/web">Web Apps</a>, <a href="https://developers.google.com/apps-script/guides/services/quotas">Quotas for Google Services</a> (2026년 12월 9일 확인).</p>
+</div>
+</div>
+</div></section>
+
 <section class="band soft" id="labs"><div class="in">
 <h2>실습</h2>
 <p>아래 실습을 차례로 진행합니다. <b>실습 이름 옆 체크박스를 표시하면 그 실습 상자가 열리고</b>, 표시를 지우면 닫힙니다. 맨 위 노선도의 교시를 눌러도 해당 상자가 열립니다.</p>
@@ -94,27 +150,25 @@
 <p class="ok" style="margin-top:10px">권한 허용이나 무료 한도 때문에 막히면 손을 들어 주세요. 연결은 '미완료'로 두고, 강사가 준비한 초안이나 '프롬프트 복사'로 다음 실습을 계속할 수 있습니다.</p>
 </div></div>
 
-<div class="lab" id="lab2"><label class="lab-h"><input type="checkbox" aria-controls="lab2b"><span class="lab-t"><b>실습 2. 웹앱에서 학습지 만들기</b><small>2교시 50분 · 내 웹앱으로 복습 문제 3개를 만들고, 직접 풀어 검수한 뒤 저장합니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
+<div class="lab" id="lab2"><label class="lab-h"><input type="checkbox" aria-controls="lab2b"><span class="lab-t"><b>실습 2. 웹앱에서 학습지 만들기</b><small>2교시 50분 · 내 웹앱으로 복습 문제 3개를 만들고, 네 가지 기준으로 검수한 뒤 저장합니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
 <div class="lab-b" id="lab2b" hidden>
 <ol class="steps2">
 <li>내 웹앱 1단계에서 학년·과목·단원을 고릅니다. 처음에는 모두 <b>초4 수학 '분수의 덧셈과 뺄셈'</b>으로 함께 만들고, 시간이 남으면 자녀가 최근에 배운 단원으로 한 번 더 만듭니다.</li>
 <li>2단계 '학습지 만들기'를 누릅니다. 학생용 문제지와 부모용 정답·해설이 따로 나오는지 확인합니다.</li>
 <li>부모용 정답지를 보기 전에 학생용 문제지를 <b>직접 풀어 봅니다</b>. 짝이 있으면 서로 문제지를 바꿔 풉니다. 푼 답은 실습 3에서 채점에 씁니다.</li>
-<li>아래 질문으로 범위를 벗어난 문항이나 틀린 정답을 찾고, 고친 이유를 한 줄로 씁니다.</li>
-<li>4단계 검수 항목을 모두 체크하고 '검수 완료, 저장하기'를 누릅니다. 시트의 '저장된 학습지' 탭에 한 줄이 생겼는지 봅니다.</li>
+<li>웹앱 <b>4단계 '검수하고 저장하기'</b>의 네 항목을 아래 표대로 하나씩 확인합니다. 문제가 있는 문항은 어떻게 고칠지와 그 이유를 <b>검수 메모</b> 칸에 한 줄로 씁니다. 문제가 너무 많으면 '학습지 만들기'를 다시 눌러 새로 만듭니다.</li>
+<li>네 항목을 모두 체크하면 '검수 완료, 저장하기' 버튼이 켜집니다. 저장한 뒤 시트의 '저장된 학습지' 탭에 한 줄이 생겼는지 보고, 검수 메모대로 그 칸의 문제나 해설을 직접 고쳐 완성본으로 만듭니다. 웹앱 화면의 학습지는 고칠 수 없고, 시트에서 고칩니다.</li>
 </ol>
-<div class="two">
-<div class="sheet"><h3>범위를 벗어났는지 보는 질문</h3><ul>
-<li>단원 기준표의 출제 범위 안에 있는가?</li>
-<li>아직 배우지 않은 개념이나 낱말이 들어 있지 않은가?</li>
-<li>정답을 직접 계산해 보면 맞는가? 해설의 풀이 과정도 맞는가?</li>
-<li>해설이 아이 학년이 읽고 이해할 수 있는 말인가?</li></ul></div>
-<div><label class="qz-lab" style="display:grid;gap:6px">고친 이유 한 줄<textarea class="qz-ta" id="fix1" rows="3" placeholder="예: 3번은 분모가 다른 분수라 배운 범위를 벗어나서, 분모가 같은 분수로 바꿨다."></textarea></label>
-<p class="ok">이 칸의 내용은 이 브라우저에만 저장됩니다.</p></div>
-</div>
-<h4 class="lab-sub">학습지 검수표</h4>
-<ul class="checks" id="rev2"></ul>
-<p class="ybox" id="rev2Out" aria-live="polite"></p>
+<h4 class="lab-sub">왜 검수하나요</h4>
+<p>AI는 그럴듯해 보이지만 <b>틀린 정답, 아직 안 배운 내용, 아이가 못 알아듣는 해설</b>을 섞어 만들 수 있습니다. 아이는 학습지를 그대로 믿고 풀기 때문에, 아이에게 주기 전에 부모가 한 번 거르는 단계가 검수입니다. 웹앱도 네 항목을 모두 체크해야 저장되도록 만들어 두었습니다.</p>
+<h4 class="lab-sub">무엇을 검수하나요: 웹앱 4단계의 네 항목</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>검수 항목</th><th>이렇게 확인합니다</th><th>이런 게 보이면 고칩니다</th></tr></thead><tbody>
+<tr><td><b>1. 출제 범위 안에 있다</b></td><td>웹앱 1단계에 나온 단원 정보의 '출제 범위'와 '제외·확인'을 보고, 문항마다 그 범위 안인지 비교합니다.</td><td>초4 '분모가 같은 분수' 단원인데 1/2 + 1/3처럼 분모가 다른 분수가 나옴 → 분모가 같은 분수로 바꿉니다.</td></tr>
+<tr><td><b>2. 정답을 직접 풀어 확인했다</b></td><td>부모용 정답지를 보기 전에 먼저 풀고, 내 답과 AI 정답을 맞춰 봅니다. 해설의 풀이 과정도 한 줄씩 따라가 봅니다.</td><td>정답이 틀림, 또는 정답은 맞는데 해설 중간 계산이 틀림 → 정답과 해설을 고칩니다.</td></tr>
+<tr><td><b>3. 해설이 아이 학년 말이다</b></td><td>아이가 혼자 읽고 이해할 수 있는 낱말과 문장인지 소리 내어 읽어 봅니다.</td><td>초4 해설에 '통분', '약분' 같은 아직 안 배운 말이나 어려운 기호가 나옴 → 쉬운 말로 바꿉니다.</td></tr>
+<tr><td><b>4. 개인정보가 없다</b></td><td>문제와 해설에 아이 이름, 학교, 성적이 들어 있지 않은지 봅니다.</td><td>실제 아이 이름이나 학교 이름이 들어감 → '민지'처럼 지어낸 이름으로 바꿉니다.</td></tr>
+</tbody></table></div>
+<p class="ok">검수 메모 예시: "3번은 분모가 다른 분수라 배운 범위를 벗어나서, 분모가 같은 분수로 바꿨다." 메모는 학습지와 함께 '저장된 학습지' 탭에 남아, 나중에 왜 고쳤는지 다시 볼 수 있습니다.</p>
 </div></div>
 
 <div class="lab" id="lab3"><label class="lab-h"><input type="checkbox" aria-controls="lab3b"><span class="lab-t"><b>실습 3. 오답노트 적고 추천 문제 만들기</b><small>3교시 60분 · 푼 답을 채점해 틀린 문항을 오답노트에 적고, 그 오답으로 비슷한 문제를 받습니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
@@ -168,15 +222,11 @@ function checklist(id,key,items,after){let v=store.get(key,[]);
 
 checklist('pre','aik3-pre',['개인 Google 계정으로 Google AI Studio에 들어갈 수 있다.','같은 계정으로 Google 시트와 Apps Script를 열 수 있다.','자녀의 학년과 최근에 배운 단원을 적어 왔다.','학습지를 만들 때 어려웠던 점을 한 가지 떠올렸다.']);
 
-const R2=['단원 기준표의 출제 범위 안에 있다.','정답과 해설을 직접 풀어 확인했다.','해설이 아이 학년이 이해할 수 있는 말이다.','학생용 문제지와 부모용 정답지가 나뉘어 있다.','고친 곳이 있다면 이유를 한 줄로 적었다.','아이 이름, 학교, 성적이 들어 있지 않다.'];
-const r2=checklist('rev2','aik4-rev2',R2,()=>r2Out());
-const r2Out=()=>{const n=r2().length;$('rev2Out').textContent=n===R2.length?'검수를 마쳤어요. 웹앱에서 저장하고 실습 3으로 넘어가세요.':`${R2.length}개 중 ${n}개 확인. 체크박스에 표시해 보세요.`};r2Out();
 const R3=['오답노트 탭에 틀린 문항과 틀린 이유가 저장되었다.','추천 문제가 같은 단원 범위 안에 있다.','추천 문제를 직접 풀어 정답과 해설을 확인했다.','틀린 이유에 맞는 연습이 되는 문제다.','아이 이름, 학교, 성적이 들어 있지 않다.'];
 const r3=checklist('rev3','aik3-rev3',R3,()=>r3Out());
 const r3Out=()=>{const n=r3().length;$('rev3Out').textContent=n===R3.length?'추천 문제까지 확인했어요. 아이에게 줄 복습 문제로 쓸 수 있어요.':`${R3.length}개 중 ${n}개 확인.`};r3Out();
 
 
-let fx=store.get('aik3-fix','');$('fix1').value=fx;$('fix1').addEventListener('input',e=>store.set('aik3-fix',e.target.value));
 
 const TE=['연결 시험에서 정상이 나왔다.','나만 접속하는 내 웹앱 주소가 열린다.','내 웹앱으로 학습지를 만들어 저장했다.','틀린 문항을 오답노트에 저장했다.','비슷한 문제 추천을 1회 받았다.'];
 const LE=['학습지가 단원 기준표의 출제 범위 안에 있다.','AI 초안의 오류를 하나 찾아 고치고 이유를 적었다.','틀린 이유를 골라 오답노트에 기록했다.','추천 문제를 직접 풀어 보고 아이에게 줄지 판단했다.'];
