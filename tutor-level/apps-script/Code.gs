@@ -5,7 +5,8 @@
  *   1) '문제은행' 탭에 정리한 내 문제 가운데 검수를 마친 것만 골라 레벨 확인 문제집을 만듭니다.
  *   2) 문제집을 학생용 문제지와 교사용 정답·판정표로 나눠 인쇄합니다.
  *   3) 학생 답을 O/X로 채점하면 레벨별 정답률로 시작 레벨을 판정하고 '채점 결과' 탭에 남깁니다.
- *   4) (선택) Gemini API 키가 있으면, 검수한 문제를 본보기로 비슷한 문제 초안을 만들어 '미검수'로 추가합니다.
+ *   4) 틀린 문항은 틀린 이유와 함께 '오답노트' 탭에 쌓고, 문제은행에서 비슷한 문제를 추천합니다.
+ *   5) (선택) Gemini API 키가 있으면, 검수한 문제를 본보기로 비슷한 문제 초안을 만들어 '미검수'로 추가합니다.
  *
  * [강사] 원본에는 API 키를 넣지 않습니다. 참가자에게는 보기 권한 링크만 나눕니다.
  * [참가자] 파일 > 사본 만들기 후, 내 사본에서만 키 저장(선택)과 배포를 합니다.
@@ -22,6 +23,7 @@ var BANK_SHEET = '문제은행';
 var BOOK_SHEET = '문제집';
 var RESULT_SHEET = '채점 결과';
 var CHECK_SHEET = '연결 확인';
+var WRONG_SHEET = '오답노트';
 
 var REVIEWED = '검수완료';
 var UNREVIEWED = '미검수';
@@ -30,6 +32,8 @@ var AREAS = ['수와 연산', '변화와 관계', '도형과 측정', '자료와
 var BANK_HEADER = ['문항 ID', '레벨', '영역', '유형', '문제', '보기', '정답', '해설', '배점', '출처', '검수', '검수 메모', '포함'];
 var C = { id: 0, level: 1, area: 2, type: 3, question: 4, choices: 5, answer: 6, explanation: 7, points: 8, source: 9, review: 10, reviewNote: 11, include: 12 };
 var BOOK_HEADER = ['문제집 ID', '만든 시각', '제목', '문항 수', '레벨별 문항 수', '문항 ID 목록', '구성 정보(JSON)'];
+var WRONG_HEADER = ['기록 시각', '학생 기호', '문제집 ID', '문항 ID', '레벨', '영역', '문제', '정답', '틀린 이유', '메모'];
+var WHY_LIST = ['계산 실수', '개념을 몰라서', '문제를 잘못 읽어서', '시간 부족', '기타'];
 var RESULT_HEADER = ['채점 시각', '문제집 ID', '학생 기호', '총점', '레벨별 정답률', '판정 레벨', '보완할 영역', '틀린 문항 번호', '메모'];
 
 /* ---------- 기본 ---------- */
@@ -413,7 +417,7 @@ function judge_(items, marks, levels) {
 
 function pct_(r) { return r === null ? '-' : Math.round(r * 100) + '%'; }
 
-/** arg = [문제집 ID, 학생 기호, {문항ID: true/false}, 메모] */
+/** arg = [문제집 ID, 학생 기호, {문항ID: true/false}, 메모, {문항ID: {why, note}}(틀린 문항의 이유, 선택)] */
 function scoreTest(arg) {
   var bookId = arg[0], student = String(arg[1] || '').trim(), marks = arg[2] || {}, memo = String(arg[3] || '').trim();
   if (!student) throw new Error('학생 기호를 적어 주세요. 예: 학생A');
@@ -434,7 +438,80 @@ function scoreTest(arg) {
     r.wrong.join(', ') || '없음', memo
   ]]);
   r.bookId = b.id; r.student = student;
+  r.noted = saveWrong_(b, student, marks, arg[4] || {});
   return r;
+}
+
+/* ---------- 오답노트 ---------- */
+
+/** 틀린 문항을 이유·메모와 함께 '오답노트' 탭에 한 줄씩 남깁니다. */
+function saveWrong_(b, student, marks, reasons) {
+  var t = now_();
+  var rows = b.items.filter(function (it) { return marks[it.id] === false; }).map(function (it) {
+    var r = reasons[it.id] || {};
+    var why = WHY_LIST.indexOf(r.why) >= 0 ? r.why : '미기록';
+    return [t, student, b.id, it.id, it.level, it.area, it.question, it.answer, why, String(r.note || '').slice(0, 200)];
+  });
+  if (!rows.length) return 0;
+  var sh = sheet_(WRONG_SHEET, WRONG_HEADER);
+  var start = sh.getLastRow() + 1;
+  sh.getRange(start, 1, rows.length, WRONG_HEADER.length).setNumberFormat('@').setValues(rows);
+  return rows.length;
+}
+
+function readWrong_() {
+  var rows = sheet_(WRONG_SHEET, WRONG_HEADER).getDataRange().getDisplayValues();
+  var out = [];
+  for (var i = 1; i < rows.length; i++) {
+    var d = rows[i];
+    if (!d[1] || !d[3]) continue;
+    out.push({ time: d[0], student: d[1], bookId: d[2], id: d[3], level: d[4], area: d[5], question: d[6], answer: d[7], why: d[8], note: d[9] });
+  }
+  return out;
+}
+
+/**
+ * 비슷한 문제 추천: 문제은행의 검수완료 문항 가운데
+ *   1순위 같은 레벨·같은 영역, 2순위 같은 영역의 한 단계 아래 레벨에서 고릅니다.
+ * 그 학생이 이미 푼 문제집의 문항과 다른 오답 추천에 이미 나온 문항은 빼고, 오답마다 최대 2개를 고릅니다.
+ */
+function recommend_(notes, bank, levels, seen) {
+  var lo = levels.map(function (l) { return l.level; });
+  var used = {};
+  return notes.map(function (n) {
+    var k = lo.indexOf(n.level);
+    var pool = bank.filter(function (x) { return x.review === REVIEWED && !seen[x.id] && !used[x.id] && x.area === n.area; });
+    var same = pool.filter(function (x) { return x.level === n.level; });
+    var lower = k > 0 ? pool.filter(function (x) { return x.level === lo[k - 1]; }) : [];
+    var pick = same.slice(0, 2).map(function (x) { return { item: x, why: '같은 레벨·영역' }; });
+    lower.slice(0, 2 - pick.length).forEach(function (x) { pick.push({ item: x, why: '한 단계 아래 레벨, 같은 영역' }); });
+    pick.forEach(function (p) { used[p.item.id] = true; });
+    n.recs = pick.map(function (p) {
+      var x = p.item;
+      return { id: x.id, level: x.level, area: x.area, question: x.question, choices: x.choices, answer: x.answer, explanation: x.explanation, why: p.why };
+    });
+    return n;
+  });
+}
+
+/** 학생 기호 목록과, 고른 학생의 오답노트(최근 것이 위)와 추천 문항을 돌려줍니다. */
+function getWrongNotes(student) {
+  var all = readWrong_();
+  var students = [];
+  all.forEach(function (n) { if (students.indexOf(n.student) < 0) students.push(n.student); });
+  student = String(student || '').trim();
+  if (!student) return { students: students, notes: [], byWhy: {} };
+  var notes = all.filter(function (n) { return n.student === student; }).reverse();
+  var seen = {};
+  var books = {};
+  getBooklets().forEach(function (b) { books[b.id] = b; });
+  notes.forEach(function (n) {
+    seen[n.id] = true;
+    (books[n.bookId] ? books[n.bookId].items : []).forEach(function (x) { seen[x.id] = true; });
+  });
+  var byWhy = {};
+  notes.forEach(function (n) { byWhy[n.why] = (byWhy[n.why] || 0) + 1; });
+  return { students: students, student: student, notes: recommend_(notes, readBank_(), getLevels_(), seen), byWhy: byWhy };
 }
 
 /* ---------- 연결 확인 ---------- */

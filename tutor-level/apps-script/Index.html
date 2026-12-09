@@ -88,6 +88,14 @@ summary{cursor:pointer;color:var(--blue);font-weight:700}
 .ox button{font:700 15px "Noto Sans KR",sans-serif;width:44px;height:36px;border-radius:8px;border:1.5px solid var(--ink);background:#fff;cursor:pointer}
 .ox button[aria-pressed=true].o{background:var(--ok);border-color:var(--ok);color:#fff}
 .ox button[aria-pressed=true].x{background:var(--red);border-color:var(--red);color:#fff}
+.mk .why{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px}
+.mk .why[hidden]{display:none}
+.mk .why select{flex:0 1 180px;width:auto;padding:6px 10px}.mk .why input{flex:1 1 200px;padding:6px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:#fdecea;color:#9f2716;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700}
+.wn{border:1.5px solid var(--line);border-left:5px solid var(--red);border-radius:12px;padding:10px 14px;background:#fff}
+.rec{margin:8px 0 0;padding:8px 12px;background:var(--sky);border-radius:10px;font-size:15px}
+.rec ol{margin:4px 0 0;padding-left:1.3em}.rec li{margin-bottom:6px}
 .bar{height:12px;background:#eee;border-radius:99px;overflow:hidden;min-width:80px}
 .bar i{display:block;height:100%;background:var(--blue)}
 .bar i.pass{background:var(--ok)}
@@ -182,6 +190,13 @@ footer{background:var(--yel);padding:16px 0;font-size:14px}
 <div id="scoreOut"></div>
 </section>
 
+<section class="step noprint"><h2><span class="no">6</span>오답노트와 비슷한 문제 추천</h2>
+<p class="muted">5단계에서 X로 채점한 문항이 틀린 이유와 함께 '오답노트' 탭에 쌓입니다. 학생 기호를 고르면 오답과, 문제은행에서 고른 비슷한 문제(검수완료만)를 보여 줍니다.</p>
+<div class="row"><label class="f">학생 기호<select id="wnStudent"></select></label><button class="btn main" type="button" id="wnLoad">오답노트 보기</button></div>
+<div id="wnMsg" aria-live="polite"></div>
+<div id="wnOut"></div>
+</section>
+
 </div></main>
 
 <footer><div class="in">커리어캐쳐 · 과외 교사용 레벨 테스트 문제집 만들기 · 내 계정에서만 작동하는 개인용 웹앱</div></footer>
@@ -190,7 +205,9 @@ footer{background:var(--yel);padding:16px 0;font-size:14px}
 (function(){
 var DEMO=(typeof google==='undefined'||!google.script||!google.script.run);
 var $=function(id){return document.getElementById(id)};
-var S={levels:[],items:[],areas:[],booklets:[],marks:{}};
+var S={levels:[],items:[],areas:[],booklets:[],marks:{},reasons:{}};
+var WHY_LIST=['계산 실수','개념을 몰라서','문제를 잘못 읽어서','시간 부족','기타'];
+var demoNotes=[];
 var REVIEWED='검수완료';
 var REVIEW_CHECKS=['직접 풀어 정답을 확인했다.','이 레벨·영역에 맞는 개념만 묻는다.','문장과 숫자가 학생이 읽기에 자연스럽다.'];
 
@@ -240,7 +257,17 @@ function demo(fn,arg){
   var b={id:'LT-미리보기-'+(demoBooks.length+1),created:'미리보기',title:arg,items:items.map(function(x){return {id:x.id,level:x.level,area:x.area,type:x.type,question:x.question,choices:x.choices,answer:x.answer,explanation:x.explanation,points:x.points}})};
   demoBooks.unshift(b);return b}
  if(fn==='getBooklets')return demoBooks;
- if(fn==='scoreTest'){var bk=demoBooks.filter(function(x){return x.id===arg[0]})[0];var r=judge(bk.items,arg[2],S.levels);r.bookId=bk.id;r.student=arg[1];return r}
+ if(fn==='scoreTest'){var bk=demoBooks.filter(function(x){return x.id===arg[0]})[0];var r=judge(bk.items,arg[2],S.levels);r.bookId=bk.id;r.student=arg[1];
+  var rs=arg[4]||{};r.noted=0;bk.items.forEach(function(x){if(arg[2][x.id]===false){r.noted++;var q=rs[x.id]||{};demoNotes.push({time:'미리보기',student:arg[1],bookId:bk.id,id:x.id,level:x.level,area:x.area,question:x.question,answer:x.answer,why:q.why||'미기록',note:q.note||''})}});return r}
+ if(fn==='getWrongNotes'){var sts=[];demoNotes.forEach(function(n){if(sts.indexOf(n.student)<0)sts.push(n.student)});if(!arg)return {students:sts,notes:[],byWhy:{}};
+  var ns=demoNotes.filter(function(n){return n.student===arg}).slice().reverse().map(function(n){return JSON.parse(JSON.stringify(n))});var seen={},used={},by={};
+  ns.forEach(function(n){seen[n.id]=true;var b=demoBooks.filter(function(x){return x.id===n.bookId})[0];(b?b.items:[]).forEach(function(x){seen[x.id]=true});by[n.why]=(by[n.why]||0)+1});
+  var lo=S.levels.map(function(l){return l.level});
+  ns.forEach(function(n){var k=lo.indexOf(n.level);var pool=S.items.filter(function(x){return x.review===REVIEWED&&!seen[x.id]&&!used[x.id]&&x.area===n.area});
+   var pick=pool.filter(function(x){return x.level===n.level}).slice(0,2).map(function(x){return {item:x,why:'같은 레벨·영역'}});
+   if(k>0)pool.filter(function(x){return x.level===lo[k-1]}).slice(0,2-pick.length).forEach(function(x){pick.push({item:x,why:'한 단계 아래 레벨, 같은 영역'})});
+   pick.forEach(function(p){used[p.item.id]=true});n.recs=pick.map(function(p){var x=p.item;return {id:x.id,level:x.level,area:x.area,question:x.question,choices:x.choices,answer:x.answer,explanation:x.explanation,why:p.why}})});
+  return {students:sts,student:arg,notes:ns,byWhy:by}}
 }
 function call(fn,arg,ok,fail){
  if(DEMO){setTimeout(function(){try{ok(demo(fn,arg))}catch(e){fail(e)}},300);return}
@@ -342,13 +369,18 @@ function renderBookSel(sel){var s=$('bookSel');s.innerHTML='';
  if(sel)s.value=sel;renderMarks()}
 function curBook(){var id=$('bookSel').value;return S.booklets.filter(function(b){return b.id===id})[0]}
 function renderMarks(){
- var box=$('marks');box.innerHTML='';S.marks={};$('scoreOut').innerHTML='';$('scoreMsg').innerHTML='';
+ var box=$('marks');box.innerHTML='';S.marks={};S.reasons={};$('scoreOut').innerHTML='';$('scoreMsg').innerHTML='';
  var b=curBook();if(!b){updateMarkSum();return}
  b.items.forEach(function(x,i){
   var o=el('button',{type:'button',cls:'o','aria-pressed':'false','aria-label':(i+1)+'번 맞음',text:'O'}),xx=el('button',{type:'button',cls:'x','aria-pressed':'false','aria-label':(i+1)+'번 틀림',text:'X'});
-  function set(v){S.marks[x.id]=v;o.setAttribute('aria-pressed',String(v===true));xx.setAttribute('aria-pressed',String(v===false));updateMarkSum()}
+  var why=el('select',{'aria-label':(i+1)+'번 틀린 이유'});opts(why,WHY_LIST,'틀린 이유 고르기');
+  var note=el('input',{type:'text',maxlength:'200','aria-label':(i+1)+'번 메모',placeholder:'메모(선택) 예: 부호를 빠뜨림'});
+  var wrap=el('div',{cls:'why'},[why,note]);wrap.hidden=true;
+  function keep(){S.reasons[x.id]={why:why.value,note:note.value}}
+  why.addEventListener('change',keep);note.addEventListener('input',keep);
+  function set(v){S.marks[x.id]=v;o.setAttribute('aria-pressed',String(v===true));xx.setAttribute('aria-pressed',String(v===false));wrap.hidden=(v!==false);if(v===false)keep();else delete S.reasons[x.id];updateMarkSum()}
   o.addEventListener('click',function(){set(true)});xx.addEventListener('click',function(){set(false)});
-  box.appendChild(el('div',{cls:'mk'},[el('span',{cls:'n',text:(i+1)+'번'}),el('span',{cls:'s',text:x.level+' · 정답 '+x.answer+' · '+x.question}),el('div',{cls:'ox'},[o,xx])]))});
+  box.appendChild(el('div',{cls:'mk'},[el('span',{cls:'n',text:(i+1)+'번'}),el('span',{cls:'s',text:x.level+' · 정답 '+x.answer+' · '+x.question}),el('div',{cls:'ox'},[o,xx]),wrap]))});
  updateMarkSum()}
 function updateMarkSum(){var b=curBook();var n=b?b.items.length:0;var m=Object.keys(S.marks).length;
  $('markSum').textContent=b?('채점 '+m+' / '+n+'문항. 학생이 비워 둔 문항은 X로 표시합니다.'):'문제집을 먼저 만드세요.';$('score').disabled=!(b&&m===n)}
@@ -367,6 +399,28 @@ function renderResult(r){
   el('p',null,[el('b',{text:'틀린 문항 번호 '}),r.wrong.length?r.wrong.join(', '):'없음'])
  ]));
 }
+
+/* ---------- 오답노트 ---------- */
+function loadStudents(sel){call('getWrongNotes','',function(d){var s=$('wnStudent');opts(s,d.students||[],(d.students||[]).length?null:'아직 오답 기록이 없습니다');if(sel&&(d.students||[]).indexOf(sel)>=0)s.value=sel},function(){})}
+function renderNotes(d){var out=$('wnOut');out.innerHTML='';
+ if(!d.notes.length){out.appendChild(el('p',{cls:'muted',text:'이 학생의 오답 기록이 없습니다.'}));return}
+ out.appendChild(el('p',null,[el('b',{text:d.student+' · 오답 '+d.notes.length+'개 '})]));
+ out.appendChild(el('div',{cls:'chips'},Object.keys(d.byWhy).map(function(k){return el('span',{cls:'chip',text:k+' '+d.byWhy[k]})})));
+ var list=el('div',{cls:'list'});
+ d.notes.forEach(function(n){
+  var rec;
+  if(n.recs&&n.recs.length){rec=el('div',{cls:'rec'},[el('b',{text:'비슷한 문제 추천'}),el('ol',null,n.recs.map(function(r){return el('li',null,[
+   el('div',{cls:'meta'},[el('span',{cls:'tag lv',text:r.level}),el('span',{cls:'tag',text:r.area}),el('span',{text:r.id+' · '+r.why})]),
+   el('p',{cls:'qt',text:r.question}),r.choices?el('p',{cls:'ch',text:r.choices}):null,
+   el('details',null,[el('summary',{text:'정답·해설'}),el('p',{text:'정답: '+r.answer}),el('p',{cls:'muted',text:r.explanation})])])}))])}
+  else rec=el('p',{cls:'muted',text:'문제은행에 추천할 검수완료 문항이 없습니다. 2단계의 "내 문제를 본보기로 새로 만들기"로 '+n.id+'와 비슷한 문제를 만들어 검수해 보세요.'});
+  list.appendChild(el('div',{cls:'wn'},[
+   el('div',{cls:'meta'},[el('span',{cls:'tag lv',text:n.level}),el('span',{cls:'tag',text:n.area}),el('span',{cls:'tag no',text:n.why}),el('span',{text:n.id+' · '+n.time})]),
+   el('p',{cls:'qt',text:n.question}),el('p',{cls:'muted',text:'정답 '+n.answer+(n.note?' · 메모: '+n.note:'')}),rec]))});
+ out.appendChild(list)}
+$('wnLoad').addEventListener('click',function(){var st=$('wnStudent').value;if(!st){msg($('wnMsg'),'err','오답 기록이 있는 학생이 없습니다. 5단계에서 먼저 채점하세요.');return}
+ msg($('wnMsg'),'info','오답노트를 읽는 중입니다.',true);
+ call('getWrongNotes',st,function(d){$('wnMsg').innerHTML='';renderNotes(d)},function(e){msg($('wnMsg'),'err',errText(e))})});
 
 /* ---------- 이벤트 ---------- */
 function renderAll(){renderCover();renderList();renderModelSel()}
@@ -399,13 +453,14 @@ $('bookSel').addEventListener('change',renderMarks);
 $('score').addEventListener('click',function(){var b=curBook();if(!b)return;var st=$('student').value.trim();
  if(!st){msg($('scoreMsg'),'err','학생 기호를 적어 주세요. 예: 학생A');return}
  $('score').disabled=true;msg($('scoreMsg'),'info','판정하는 중입니다.',true);
- call('scoreTest',[b.id,st,S.marks,$('memo').value],function(r){$('score').disabled=false;msg($('scoreMsg'),'ok',DEMO?'미리보기에서는 저장하지 않습니다. 실제 웹앱에서는 채점 결과 탭에 한 줄로 저장됩니다.':"'채점 결과' 탭에 저장했습니다.");renderResult(r)},
+ call('scoreTest',[b.id,st,S.marks,$('memo').value,S.reasons],function(r){$('score').disabled=false;var wn=r.noted?' 틀린 '+r.noted+'문항은 오답노트에 적었습니다.':'';msg($('scoreMsg'),'ok',(DEMO?'미리보기에서는 시트에 저장하지 않습니다. 실제 웹앱에서는 채점 결과 탭에 한 줄로 저장됩니다.':"'채점 결과' 탭에 저장했습니다.")+wn);renderResult(r);loadStudents(st)},
   function(e){$('score').disabled=false;msg($('scoreMsg'),'err',errText(e))})});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-print]');if(!b)return;['stuSheet','tchSheet'].forEach(function(id){$(id).classList.toggle('pick',id===b.dataset.print)});window.print()});
 
 if(DEMO)$('demoBar').hidden=false;
 load();
 call('getBooklets',null,function(list){S.booklets=list||[];renderBookSel()},function(){renderBookSel()});
+loadStudents();
 })();
 </script>
 </body>
