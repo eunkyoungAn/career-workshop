@@ -94,27 +94,25 @@
 <p class="ok" style="margin-top:10px">권한 허용이나 무료 한도 때문에 막히면 손을 들어 주세요. 연결은 '미완료'로 두고, 강사가 준비한 초안이나 '프롬프트 복사'로 다음 실습을 계속할 수 있습니다.</p>
 </div></div>
 
-<div class="lab" id="lab2"><label class="lab-h"><input type="checkbox" aria-controls="lab2b"><span class="lab-t"><b>실습 2. 웹앱에서 학습지 만들기</b><small>2교시 50분 · 내 웹앱으로 복습 문제 3개를 만들고, 직접 풀어 검수한 뒤 저장합니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
+<div class="lab" id="lab2"><label class="lab-h"><input type="checkbox" aria-controls="lab2b"><span class="lab-t"><b>실습 2. 웹앱에서 학습지 만들기</b><small>2교시 50분 · 내 웹앱으로 복습 문제 3개를 만들고, 네 가지 기준으로 검수한 뒤 저장합니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
 <div class="lab-b" id="lab2b" hidden>
 <ol class="steps2">
 <li>내 웹앱 1단계에서 학년·과목·단원을 고릅니다. 처음에는 모두 <b>초4 수학 '분수의 덧셈과 뺄셈'</b>으로 함께 만들고, 시간이 남으면 자녀가 최근에 배운 단원으로 한 번 더 만듭니다.</li>
 <li>2단계 '학습지 만들기'를 누릅니다. 학생용 문제지와 부모용 정답·해설이 따로 나오는지 확인합니다.</li>
 <li>부모용 정답지를 보기 전에 학생용 문제지를 <b>직접 풀어 봅니다</b>. 짝이 있으면 서로 문제지를 바꿔 풉니다. 푼 답은 실습 3에서 채점에 씁니다.</li>
-<li>아래 질문으로 범위를 벗어난 문항이나 틀린 정답을 찾고, 고친 이유를 한 줄로 씁니다.</li>
-<li>4단계 검수 항목을 모두 체크하고 '검수 완료, 저장하기'를 누릅니다. 시트의 '저장된 학습지' 탭에 한 줄이 생겼는지 봅니다.</li>
+<li>웹앱 <b>4단계 '검수하고 저장하기'</b>의 네 항목을 아래 표대로 하나씩 확인합니다. 문제가 있는 문항은 어떻게 고칠지와 그 이유를 <b>검수 메모</b> 칸에 한 줄로 씁니다. 문제가 너무 많으면 '학습지 만들기'를 다시 눌러 새로 만듭니다.</li>
+<li>네 항목을 모두 체크하면 '검수 완료, 저장하기' 버튼이 켜집니다. 저장한 뒤 시트의 '저장된 학습지' 탭에 한 줄이 생겼는지 보고, 검수 메모대로 그 칸의 문제나 해설을 직접 고쳐 완성본으로 만듭니다. 웹앱 화면의 학습지는 고칠 수 없고, 시트에서 고칩니다.</li>
 </ol>
-<div class="two">
-<div class="sheet"><h3>범위를 벗어났는지 보는 질문</h3><ul>
-<li>단원 기준표의 출제 범위 안에 있는가?</li>
-<li>아직 배우지 않은 개념이나 낱말이 들어 있지 않은가?</li>
-<li>정답을 직접 계산해 보면 맞는가? 해설의 풀이 과정도 맞는가?</li>
-<li>해설이 아이 학년이 읽고 이해할 수 있는 말인가?</li></ul></div>
-<div><label class="qz-lab" style="display:grid;gap:6px">고친 이유 한 줄<textarea class="qz-ta" id="fix1" rows="3" placeholder="예: 3번은 분모가 다른 분수라 배운 범위를 벗어나서, 분모가 같은 분수로 바꿨다."></textarea></label>
-<p class="ok">이 칸의 내용은 이 브라우저에만 저장됩니다.</p></div>
-</div>
-<h4 class="lab-sub">학습지 검수표</h4>
-<ul class="checks" id="rev2"></ul>
-<p class="ybox" id="rev2Out" aria-live="polite"></p>
+<h4 class="lab-sub">왜 검수하나요</h4>
+<p>AI는 그럴듯해 보이지만 <b>틀린 정답, 아직 안 배운 내용, 아이가 못 알아듣는 해설</b>을 섞어 만들 수 있습니다. 아이는 학습지를 그대로 믿고 풀기 때문에, 아이에게 주기 전에 부모가 한 번 거르는 단계가 검수입니다. 웹앱도 네 항목을 모두 체크해야 저장되도록 만들어 두었습니다.</p>
+<h4 class="lab-sub">무엇을 검수하나요: 웹앱 4단계의 네 항목</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>검수 항목</th><th>이렇게 확인합니다</th><th>이런 게 보이면 고칩니다</th></tr></thead><tbody>
+<tr><td><b>1. 출제 범위 안에 있다</b></td><td>웹앱 1단계에 나온 단원 정보의 '출제 범위'와 '제외·확인'을 보고, 문항마다 그 범위 안인지 비교합니다.</td><td>초4 '분모가 같은 분수' 단원인데 1/2 + 1/3처럼 분모가 다른 분수가 나옴 → 분모가 같은 분수로 바꿉니다.</td></tr>
+<tr><td><b>2. 정답을 직접 풀어 확인했다</b></td><td>부모용 정답지를 보기 전에 먼저 풀고, 내 답과 AI 정답을 맞춰 봅니다. 해설의 풀이 과정도 한 줄씩 따라가 봅니다.</td><td>정답이 틀림, 또는 정답은 맞는데 해설 중간 계산이 틀림 → 정답과 해설을 고칩니다.</td></tr>
+<tr><td><b>3. 해설이 아이 학년 말이다</b></td><td>아이가 혼자 읽고 이해할 수 있는 낱말과 문장인지 소리 내어 읽어 봅니다.</td><td>초4 해설에 '통분', '약분' 같은 아직 안 배운 말이나 어려운 기호가 나옴 → 쉬운 말로 바꿉니다.</td></tr>
+<tr><td><b>4. 개인정보가 없다</b></td><td>문제와 해설에 아이 이름, 학교, 성적이 들어 있지 않은지 봅니다.</td><td>실제 아이 이름이나 학교 이름이 들어감 → '민지'처럼 지어낸 이름으로 바꿉니다.</td></tr>
+</tbody></table></div>
+<p class="ok">검수 메모 예시: "3번은 분모가 다른 분수라 배운 범위를 벗어나서, 분모가 같은 분수로 바꿨다." 메모는 학습지와 함께 '저장된 학습지' 탭에 남아, 나중에 왜 고쳤는지 다시 볼 수 있습니다.</p>
 </div></div>
 
 <div class="lab" id="lab3"><label class="lab-h"><input type="checkbox" aria-controls="lab3b"><span class="lab-t"><b>실습 3. 오답노트 적고 추천 문제 만들기</b><small>3교시 60분 · 푼 답을 채점해 틀린 문항을 오답노트에 적고, 그 오답으로 비슷한 문제를 받습니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
@@ -168,15 +166,11 @@ function checklist(id,key,items,after){let v=store.get(key,[]);
 
 checklist('pre','aik3-pre',['개인 Google 계정으로 Google AI Studio에 들어갈 수 있다.','같은 계정으로 Google 시트와 Apps Script를 열 수 있다.','자녀의 학년과 최근에 배운 단원을 적어 왔다.','학습지를 만들 때 어려웠던 점을 한 가지 떠올렸다.']);
 
-const R2=['단원 기준표의 출제 범위 안에 있다.','정답과 해설을 직접 풀어 확인했다.','해설이 아이 학년이 이해할 수 있는 말이다.','학생용 문제지와 부모용 정답지가 나뉘어 있다.','고친 곳이 있다면 이유를 한 줄로 적었다.','아이 이름, 학교, 성적이 들어 있지 않다.'];
-const r2=checklist('rev2','aik4-rev2',R2,()=>r2Out());
-const r2Out=()=>{const n=r2().length;$('rev2Out').textContent=n===R2.length?'검수를 마쳤어요. 웹앱에서 저장하고 실습 3으로 넘어가세요.':`${R2.length}개 중 ${n}개 확인. 체크박스에 표시해 보세요.`};r2Out();
 const R3=['오답노트 탭에 틀린 문항과 틀린 이유가 저장되었다.','추천 문제가 같은 단원 범위 안에 있다.','추천 문제를 직접 풀어 정답과 해설을 확인했다.','틀린 이유에 맞는 연습이 되는 문제다.','아이 이름, 학교, 성적이 들어 있지 않다.'];
 const r3=checklist('rev3','aik3-rev3',R3,()=>r3Out());
 const r3Out=()=>{const n=r3().length;$('rev3Out').textContent=n===R3.length?'추천 문제까지 확인했어요. 아이에게 줄 복습 문제로 쓸 수 있어요.':`${R3.length}개 중 ${n}개 확인.`};r3Out();
 
 
-let fx=store.get('aik3-fix','');$('fix1').value=fx;$('fix1').addEventListener('input',e=>store.set('aik3-fix',e.target.value));
 
 const TE=['연결 시험에서 정상이 나왔다.','나만 접속하는 내 웹앱 주소가 열린다.','내 웹앱으로 학습지를 만들어 저장했다.','틀린 문항을 오답노트에 저장했다.','비슷한 문제 추천을 1회 받았다.'];
 const LE=['학습지가 단원 기준표의 출제 범위 안에 있다.','AI 초안의 오류를 하나 찾아 고치고 이유를 적었다.','틀린 이유를 골라 오답노트에 기록했다.','추천 문제를 직접 풀어 보고 아이에게 줄지 판단했다.'];
