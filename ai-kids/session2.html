@@ -4,42 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI로 만드는 우리 아이 학습자료 2회기</title>
-<meta name="description" content="학부모 AI 자녀교육 워크숍 2회기: 아이의 반응으로 다시 만드는 우리 집 AI 활동(디자인 씽킹)">
+<meta name="description" content="학부모 AI 자녀교육 워크숍 2회기: AI로 만드는 우리 아이 맞춤 학습지 웹앱(내 Gemini API와 Apps Script)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261202h">
 <style>
-/* 2회기 전용: 디자인 씽킹 다섯 정거장 노선도. 1회기와 같은 공책 테마 */
-.route{background:var(--card);border-radius:16px;padding:24px 20px 18px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(0,0,0,.06)}
-.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
-.stops::before{content:"";position:absolute;left:10%;right:10%;top:38px;height:8px;border-radius:8px;background:var(--sun)}
+/* 2회기 전용: 사용자에서 제공자로 가는 세 교시 노선도. 1회기와 같은 공책 테마 */
+.route{background:var(--card);border-radius:16px;padding:22px 20px 18px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(0,0,0,.06)}
+.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.stops::before{content:"";position:absolute;left:16%;right:16%;top:40px;height:8px;border-radius:8px;background:#ffd84d}
 .stops li{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
-.stops a{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--card);border:4px solid var(--ink);font-family:Jua,sans-serif;font-size:17px;color:var(--ink);text-decoration:none;position:relative;z-index:1;width:84px;height:84px}
-.stops li:nth-child(odd) a{background:var(--sun)}
+.stops a{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#ffe75a;border:4px solid var(--ink);font-family:Jua,sans-serif;font-size:18px;line-height:1.15;color:var(--ink);text-decoration:none;position:relative;z-index:1;text-align:center}
+.stops li:nth-child(2) a{background:#fff}
 .stops a:hover,.stops a:focus-visible{border-color:var(--red)}
 .stops b{font-family:Jua,sans-serif;font-weight:400;font-size:19px}
 .stops span{font-size:14px;color:var(--mute)}
-.loop{max-width:none;display:flex;align-items:center;gap:10px;margin:16px 10% 0;padding-top:12px;border-top:3px dashed var(--red);color:var(--red);font-size:15px;justify-content:center;text-align:center}
-.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.cell{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px}
-.cell h4{margin:0 0 6px;font-family:Jua,sans-serif;font-weight:400;font-size:19px}
-.cell small{color:var(--mute);font-size:13px;margin-left:6px}
-.cell textarea{width:100%;min-height:84px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);resize:vertical}
-.cards{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.pick{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px}
-.score td,.score th{text-align:center}
-.score td:first-child,.score th:first-child{text-align:left}
-.score input[type=text]{width:100%;min-width:9em;font:inherit;font-size:16px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.score input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
-.score tr.best td{background:var(--sunsoft)}
-.score .n{font-family:Jua,sans-serif;font-size:20px;white-space:nowrap}
-.exdl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 14px;margin:0}
-@media(max-width:600px){.exdl{grid-template-columns:minmax(0,1fr);gap:2px}}
-.promise{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:20px 22px}
-.promise h3{margin-top:0}
-.promise ol{margin:0;padding-left:1.3em;line-height:1.8}
-@media(max-width:700px){.stops{grid-template-columns:minmax(0,1fr);gap:10px}.stops::before{left:37px;right:auto;top:10px;bottom:10px;width:8px;height:auto}.stops li{flex-direction:row;text-align:left;gap:14px}.stops a{width:74px;height:74px;flex:none;font-size:15px}.loop{margin:14px 0 0}.grid4{grid-template-columns:minmax(0,1fr)}}
+.roles{display:flex;justify-content:space-between;gap:12px;margin:16px 6% 0;padding-top:12px;border-top:3px dashed var(--red);color:var(--red);font-size:15px;font-weight:700}
+.goals{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.goals li{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.goals b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ffe75a;font-family:Jua,sans-serif;font-weight:400;font-size:18px}
+.warn{background:#fdecea;border:2px solid var(--red);border-radius:12px;padding:12px 16px;margin:12px 0}
+.warn b{color:var(--red)}
+.steps2{counter-reset:s;list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:8px}
+.steps2 li{counter-increment:s;position:relative;padding:10px 14px 10px 52px;background:#fff;border:1.5px solid var(--line);border-radius:12px}
+.steps2 li::before{content:counter(s);position:absolute;left:12px;top:9px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps2 small{display:block;color:var(--mute);font-size:13px}
+.opt3{display:grid;gap:8px;margin:6px 0 12px}
+.opt3 label{display:flex;gap:10px;align-items:flex-start;font-weight:400;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.opt3 input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--red)}
+.opt3 small{display:block;color:var(--mute);font-size:13px}
+.card3{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:18px 20px}
+.card3 h4{margin:0 0 8px;font-family:Jua,sans-serif;font-weight:400;font-size:20px}
+.card3 ul{margin:0;padding-left:1.2em;line-height:1.8}
+.status{font-weight:700}
+@media(max-width:700px){.stops{grid-template-columns:minmax(0,1fr);gap:10px}.stops::before{left:41px;right:auto;top:10px;bottom:10px;width:8px;height:auto}.stops li{flex-direction:row;text-align:left;gap:14px}.stops a{width:72px;height:72px;flex:none;font-size:15px}.roles{margin:14px 0 0}.goals{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -50,120 +49,131 @@
 </div></nav>
 
 <header class="band paper hero" id="top"><div class="in">
-<h1>아이의 반응으로 다시 만드는 우리 집 AI 활동</h1>
-<p class="lead">1회기에 집에서 해 본 활동의 세 줄 기록을 가져옵니다. 디자인 씽킹 다섯 단계로 아이의 실제 반응에서 필요를 다시 찾고, 개선한 활동(2판)과 우리 집 AI 사용 약속을 만듭니다.</p>
+<h1>AI로 만드는 우리 아이 맞춤 학습지 웹앱</h1>
+<p class="lead">먼저 <b>사용자</b>로서 내 AI로 아이 학습지를 만들어 보고, 나중에는 <b>제공자</b>로서 내 웹앱의 접속 권한과 사용량을 관리합니다. 실습은 처음부터 <b>각자의 무료 Gemini API</b>로 진행하며, 강사 공용 키는 쓰지 않습니다. 강사의 완성 예시는 <b>Claude API</b>로 만들었습니다.</p>
 <div class="route">
 <ol class="stops">
-<li><a href="#empathize" aria-label="공감 단계로 이동">공감</a><div><b>아이 말 듣기</b><br><span>30분 · 공감 지도</span></div></li>
-<li><a href="#define" aria-label="정의 단계로 이동">정의</a><div><b>필요 한 문장</b><br><span>25분 · 관점 문장</span></div></li>
-<li><a href="#ideate" aria-label="아이디어 단계로 이동">아이디어</a><div><b>나 먼저, AI 다음</b><br><span>30분 · 비교표</span></div></li>
-<li><a href="#prototype" aria-label="시제품 단계로 이동">시제품</a><div><b>활동 2판</b><br><span>35분 · 약속 카드</span></div></li>
-<li><a href="#test" aria-label="테스트 단계로 이동">테스트</a><div><b>짝이 아이 역할</b><br><span>25분 · 피드백 4칸</span></div></li>
+<li><a href="#lab1" aria-label="1교시 실습으로 이동">1교시</a><div><b>내 계정에 연결하기</b><br><span>50분 · 내 키로 초안 1회 생성</span></div></li>
+<li><a href="#lab2" aria-label="2교시 실습으로 이동">2교시</a><div><b>같은 예제로 함께 만들기</b><br><span>50분 · 문제지와 정답지 분리</span></div></li>
+<li><a href="#lab3" aria-label="3교시 실습으로 이동">3교시</a><div><b>혼자 만들고 제공자 되기</b><br><span>60분 · 두 번째 학습지와 운영 기준</span></div></li>
 </ol>
-<p class="loop">테스트에서 배운 것은 다시 공감의 출발점이 됩니다. 2주 동안 집에서 2판을 해 보고 3판으로 이어 갑니다.</p>
+<p class="roles"><span>사용자: 내가 만들어 쓰기</span><span>→</span><span>제공자: 권한과 사용량 관리하기</span></p>
 </div>
 </div></header>
 
-
-<section class="band" id="labs"><div class="in">
-<h2>실습</h2>
-<p>아래 실습을 차례로 진행합니다. <b>실습 이름 옆 체크박스를 표시하면 그 실습 상자가 열리고</b>, 표시를 지우면 닫힙니다. 맨 위 노선도의 단계를 눌러도 해당 상자가 열립니다.</p>
-<div class="labs">
-<div class="lab" id="look"><label class="lab-h"><input type="checkbox" data-lab="look" aria-controls="lookb"><span class="lab-t"><b>실습 1. 돌아보기: 가져온 기록 한 장</b><small>약 15분 · 1회기 세 줄 기록을 짝과 나누거나 예시 기록 카드를 고릅니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
-<div class="lab-b" id="lookb" hidden>
-<p>1회기 세 줄 기록(아이의 말이나 행동, 부모가 준 힌트, 다시 바꾸고 싶은 점)을 짝과 나눕니다. 가정 적용을 못 했다면 아래 예시 기록 카드 하나를 고르세요.</p>
-<div class="seg cards" id="exSeg"></div>
-<div class="pick" id="exOut" aria-live="polite"></div>
-<p class="ok" style="margin-top:8px">예시 기록 카드는 실제 사례가 아니라 과정 설계자가 만든 예시입니다. <span class="tag t-sug">추론·제안</span></p>
-</div></div>
-<div class="lab" id="empathize"><label class="lab-h"><input type="checkbox" data-lab="empathize" aria-controls="empathizeb"><span class="lab-t"><b>실습 2. 공감: 그때 아이는 무엇을 말하고 느꼈을까</b><small>약 30분 · 짝 인터뷰를 하고 우리 아이 공감 지도를 채웁니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
-<div class="lab-b" id="empathizeb" hidden>
+<section class="band" id="goal"><div class="in">
+<h2>오늘의 목표와 준비</h2>
+<h3><span class="no">1-1</span>오늘 해낼 네 가지</h3>
+<ol class="goals">
+<li><b>1</b><span>내 Gemini API를 연결하고 <strong>테스트 호출에 성공</strong>한다.</span></li>
+<li><b>2</b><span>아이가 배운 범위에 맞는 <strong>복습 문제 3개</strong>를 만들고, 정답·해설을 분리한다.</span></li>
+<li><b>3</b><span>AI 초안에서 <strong>오류 하나를 찾아 고치고</strong> 이유를 설명한다.</span></li>
+<li><b>4</b><span>내 웹앱의 <strong>공개 범위와 사용량 관리 기준</strong>을 정한다.</span></li>
+</ol>
+<h3><span class="no">1-2</span>수업 전에 확인할 것</h3>
 <div class="two">
-<div><h3 style="margin-top:0">짝 인터뷰 질문</h3>
-<p class="ok">10분씩 역할을 바꿉니다. Stanford d.school Gift-Giving Project의 인터뷰 방식을 부모 상황에 맞게 바꿨습니다. <span class="tag t-src">자료 근거</span> <span class="tag t-sug">추론·제안</span></p>
-<ol>
-<li>그 활동을 할 때 아이가 처음 한 말은 무엇이었나요?</li>
-<li>아이가 가장 오래 머문 순간, 또는 그만두려 한 순간은 언제였나요?</li>
-<li>그때 아이는 왜 그랬을 것 같나요?</li>
-<li>아이가 AI나 부모의 힌트를 어떻게 받아들였나요?</li>
-<li>아이가 그 활동에서 진짜 원했던 것은 무엇이었을까요?</li>
-</ol></div>
-<div><h3 style="margin-top:0">우리 아이 공감 지도</h3>
-<div class="grid4" id="emp"></div>
-<div class="row" style="margin-top:10px"><button class="btn" type="button" id="empEx">고른 예시 카드로 채우기</button><button class="btn" type="button" id="empClr">비우기</button></div></div>
+<ul class="checks" id="pre"></ul>
+<div>
+<div class="warn"><b>꼭 지켜 주세요</b><br>API 키는 <b>내 Apps Script 설정에만</b> 넣습니다. 화면, 시트 셀, 채팅, 단톡방에 붙이지 않습니다. 아이 이름, 학교, 성적도 입력하지 않습니다.</div>
+<p class="ok">수업 중에는 유료 결제를 연결하지 않습니다. 무료 사용 한도는 바뀔 수 있으니 <a href="https://ai.google.dev/gemini-api/docs/rate-limits">Gemini API 사용 한도 안내</a>에서 확인합니다.</p>
+<p class="ok">학년·과목·단원과 출제 범위는 <a href="https://docs.google.com/spreadsheets/d/1jQ2CqcZ3VvFk_9mSXdsh8W8Vz_3U33WhOV9G7zF6w2s/edit">단원 기준표</a>에서 불러옵니다.</p>
 </div>
-</div></div>
-<div class="lab" id="define"><label class="lab-h"><input type="checkbox" data-lab="define" aria-controls="defineb"><span class="lab-t"><b>실습 3. 정의: 아이의 필요를 한 문장으로</b><small>약 25분 · 아이의 필요를 관점 문장과 "어떻게 하면" 질문으로 씁니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
-<div class="lab-b" id="defineb" hidden>
-<div class="two">
-<form class="form" id="def" onsubmit="return false">
-<label>만 나이<input id="d1" inputmode="numeric"></label>
-<label>아이에게 필요한 것<input id="d2"></label>
-<label>공감 지도에서 발견한 점<textarea id="d3" rows="3"></textarea></label>
-<label>어떻게 하면 우리 아이가 …<input id="d4"></label>
-</form>
-<div><div class="out" id="defOut"></div>
-<div class="row" style="margin-top:10px"><button class="btn" type="button" id="defCopy">문장 복사</button><button class="btn" type="button" id="defEx">예시로 되돌리기</button><span class="ok" id="defMsg" aria-live="polite"></span></div>
-<h3>좋은 "어떻게 하면" 질문</h3>
-<ul><li>답이 하나로 정해져 있지 않습니다.</li><li>아이가 주인공입니다. "내가 어떻게 가르칠까"가 아니라 "아이가 어떻게 할까"로 씁니다.</li><li>1회기 학습목표나 지원 방향과 이어집니다.</li></ul></div>
 </div>
-</div></div>
-<div class="lab" id="ideate"><label class="lab-h"><input type="checkbox" data-lab="ideate" aria-controls="ideateb"><span class="lab-t"><b>실습 4. 아이디어: 나 먼저, AI는 그다음</b><small>약 30분 · 혼자 먼저 아이디어를 내고, AI 아이디어와 기준표로 비교합니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
-<div class="lab-b" id="ideateb" hidden>
-<p>AI를 열기 전에 아이디어를 4개 이상 적습니다. 그다음 같은 질문을 AI에 물어 서로 다른 방식의 아이디어 3개를 받습니다. 질문 전 30초 생각하기, 답 여러 개 비교하기 원칙을 부모가 먼저 실천하는 단계입니다(김덕진 강연 요약 PDF 3~4쪽). <span class="tag t-src">자료 근거</span></p>
-<h3>부모용 AI 요청</h3>
-<p class="ok">정의 단계에서 쓴 나이와 질문이 자동으로 들어갑니다. 아이의 실명, 학교, 사진은 넣지 마세요.</p>
-<pre id="idPrompt"></pre>
-<div class="row"><button class="btn cp" type="button" data-t="idPrompt">AI 요청 복사</button><span class="ok" aria-live="polite"></span></div>
-<h3>아이디어 고르기 기준표 <span class="tag t-sug">추론·제안</span></h3>
-<p class="ok">내 아이디어와 AI 아이디어를 섞어 적고, 기준에 맞으면 체크하세요. 점수가 가장 높은 줄이 표시됩니다.</p>
-<div class="scroll"><table class="score" style="min-width:720px"><thead><tr><th>아이디어</th><th>아이가 먼저 생각</th><th>아이 반응에서 나옴</th><th>연령 기준 안</th><th>10~15분</th><th>사람과 이어짐</th><th>점수</th></tr></thead><tbody id="sc"></tbody></table></div>
-<p class="ok" id="scOut" aria-live="polite" style="margin-top:8px"></p>
-</div></div>
-<div class="lab" id="prototype"><label class="lab-h"><input type="checkbox" data-lab="prototype" aria-controls="prototypeb"><span class="lab-t"><b>실습 5. 시제품: 활동 2판과 우리 집 AI 사용 약속</b><small>약 35분 · 활동 2판을 만들고 우리 집 AI 사용 약속 카드를 씁니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
-<div class="lab-b" id="prototypeb" hidden>
-<div class="two">
-<div><h3 style="margin-top:0">활동 2판 만들기(20분)</h3>
-<ul>
-<li>1판 활동지 위에 바뀐 부분만 다른 색으로 표시합니다.</li>
-<li>AI로 자료를 다시 만들었다면 1회기 검토 체크리스트 7항목으로 다시 점검합니다: 정확성, 연령 적합성, 편향과 고정관념, 개인정보, 학습 목표, 사람과의 연결, 중대한 결정 제외. <span class="tag t-src">자료 근거</span></li>
-<li>1회기 관찰 기준을 그대로 둘지, 2판에 맞게 바꿀지 정합니다.</li>
-</ul>
-<p><a href="index.html#review">1회기 검토 체크리스트 열기</a></p>
-<h3>약속 카드 만들기(15분)</h3>
-<form class="form" onsubmit="return false">
-<label>아이의 만 나이<input id="pAge" inputmode="numeric"></label>
-<label>하루 AI 사용 시간(분)<input id="pMin" inputmode="numeric"></label>
-<label>아낀 시간에 함께할 활동<input id="pAct"></label>
-</form>
-<p class="ok" style="margin-top:8px">질문 전 30초와 아낀 시간 활용은 강연 요약 PDF 3~4쪽, 금지선과 감독 수준은 연령별 비교 매트릭스, "말해도 사용 권한을 빼앗지 않는다"는 매트릭스 중학교 감독 지침을 따랐습니다. 문장 구성은 과정 설계자 제안입니다.</p></div>
-<div><div class="promise" id="promise" aria-live="polite"></div>
-<div class="row" style="margin-top:10px"><button class="btn cp" type="button" data-t="promise">약속 카드 복사</button><span class="ok" aria-live="polite"></span></div>
-<p class="ok">아이와 함께 읽고 고쳐 쓰는 초안입니다. 아이가 직접 한 줄을 더하게 해 보세요.</p></div>
-</div>
-</div></div>
-<div class="lab" id="test"><label class="lab-h"><input type="checkbox" data-lab="test" aria-controls="testb"><span class="lab-t"><b>실습 6. 테스트: 짝이 아이가 되어 본다</b><small>약 25분 + 마무리 10분 · 짝이 아이 역할로 시연하고, 피드백을 받아 2주 계획을 세웁니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
-<div class="lab-b" id="testb" hidden>
-<p>짝이 아이 역할을 맡아 2판을 시연합니다(15분). 예시 기록 카드의 아이 반응을 참고해 실제 아이처럼 반응합니다. 그다음 피드백을 네 칸으로 나눠 받고, 하나를 골라 2판에서 바로 고칩니다(10분).</p>
-<div class="grid4" id="fb"></div>
-<p class="ok" style="margin-top:8px">피드백 네 칸은 Stanford d.school에서 널리 쓰는 피드백 정리 방식을 바탕으로 했습니다. <span class="tag t-gen">일반 지식</span></p>
-<h3>2주 가정 테스트 계획</h3>
-<p>2판은 2주 안에 두 번 해 봅니다. 1판과 같은 기준으로 비교하세요.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>비교 항목</th><th>1판(1회기)</th><th>2판(2회기)</th></tr></thead><tbody>
-<tr><td>아이가 먼저 생각한 시간</td><td></td><td></td></tr>
-<tr><td>부모가 준 힌트 수</td><td></td><td></td></tr>
-<tr><td>아이의 말이나 행동</td><td></td><td></td></tr>
-<tr><td>관찰 기준 달성 여부</td><td></td><td></td></tr>
+<h3><span class="no">1-3</span>3시간 진행표</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>시간</th><th>진행</th><th>확인할 결과</th></tr></thead><tbody>
+<tr><td><b>1교시 50분</b></td><td>완성 예시 보기 10분 → 시트 사본 만들기, 내 프로젝트에서 키 발급·연결 25분 → 나만 접속하도록 웹앱 배포·테스트 15분</td><td>내 계정으로 초안 1회 생성</td></tr>
+<tr><td>휴식 10분</td><td></td><td></td></tr>
+<tr><td><b>2교시 50분</b></td><td>초4 수학 '분모가 같은 분수의 덧셈·뺄셈' 3문항 함께 생성 20분 → 짝과 직접 풀기 20분 → 범위를 벗어난 문항 수정 10분</td><td>학생용 문제지와 부모용 정답지 분리, 수정 이유 한 줄</td></tr>
+<tr><td>휴식 10분</td><td></td><td></td></tr>
+<tr><td><b>3교시 60분</b></td><td>자녀가 배운 다른 단원으로 혼자 제작 30분 → 검수·저장 15분 → 제공자 입장에서 공개 범위·생성 한도·중단 기준 정하기 15분</td><td>검수한 두 번째 학습지, 개인 웹앱 링크, 운영 기준</td></tr>
 </tbody></table></div>
-<p class="ok">출력해서 쓰는 표입니다. 화면에서는 칸이 비어 보이는 것이 정상입니다.</p>
+</div></section>
+
+<section class="band soft" id="labs"><div class="in">
+<h2>실습</h2>
+<p>아래 실습을 차례로 진행합니다. <b>실습 이름 옆 체크박스를 표시하면 그 실습 상자가 열리고</b>, 표시를 지우면 닫힙니다. 맨 위 노선도의 교시를 눌러도 해당 상자가 열립니다.</p>
+<div class="labs">
+
+<div class="lab" id="lab1"><label class="lab-h"><input type="checkbox" aria-controls="lab1b"><span class="lab-t"><b>실습 1. 내 계정에 연결하기</b><small>1교시 50분 · 완성 예시를 보고, 내 키를 연결해 나만 쓰는 웹앱을 배포합니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
+<div class="lab-b" id="lab1b" hidden>
+<ol class="steps2">
+<li>강사의 완성 예시를 봅니다. 강사 예시는 Claude API로 만들었고, 여러분은 같은 흐름을 각자의 Gemini API로 만듭니다. 학년·단원을 고르면 문제지와 정답지가 따로 나오는 모습을 확인합니다.<small>10분</small></li>
+<li>강사가 나눠 준 <b>복사용 시트</b>의 사본을 내 Google 계정에 만듭니다. 템플릿의 API 키 칸은 비어 있습니다.<small>25분 중 5분</small></li>
+<li><a href="https://aistudio.google.com/">Google AI Studio</a>에 내 계정으로 들어가 API 키를 발급합니다.<small>25분 중 10분</small></li>
+<li>시트의 Apps Script를 열고, 1장짜리 연결 안내에 따라 <b>프로젝트 설정의 스크립트 속성</b>에 키를 저장합니다.<small>25분 중 10분</small></li>
+<li>웹 앱으로 배포하면서 <b>액세스 권한을 '나만'</b>으로 정하고, 초안을 한 번 생성해 봅니다.<small>15분 · <a href="https://developers.google.com/apps-script/guides/web">웹앱 배포·권한 안내</a></small></li>
+</ol>
+<div class="ybox">확인할 결과: 내 계정으로 초안 1회 생성</div>
+<p class="ok" style="margin-top:10px">권한 허용이나 무료 한도 때문에 막히면 손을 들어 주세요. 연결은 '미완료'로 두고, 강사가 준비한 초안이나 '프롬프트 복사'로 다음 실습을 계속할 수 있습니다.</p>
 </div></div>
+
+<div class="lab" id="lab2"><label class="lab-h"><input type="checkbox" aria-controls="lab2b"><span class="lab-t"><b>실습 2. 같은 예제로 함께 만들기</b><small>2교시 50분 · 초4 수학 '분모가 같은 분수의 덧셈·뺄셈' 3문항</small></span><span class="lab-arr" aria-hidden="true"></span></label>
+<div class="lab-b" id="lab2b" hidden>
+<ol class="steps2">
+<li>단원 기준표에서 초4 수학 '분모가 같은 분수의 덧셈·뺄셈'을 불러와 3문항을 함께 생성합니다.<small>20분</small></li>
+<li>짝과 학생용 문제지를 <b>직접 풀어 봅니다</b>. AI 정답지를 보기 전에 먼저 풉니다.<small>20분</small></li>
+<li>배운 범위를 벗어난 문항을 찾아 고치고, 수정 이유를 한 줄로 씁니다.<small>10분</small></li>
+</ol>
+<div class="two">
+<div class="sheet"><h3>범위를 벗어났는지 보는 질문</h3><ul>
+<li>단원 기준표의 출제 범위 안에 있는가?</li>
+<li>아직 배우지 않은 개념이나 낱말이 들어 있지 않은가?</li>
+<li>정답을 직접 계산해 보면 맞는가?</li>
+<li>해설이 4학년이 읽고 이해할 수 있는 말인가?</li></ul></div>
+<div><label class="qz-lab" style="display:grid;gap:6px">수정 이유 한 줄<textarea class="qz-ta" id="fix1" rows="3" placeholder="예: 3번은 분모가 다른 분수라 배운 범위를 벗어나서, 분모가 같은 분수로 바꿨다."></textarea></label>
+<p class="ok">이 칸의 내용은 이 브라우저에만 저장됩니다.</p></div>
+</div>
+<div class="ybox">확인할 결과: 학생용 문제지와 부모용 정답지 분리, 수정 이유 한 줄</div>
+</div></div>
+
+<div class="lab" id="lab3"><label class="lab-h"><input type="checkbox" aria-controls="lab3b"><span class="lab-t"><b>실습 3. 혼자 만들기</b><small>3교시 45분 · 자녀가 배운 다른 단원으로 두 번째 학습지를 만들고 검수·저장합니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
+<div class="lab-b" id="lab3b" hidden>
+<ol class="steps2">
+<li>단원 기준표에서 자녀가 최근에 배운 다른 단원을 고릅니다. 고르기 어렵다면 <b>중2 원소기호</b>로 합니다.<small>30분 중 5분</small></li>
+<li>복습 문제 3개를 생성하고, 학생용 문제지와 부모용 정답지로 나눕니다.<small>30분 중 25분</small></li>
+<li>아래 검수표로 확인하고 고친 뒤 저장합니다.<small>15분</small></li>
+</ol>
+<h4 class="lab-sub">두 번째 학습지 검수표</h4>
+<ul class="checks" id="rev2"></ul>
+<p class="ybox" id="rev2Out" aria-live="polite"></p>
+</div></div>
+
+<div class="lab" id="lab4"><label class="lab-h"><input type="checkbox" aria-controls="lab4b"><span class="lab-t"><b>실습 4. 제공자 되기</b><small>3교시 15분 · 내 웹앱의 공개 범위, 생성 한도, 중단 기준을 정합니다</small></span><span class="lab-arr" aria-hidden="true"></span></label>
+<div class="lab-b" id="lab4b" hidden>
+<p>다른 사람에게 웹앱을 제공한다면, 이용자에게 키를 받는 것이 아니라 <b>제공자인 내가 내 프로젝트의 접근 권한과 사용량을 관리</b>합니다. 오늘 수업의 배포 기준은 '내 계정에서 작동하는 개인용 웹앱'까지입니다.</p>
+<div class="two">
+<form class="form" id="ops" onsubmit="return false">
+<div><b>공개 범위</b>
+<div class="opt3">
+<label><input type="radio" name="scope" value="나만"><span>나만<small>오늘 수업의 기준. 내 계정에서만 열립니다.</small></span></label>
+<label><input type="radio" name="scope" value="Google 계정이 있는 사람"><span>Google 계정이 있는 사람<small>링크를 아는 Google 계정 사용자가 열 수 있습니다.</small></span></label>
+<label><input type="radio" name="scope" value="누구나"><span>누구나<small>로그인 없이 열립니다. 사용량이 모두 내 프로젝트 한도에서 나갑니다.</small></span></label>
+</div></div>
+<label>하루 생성 한도(내가 정하는 횟수)<input id="lim" inputmode="numeric" placeholder="예: 20"></label>
+<div><b>이럴 때 멈춘다</b>
+<div class="opt3" id="stops"></div></div>
+</form>
+<div><div class="card3" id="opsOut" aria-live="polite"></div>
+<div class="row" style="margin-top:10px"><button class="btn" type="button" id="opsCopy">운영 기준 복사</button><span class="ok" id="opsMsg" aria-live="polite"></span></div>
+<p class="ok">수업 중에는 유료 결제를 연결하지 않습니다. 나중에 무료 한도가 부족해지면 그때 제공자가 유료 전환을 판단합니다.</p></div>
+</div>
+</div></div>
+
 </div>
 </div></section>
 
-
+<section class="band" id="result"><div class="in">
+<h2>오늘 확인할 결과</h2>
+<p><b>기술 성과</b>와 <b>학습 성과</b>를 따로 봅니다. 연결이 막혀도 학습지 실습은 끝까지 할 수 있습니다.</p>
+<div class="two">
+<div class="sheet"><h3>기술 성과</h3><ul class="checks" id="tech"></ul></div>
+<div class="sheet"><h3>학습 성과</h3><ul class="checks" id="learn"></ul></div>
+</div>
+<p class="ybox" id="resOut" aria-live="polite"></p>
+</div></section>
 
 <footer class="band sun"><div class="in">
-<p style="margin:0"><b>커리어캐쳐</b> 학부모 AI 자녀교육 워크숍 2회기 자료 · 2026년 12월 2일 초안. <a href="index.html" style="color:inherit">1회기 자료로 돌아가기</a></p>
+<p style="margin:0"><b>커리어캐쳐</b> 학부모 AI 자녀교육 워크숍 2회기 자료 · 2026년 12월 9일 기준. <a href="index.html" style="color:inherit">1회기 자료로 돌아가기</a></p>
 </div></footer>
 
 <script>
@@ -171,72 +181,44 @@
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function checklist(id,key,items,after){let v=store.get(key,[]);
+ $(id).innerHTML=items.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}" ${v.includes(i)?'checked':''}><span>${x}</span></label></li>`).join('');
+ $(id).addEventListener('change',e=>{const i=+e.target.dataset.i;v=e.target.checked?[...v,i]:v.filter(x=>x!==i);store.set(key,v);after&&after()});
+ return ()=>v;}
 
-const EX=[
-{k:'유아',age:5,act:'선택형 동화',say:'감정 카드를 고르지 않고 "토끼가 배고파서 그래"라며 다른 이야기를 지어냈다.',hint:'"토끼 얼굴을 봐 봐. 어떤 기분 같아?"',chg:'정해진 감정 카드보다 아이가 이야기를 이어 가는 쪽을 살리고 싶다.',emp:['"토끼가 배고파서 그래."','감정 카드를 밀어 두고 이야기를 지어냄','정답 고르기보다 내 이야기를 하고 싶어','이야기를 만들 때 신남'],need:'자기 이야기를 이어 가면서 감정 낱말을 만나는 기회',find:'감정 카드를 고르라고 하자 카드 대신 자기 이야기를 지어냈다',hmw:'자기 이야기를 이어 가면서 주인공의 기분에도 이름을 붙일'},
-{k:'초등',age:8,act:'이야기 지문과 후속 질문',say:'첫 번째 방법을 말하고 "이게 제일 좋아"라며 두 번째 방법은 떠올리지 않았다.',hint:'"다른 친구라면 어떻게 했을까?"',chg:'두 번째 방법을 떠올리게 하는 장치가 필요하다.',emp:['"이게 제일 좋아."','첫 방법을 말한 뒤 다음 질문에서 고개를 저음','다른 걸 말하면 내 생각이 틀린 게 되는 걸까','첫 생각을 지키고 싶음'],need:'첫 생각을 인정받은 뒤에 다음 생각으로 넘어갈 계기',find:'첫 번째 방법을 "제일 좋다"고 지키려 했고, 다른 방법을 물으면 첫 생각이 틀렸다고 느끼는 것 같았다',hmw:'첫 생각을 지키면서도 두 번째 방법을 즐겁게 떠올릴'},
-{k:'중등',age:13,act:'게임형 단답 퀴즈',say:'퀴즈는 빨리 풀었지만 틀린 문항의 이유를 묻자 "그냥 헷갈렸어"라고 했다.',hint:'"교과서 몇 쪽에 나왔는지 찾아볼래?"',chg:'맞힌 개수보다 고친 생각을 말하게 하고 싶다.',emp:['"그냥 헷갈렸어."','빨리 풀고 점수부터 확인함','틀린 이유를 말하면 더 못해 보일 것 같아','점수에는 신나지만 설명은 귀찮음'],need:'틀린 생각을 부담 없이 꺼내 볼 수 있는 방식',find:'점수에는 관심이 많았지만 틀린 이유를 묻자 대답을 피했다',hmw:'틀린 문항에서 자기가 고친 생각을 부담 없이 말할'},
-{k:'고등',age:16,act:'심화 학습 가이드',say:'요약을 쓰기 전에 AI에게 먼저 요약을 받아 고쳐 쓰려 했다.',hint:'"네가 먼저 다섯 줄만 써 보고 비교하자."',chg:'AI를 쓰는 순서를 아이와 합의하고 싶다.',emp:['"AI한테 먼저 받으면 더 빠르잖아."','AI 요약을 받아 문장만 바꿔 쓰려 함','시간이 없으니 효율적으로 하고 싶어','과제가 많아 조급함'],need:'시간을 아끼면서도 자기 생각을 먼저 쓰는 순서',find:'시간 부족을 이유로 AI 요약부터 받으려 했다',hmw:'시간을 아끼면서도 자기 요약을 먼저 쓰고 AI로 점검할'}];
-let ex=store.get('aik2-ex',1);
-function exRender(){$('exSeg').innerHTML=EX.map((e,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===ex}">${e.k} 예시</button>`).join('');
-const e=EX[ex];$('exOut').innerHTML=`<h3 style="margin-top:0">${e.k}(만 ${e.age}세) · ${e.act}</h3><dl class="exdl"><dt class="ok">아이의 말이나 행동</dt><dd style="margin:0">${e.say}</dd><dt class="ok">부모가 준 힌트</dt><dd style="margin:0">${e.hint}</dd><dt class="ok">바꾸고 싶은 점</dt><dd style="margin:0">${e.chg}</dd></dl>`}
-$('exSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ex=+b.dataset.i;store.set('aik2-ex',ex);exRender()}});exRender();
+checklist('pre','aik3-pre',['개인 Google 계정으로 Google AI Studio에 들어갈 수 있다.','같은 계정으로 Google 시트와 Apps Script를 열 수 있다.','자녀의 학년과 최근에 배운 단원을 적어 왔다.','학습지를 만들 때 어려웠던 점을 한 가지 떠올렸다.']);
 
-const EM=[['말','사실','아이가 실제로 한 말을 그대로'],['행동','사실','아이가 실제로 한 행동'],['생각','짐작','속으로 했을 것 같은 생각'],['느낌','짐작','느꼈을 것 같은 기분']];
-let emp=store.get('aik2-emp',['','','','']);
-$('emp').innerHTML=EM.map((m,i)=>`<div class="cell"><h4>${m[0]}<small>${m[1]}</small></h4><textarea id="em${i}" aria-label="${m[0]}" placeholder="${m[2]}">${esc(emp[i]||'')}</textarea></div>`).join('');
-$('emp').addEventListener('input',e=>{const i=+e.target.id.slice(2);emp[i]=e.target.value;store.set('aik2-emp',emp)});
-$('empEx').addEventListener('click',()=>{emp=[...EX[ex].emp];emp.forEach((v,i)=>$('em'+i).value=v);store.set('aik2-emp',emp)});
-$('empClr').addEventListener('click',()=>{emp=['','','',''];emp.forEach((v,i)=>$('em'+i).value='');store.set('aik2-emp',emp)});
+const R2=['단원 기준표의 출제 범위 안에 있다.','정답을 직접 풀어 확인했다.','해설이 아이 학년이 이해할 수 있는 말이다.','학생용 문제지와 부모용 정답지가 나뉘어 있다.','고친 곳이 있다면 이유를 한 줄로 적었다.','아이 이름, 학교, 성적이 들어 있지 않다.'];
+const r2=checklist('rev2','aik3-rev2',R2,()=>r2Out());
+const r2Out=()=>{const n=r2().length;$('rev2Out').textContent=n===R2.length?'검수를 마쳤어요. 저장하고 실습 4로 넘어가세요.':`${R2.length}개 중 ${n}개 확인. 체크박스에 표시해 보세요.`};r2Out();
 
-const dEx=()=>({d1:String(EX[ex].age),d2:EX[ex].need,d3:EX[ex].find,d4:EX[ex].hmw});
-let df=store.get('aik2-def',dEx());
-const g=k=>df[k]?.trim()?esc(df[k].trim()):'___';
-function defRender(){$('defOut').innerHTML=`우리 아이(<b>만 ${g('d1')}세</b>)는 <b>${g('d2')}</b>이(가) 필요하다. 왜냐하면 <b>${g('d3')}</b> 때문이다.<br><br>어떻게 하면 우리 아이가 <b>${g('d4')}</b> 수 있을까?`;promptRender();promiseRender()}
-function defFill(){['d1','d2','d3','d4'].forEach(k=>$(k).value=df[k]||'');defRender()}
-$('def').addEventListener('input',e=>{df[e.target.id]=e.target.value;store.set('aik2-def',df);defRender()});
-$('defEx').addEventListener('click',()=>{df=dEx();store.set('aik2-def',df);defFill();$('defMsg').textContent='고른 예시 카드로 채웠어요.'});
-$('defCopy').addEventListener('click',()=>{const t=$('defOut').innerText;try{navigator.clipboard.writeText(t).then(()=>$('defMsg').textContent='복사했어요.',()=>$('defMsg').textContent='문장을 직접 선택해 복사하세요.')}catch(e){$('defMsg').textContent='문장을 직접 선택해 복사하세요.'}});
+const STOPS=['무료 사용 한도에 가까워지면','아이 이름이나 학교 같은 개인정보가 입력되면','배운 범위를 벗어난 문항이 반복되면','오류나 틀린 정답이 반복되면','결제가 필요하다는 안내가 나오면'];
+let op=store.get('aik3-ops',{scope:'나만',lim:'',stops:[0,1]});
+$('stops').innerHTML=STOPS.map((s,i)=>`<label><input type="checkbox" data-i="${i}" ${op.stops.includes(i)?'checked':''}><span>${s}</span></label>`).join('');
+document.querySelectorAll('input[name=scope]').forEach(r=>r.checked=r.value===op.scope);$('lim').value=op.lim;
+function opsOut(){const lim=(op.lim||'').trim();
+ const warn=op.scope==='누구나'?'<li>로그인 없이 열리므로 사용량이 모두 내 프로젝트 한도에서 나갑니다. 공개 전에 한 번 더 확인합니다.</li>':'';
+ $('opsOut').innerHTML=`<h4>내 웹앱 운영 기준</h4><ul><li>공개 범위: <b>${esc(op.scope)}</b></li><li>하루 생성 한도: <b>${lim?esc(lim)+'회':'아직 정하지 않음'}</b></li><li>멈추는 때: ${op.stops.length?op.stops.slice().sort().map(i=>STOPS[i]).join(', '):'아직 정하지 않음'}</li><li>이용자에게 API 키를 받지 않습니다.</li><li>수업 중에는 유료 결제를 연결하지 않습니다.</li>${warn}</ul>`;
+ store.set('aik3-ops',op)}
+$('ops').addEventListener('input',e=>{if(e.target.name==='scope')op.scope=e.target.value;else if(e.target.id==='lim')op.lim=e.target.value;else if(e.target.dataset.i!==undefined){const i=+e.target.dataset.i;op.stops=e.target.checked?[...op.stops,i]:op.stops.filter(x=>x!==i)}opsOut()});
+$('ops').addEventListener('change',e=>{if(e.target.name==='scope'){op.scope=e.target.value;opsOut()}});
+$('opsCopy').addEventListener('click',()=>{const t=$('opsOut').innerText;try{navigator.clipboard.writeText(t).then(()=>$('opsMsg').textContent='복사했어요.',()=>$('opsMsg').textContent='문장을 직접 선택해 복사하세요.')}catch(e){$('opsMsg').textContent='문장을 직접 선택해 복사하세요.'}});
+opsOut();
 
-const band=a=>a<=5?'유아':a<=11?'초등학생':a<=14?'중학생':'고등학생';
-function promptRender(){const a=parseInt(df.d1)||8,h=(df.d4||'').trim()||'___';
-$('idPrompt').textContent=`우리 아이는 ${band(a)}(만 ${a}세)야. ${(df.d3||'').trim()||'지난 활동에서 이런 반응을 보였어'}.\n"어떻게 하면 우리 아이가 ${h} 수 있을까?"에 대해, 집에서 10~15분 안에 할 수 있는 활동 아이디어를\n서로 다른 방식으로 3개 제안해 줘. 정답을 바로 알려 주는 방식은 빼 줘.${a<13?' 아이가 AI를 직접 쓰는 방식도 빼 줘.':' 아이가 AI를 쓴다면 먼저 스스로 생각한 뒤 학습 모드로 쓰는 방식만 넣어 줘.'}`}
+let fx=store.get('aik3-fix','');$('fix1').value=fx;$('fix1').addEventListener('input',e=>store.set('aik3-fix',e.target.value));
 
-const CR=5;let sc=store.get('aik2-sc',[{t:'',c:[]},{t:'',c:[]},{t:'',c:[]},{t:'',c:[]},{t:'',c:[]},{t:'',c:[]},{t:'',c:[]}]);
-const ph=['내 아이디어 1','내 아이디어 2','내 아이디어 3','내 아이디어 4','AI 아이디어 1','AI 아이디어 2','AI 아이디어 3'];
-$('sc').innerHTML=sc.map((r,i)=>`<tr data-r="${i}"><td><input type="text" aria-label="${ph[i]}" placeholder="${ph[i]}" value="${esc(r.t)}"></td>${Array.from({length:CR},(_,j)=>`<td><input type="checkbox" data-j="${j}" aria-label="${ph[i]} 기준 ${j+1}" ${r.c.includes(j)?'checked':''}></td>`).join('')}<td class="n">0</td></tr>`).join('');
-function scRender(){const rows=[...$('sc').rows];let best=-1,bi=-1;sc.forEach((r,i)=>{const n=r.c.length;rows[i].querySelector('.n').textContent=n+'/'+CR;if(r.t.trim()&&n>best){best=n;bi=i}});rows.forEach((tr,i)=>tr.classList.toggle('best',i===bi&&best>0));
-const filled=sc.filter(r=>r.t.trim()).length;$('scOut').textContent=!filled?'아이디어를 적고 기준에 맞으면 체크하세요.':bi<0||best===0?`아이디어 ${filled}개를 적었어요. 기준을 체크해 보세요.`:`아이디어 ${filled}개 중 "${sc[bi].t.trim()}"이(가) ${best}/${CR}점으로 가장 높아요.`}
-$('sc').addEventListener('input',e=>{const i=+e.target.closest('tr').dataset.r;if(e.target.type==='text')sc[i].t=e.target.value;else{const j=+e.target.dataset.j;sc[i].c=e.target.checked?[...sc[i].c,j]:sc[i].c.filter(x=>x!==j)}store.set('aik2-sc',sc);scRender()});scRender();
+const TE=['내 API 키로 초안을 1회 생성했다.','생성한 학습지를 저장했다.','나만 접속하는 개인 웹앱 링크가 열린다.'];
+const LE=['두 번째 학습지가 배운 범위 기준을 충족한다.','두 번째 학습지의 정답이 맞다.','해설이 아이 학년 수준에 맞다.'];
+const te=checklist('tech','aik3-tech',TE,()=>resOut()),le=checklist('learn','aik3-learn',LE,()=>resOut());
+const resOut=()=>{const t=te().length,l=le().length;
+ $('resOut').textContent=`기술 성과 ${t}/${TE.length} · 학습 성과 ${l}/${LE.length}. `+(t<TE.length?'개인 웹앱 연결은 "미완료"로 표시하고, 학습지 실습은 계속합니다.':'개인 웹앱 연결을 마쳤어요.')};resOut();
 
-let pr=store.get('aik2-pr',{age:'',min:'20',act:'함께 산책하기'});
-$('pAge').value=pr.age;$('pMin').value=pr.min;$('pAct').value=pr.act;
-function promiseRender(){const a=parseInt(pr.age)||parseInt(df.d1)||8,m=esc((pr.min||'').trim()||'___'),act=esc((pr.act||'').trim()||'함께하는 활동');
-const common=['AI를 쓰기 전에 30초 동안 먼저 내 생각을 말한다(또는 적는다).','AI에 이름, 학교, 사진, 사는 곳을 넣지 않는다.','AI가 알려 준 것은 책이나 사람에게 한 번 더 확인한다.','이상하거나 불편한 내용을 보면 바로 말한다. 말해도 혼나지 않고 사용 권한을 빼앗기지 않는다.',`AI로 아낀 시간은 ${act}에 쓴다.`];
-const young=['AI는 엄마(아빠)가 옆에서 함께 쓴다.','화면은 같은 공간에서 함께 본다.',`하루 AI 사용 시간은 ${m}분으로 한다.`,'걱정이나 속상한 일은 AI가 아니라 가족에게 말한다.'];
-const teen=['보호자 관리 기능을 켠 계정으로, 학습 모드를 먼저 쓴다.','대화 기록은 지우지 않고, 원하면 함께 본다.',`공부할 때 AI 사용은 하루 ${m}분 안에서, 공부 시간대와 쉬는 시간대를 함께 정한다.`,'정서·정신건강 고민은 AI가 아니라 믿을 만한 어른이나 전문가에게 말한다.','AI가 쓴 글을 내 글로 내지 않는다. 학교 규정을 따른다.'];
-const list=a<=5?['AI는 엄마(아빠)만 쓰고, 나는 엄마(아빠)가 보여 주는 그림과 이야기로 함께 논다.','화면은 엄마(아빠)와 함께 본다.','궁금한 건 먼저 엄마(아빠)에게 물어본다.',`AI로 만든 이야기를 읽은 뒤에는 ${act}을(를) 한다.`]:[...common,...(a<13?young:teen)];
-$('promise').innerHTML=`<h3>우리 집 AI 사용 약속 <span class="ok" style="font-family:'Noto Sans KR',sans-serif;font-size:14px">만 ${a}세용</span></h3><ol>${list.map(x=>`<li>${x}</li>`).join('')}<li>아이가 더하는 약속: ________________</li></ol>`}
-['pAge','pMin','pAct'].forEach(id=>$(id).addEventListener('input',()=>{pr={age:$('pAge').value,min:$('pMin').value,act:$('pAct').value};store.set('aik2-pr',pr);promiseRender()}));
-
-const FB=[['좋았던 점','아이 역할을 해 보니 좋았던 순간'],['아쉬운 점','막히거나 지루했던 순간'],['질문','진행하며 생긴 궁금한 점'],['새 아이디어','이렇게 바꾸면 어떨까']];
-let fb=store.get('aik2-fb',['','','','']);
-$('fb').innerHTML=FB.map((f,i)=>`<div class="cell"><h4>${f[0]}</h4><textarea id="fb${i}" aria-label="${f[0]}" placeholder="${f[1]}">${esc(fb[i]||'')}</textarea></div>`).join('');
-$('fb').addEventListener('input',e=>{fb[+e.target.id.slice(2)]=e.target.value;store.set('aik2-fb',fb)});
-
-
-document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;const el=$(b.dataset.t),msg=b.nextElementSibling,txt=el.innerText;
-const sel=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='선택했어요. 복사 단축키로 복사하세요.'};
-try{navigator.clipboard.writeText(txt).then(()=>msg.textContent='복사했어요.',sel)}catch(err){sel()}});
-
-let lo2=store.get('aik2-lab',[]);
-const setLab=(id,on)=>{const l=$(id);if(!l||!l.classList.contains('lab'))return;l.querySelector('input').checked=on;l.classList.toggle('open',on);$(id+'b').hidden=!on;lo2=on?[...new Set([...lo2,id])]:lo2.filter(x=>x!==id);store.set('aik2-lab',lo2)};
-document.querySelectorAll('.lab').forEach(l=>l.querySelector('input').addEventListener('change',e=>setLab(l.id,e.target.checked)));
-lo2.forEach(id=>setLab(id,true));
+let lo=store.get('aik3-lab',[]);
+const setLab=(id,on)=>{const l=$(id);if(!l||!l.classList.contains('lab'))return;l.querySelector('input').checked=on;l.classList.toggle('open',on);$(id+'b').hidden=!on;lo=on?[...new Set([...lo,id])]:lo.filter(x=>x!==id);store.set('aik3-lab',lo)};
+document.querySelectorAll('.lab').forEach(l=>l.querySelector('.lab-h input').addEventListener('change',e=>setLab(l.id,e.target.checked)));
+lo.forEach(id=>setLab(id,true));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)setLab(a.getAttribute('href').slice(1),true)});
 if(location.hash)setLab(location.hash.slice(1),true);
-
-defFill();
 }
 </script>
 </body>
