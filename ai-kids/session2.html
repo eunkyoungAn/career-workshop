@@ -33,19 +33,91 @@
 .flow span{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:3px 12px}
 .flow i{font-style:normal;color:var(--red)}
 .why4{margin:0;padding-left:1.2em}.why4 li{margin-bottom:4px}
-.know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.kcard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px}
-.kcard h3{margin:0 0 10px;font-family:Jua,sans-serif;font-weight:400;font-size:22px;display:flex;align-items:center;gap:10px}
-.kcard dl{margin:0;display:grid;gap:10px}
-.kcard dt{font-weight:700;color:var(--red);font-size:15px}
-.kcard dd{margin:2px 0 0}
-.kcard ul{margin:4px 0 0;padding-left:1.2em}
-.pay{margin-top:12px;background:#fdecea;border:2px solid var(--red);border-radius:12px;padding:12px 14px;font-size:15px}
-.pay b{color:var(--red)}
-.pay ul{margin:6px 0 0;padding-left:1.2em}
-.src{font-size:13px;color:var(--mute);margin-top:10px}
+.ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff1a8;color:var(--ink)}
+.ic svg{width:26px;height:26px}
+.flow3{display:flex;align-items:stretch;gap:0}
+.nd{flex:1 1 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 8px}
+.nd b{font-size:16px}.nd small{color:var(--mute);font-size:13px;line-height:1.35}
+.nd.hot{border-color:var(--ink);background:#fffbe0}
+.nd.hot .ic{background:var(--ink);color:#ffe75a}
+.ar{flex:0 0 96px;display:flex;align-items:center;justify-content:center;position:relative}
+.ar::before{content:"";position:absolute;left:6px;right:12px;top:50%;height:3px;background:var(--red)}
+.ar::after{content:"";position:absolute;right:4px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:10px solid var(--red);border-right:0}
+.ar span{position:relative;z-index:1;background:#fff;color:var(--red);font-size:12px;font-weight:700;padding:0 4px;margin-top:-30px;white-space:nowrap}
+.kcap{margin:12px 0 0;background:#fff8d6;border-radius:12px;padding:10px 14px}
+.keytag{display:inline-flex;align-items:center;gap:4px;background:var(--ink);color:#ffe75a;border-radius:99px;padding:1px 10px 1px 6px;font-weight:700;font-size:14px;vertical-align:1px}
+.keytag svg{width:16px;height:16px}
+.vs,.use3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.use3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vc{display:flex;flex-direction:column;gap:6px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.vc b{font-size:16px}.vc small{color:var(--mute);font-size:14px}
+.vc.on{border-color:var(--ink)}
+.pill{display:inline-block;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700}
+.pill.no{background:#eef0f3;color:var(--mute)}.pill.yes{background:var(--red);color:#fff}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:12px;background:#fff}
+.shots figcaption{font-size:14px;margin-top:8px}
+.knote{display:block;color:var(--mute);font-size:13px;margin:6px 0 0}
+.tier{display:flex;align-items:stretch;gap:0}
+.tc{flex:1 1 0;border:2px solid var(--line);border-radius:14px;padding:14px;position:relative;background:#fff}
+.tc ul{margin:6px 0 0;padding-left:1.2em;font-size:14px}
+.tc .tt{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 10px;margin-bottom:4px}
+.tc.free{border-color:#1f8a4c}.tc.free .tt{background:#e8f6ee;color:#145c33}
+.tc.paid{border-color:var(--red)}.tc.paid .tt{background:#fdecea;color:#9f2716}
+.here{display:inline-block;margin-top:8px;background:#1f8a4c;color:#fff;border-radius:8px;padding:2px 10px;font-size:13px;font-weight:700}
+.tar{flex:0 0 120px;display:flex;align-items:center;justify-content:center;position:relative}
+.tar::before{content:"";position:absolute;left:8px;right:14px;top:50%;border-top:3px dashed var(--red)}
+.tar::after{content:"";position:absolute;right:6px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:10px solid var(--red);border-right:0}
+.tar span{position:relative;background:#fff;color:var(--red);font-size:12px;font-weight:700;padding:0 4px;margin-top:-34px;text-align:center}
+.ox2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ox2 li{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.ox2 .mk{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:700;color:#fff}
+.ox2 .o .mk{background:#1f8a4c}.ox2 .x .mk{background:var(--red)}
+.tabs4{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tabs4 li{display:grid;grid-template-columns:9em 4em minmax(0,1fr);gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.tabs4 .tab{display:inline-block;background:#e8f6ee;color:#145c33;border:1.5px solid #1f8a4c;border-radius:8px 8px 0 0;padding:2px 10px;font-weight:700;font-size:14px;text-align:center}
+.tabs4 .dir{display:inline-block;text-align:center;border-radius:99px;font-size:13px;font-weight:700;padding:1px 0;background:#e8eefc;color:#2457d6}
+.tabs4 .dir.w{background:#fdecea;color:#9f2716}
+.mock{border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;font-size:14px}
+.mbar{background:#f1f3f4;padding:8px 12px;font-weight:700;color:#3c4043;border-bottom:1px solid #dadce0}
+.mbody{padding:14px}
+.mt{margin:0 0 8px;font-weight:700}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid #dadce0;border-radius:8px;overflow:hidden}
+.mgrid span{padding:8px 10px;border-bottom:1px solid #dadce0}
+.mh{background:#f8f9fa;font-weight:700;color:#5f6368;font-size:13px}
+.mv{font-family:ui-monospace,monospace;font-size:13px;border-bottom:0!important}
+.dots{letter-spacing:2px;color:#5f6368}
+.mbtn{display:inline-block;margin-top:12px;background:#1a73e8;color:#fff;border-radius:6px;padding:6px 14px;font-weight:700;font-size:13px}
+.src{font-size:13px;color:var(--mute);margin-top:12px}
 .status{font-weight:700}
-@media(max-width:700px){.stops{grid-template-columns:minmax(0,1fr);gap:10px}.stops::before{left:41px;right:auto;top:10px;bottom:10px;width:8px;height:auto}.stops li{flex-direction:row;text-align:left;gap:14px}.stops a{width:72px;height:72px;flex:none;font-size:15px}.goals{grid-template-columns:minmax(0,1fr)}.know{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.stops{grid-template-columns:minmax(0,1fr);gap:10px}.stops::before{left:41px;right:auto;top:10px;bottom:10px;width:8px;height:auto}.stops li{flex-direction:row;text-align:left;gap:14px}.stops a{width:72px;height:72px;flex:none;font-size:15px}.goals{grid-template-columns:minmax(0,1fr)}}
+.klead{margin:0 0 6px}
+.kpart{font-size:clamp(24px,3vw,30px);margin:1.6em 0 .6em;padding-top:1em;border-top:2px dashed var(--line)}
+.kpart:first-of-type{border-top:0;padding-top:0}
+.chat{display:grid;gap:14px;margin:0 0 8px;max-width:900px;margin-inline:auto}
+.msg{display:flex;align-items:flex-end;gap:10px}
+.msg.co{justify-content:flex-end}
+.av{width:56px;height:56px;flex:none}
+.bub{max-width:min(78%,620px);padding:12px 16px;border-radius:18px;font-size:16px;line-height:1.7}
+.bub .who{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
+.me .bub{background:#fff;border:1.5px solid var(--line);border-bottom-left-radius:4px}
+.co .bub{background:#fff8d6;border:1.5px solid #f2cf3a;border-bottom-right-radius:4px}
+.kw{display:inline-block;font-size:13px;font-weight:700;padding:0 8px;border-radius:99px;background:var(--red);color:#fff;vertical-align:1px;white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:#fffdf3;border:1.5px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.box h4{font-family:Jua,sans-serif;font-weight:400;font-size:20px;margin:0}
+.box p{margin:0;flex:1}
+.box.on{border:2px solid var(--ink);background:#fff}
+.kfig{margin:14px 0 6px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.kfig .flow3{margin:0}
+#know .tabs4,#know .ox2{margin-top:14px}
+@media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}.av{width:40px;height:40px}.bub{max-width:82%;font-size:15px;padding:10px 12px}}
+@media(max-width:760px){.flow3,.tier{flex-direction:column}.ar,.tar{flex:0 0 46px}.ar::before,.tar::before{left:50%;right:auto;top:4px;bottom:12px;width:3px;height:auto;border-top:0}.tar::before{border-left:3px dashed var(--red);background:none}.ar::after,.tar::after{left:50%;right:auto;top:auto;bottom:2px;margin:0 0 0 -7px;border:7px solid transparent;border-top:10px solid var(--red);border-bottom:0}.ar span,.tar span{margin:0 0 0 80px}.vs,.use3,.shots,.ox2{grid-template-columns:minmax(0,1fr)}.tabs4 li{grid-template-columns:8em 3.4em minmax(0,1fr);gap:8px;font-size:14px}}
+.kpart{font-size:clamp(26px,3.2vw,32px)}
+#know .say{margin-top:14px}
+#know .say+p{margin-top:10px}
+#know .ox2{margin-top:16px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -88,47 +160,78 @@
 
 <section class="band" id="know"><div class="in">
 <h2>이것만은 알고 가기!</h2>
-<p>실습에서 계속 나오는 두 낱말입니다. 오늘 만드는 웹앱은 <b>앱스크립트</b>가 시트와 화면을 이어 주고, <b>API 키</b>로 내 Gemini AI를 불러 문제를 만듭니다.</p>
-<div class="know">
-<div class="kcard"><h3><span class="no">1</span>API 키</h3>
-<dl>
-<dt>개념</dt>
-<dd>내 프로그램이 AI 같은 외부 서비스를 쓸 때 "이 요청은 내 계정에서 온 것"이라고 알려 주는 <b>열쇠 문자열</b>입니다. 열쇠를 가진 사람은 누구나 내 계정 이름으로 AI를 쓸 수 있으므로, 비밀번호처럼 다룹니다.</dd>
-<dt>언제 사용하는가?</dt>
-<dd>내가 만든 웹앱이나 프로그램이 AI를 <b>직접 불러 결과를 받아 와야 할 때</b> 씁니다. 채팅 화면에서 AI와 대화할 때는 로그인으로 충분해서 키가 필요 없습니다.</dd>
-<dt>사례 예시</dt>
-<dd><ul>
-<li>오늘 실습: 웹앱에서 '학습지 만들기'를 누르면, 앱스크립트가 내 Gemini API 키로 AI에 요청해 문제 3개를 받아 옵니다.</li>
-<li>'비슷한 문제 추천'도 같은 키로 한 번 더 AI를 부릅니다.</li>
-<li>다른 예: 날씨 앱이 기상 서비스의 키로 날씨 정보를 받아 오는 것과 같은 원리입니다.</li>
-</ul></dd>
-</dl>
-<div class="pay"><b>유료 사용 안내</b>
-<ul>
-<li>Google AI Studio에서 처음 만든 키는 <b>무료 등급</b>으로 시작합니다. 정해진 사용 한도 안에서만 쓸 수 있고, 한도를 넘으면 잠시 막힐 뿐 돈이 나가지 않습니다.</li>
-<li><b>결제 계정을 연결하는 순간 유료 등급</b>으로 바뀌어, 쓴 만큼(입력·출력 글자 양 기준) 요금이 나옵니다. 오늘 수업에서는 결제를 연결하지 않습니다.</li>
-<li>무료 등급에서는 입력한 내용이 Google의 서비스 개선에 쓰일 수 있습니다. 아이 이름, 학교, 성적은 넣지 않습니다.</li>
-<li>키는 내 Apps Script의 스크립트 속성에만 넣고, 화면·시트 셀·채팅·단톡방에 붙이지 않습니다. 키가 퍼졌다면 AI Studio에서 바로 삭제하고 새로 만듭니다.</li>
-</ul></div>
+<p class="klead">오늘 웹앱을 움직이는 두 가지, <b>API 키</b>와 <b>앱스크립트</b>를 먼저 알고 실습에 들어갑니다.</p>
+
+<h3 class="kpart">① API 키는 왜 필요할까</h3>
+<div class="chat">
+<div class="msg me"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff4c4"/><path d="M12 60c2-12 10-18 20-18s18 6 20 18z" fill="#2457d6"/><circle cx="32" cy="27" r="12" fill="#ffd9c2"/><path d="M19 30c-1-11 5-18 13-18s14 7 13 18c-2-6-7-9-13-9s-11 3-13 9z" fill="#3a2a20"/><circle cx="27.5" cy="28.5" r="1.6" fill="#1b1d24"/><circle cx="36.5" cy="28.5" r="1.6" fill="#1b1d24"/><path d="M28 33q4 3 8 0" stroke="#c0563a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div class="bub"><b class="who">학부모</b>Gemini는 그냥 로그인해서 쓰는데, 오늘 웹앱에는 왜 API 키를 넣어야 하나요?</div></div>
+<div class="msg co"><div class="bub"><b class="who">연필 코치</b>채팅창에서는 <b>내가 직접</b> AI와 이야기하지만, 웹앱에서는 <b>프로그램이 나 대신</b> AI를 불러요. 그때 "이 사람 계정으로 왔어요"라고 보여 주는 출입 카드가 <span class="kw">API 키</span>예요.</div><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#ffe75a"/><g transform="rotate(-40 32 32)"><rect x="14" y="26" width="30" height="12" fill="#ff9f1c" stroke="#1b1d24" stroke-width="2"/><rect x="10" y="26" width="6" height="12" rx="2" fill="#e8432a" stroke="#1b1d24" stroke-width="2"/><path d="M44 26l10 6-10 6z" fill="#ffd9a8" stroke="#1b1d24" stroke-width="2" stroke-linejoin="round"/><path d="M51 30.2l3 1.8-3 1.8z" fill="#1b1d24"/></g></svg></div>
+</div>
+
+<h3><span class="no">2-1</span>같은 Gemini도 쓰는 방식에 따라 키가 필요합니다</h3>
+<div class="three">
+<div class="box"><h4>Gemini 채팅</h4><p>gemini.google.com에 로그인해서 직접 묻고 답을 받습니다.</p><span class="pill no">키 필요 없음</span></div>
+<div class="box"><h4>내 웹앱</h4><p>'학습지 만들기' 버튼을 누르면 프로그램이 나 대신 AI에 요청합니다.</p><span class="pill yes">키 필요</span></div>
+<div class="box on"><h4>키를 두는 곳</h4><p>내 앱스크립트의 <b>스크립트 속성</b>. 화면이나 시트에는 보이지 않습니다.</p><span class="pill yes">오늘 넣는 곳</span></div>
+</div>
+
+<h3><span class="no">2-2</span>API 키란?</h3>
+<p class="say"><b>API 키</b>는 내 프로그램이 Gemini AI를 부를 때 <b>내 계정으로 왔다는 것을 증명하는 문자열</b>입니다. Google AI Studio에서 만들고, 키를 가진 사람은 누구나 내 계정으로 AI를 쓸 수 있습니다.</p>
+<p>아파트에 빗대면 <b>공동현관 출입 카드</b>입니다. 카드를 대면 문이 열리듯, 웹앱이 키를 보여 주면 Gemini가 요청을 받아 줍니다. 그래서 카드처럼 <b>남에게 빌려주거나 사진 찍어 올리지 않습니다.</b></p>
+<div class="kfig"><div class="flow3"><div class="nd "><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="6.5" r=".9" fill="currentColor"/><circle cx="9.5" cy="6.5" r=".9" fill="currentColor"/></svg></span><b>내 웹앱</b><small>학습지 만들기 버튼</small></div><div class="ar" aria-hidden="true"><span>API 키로 요청</span></div><div class="nd hot"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z" fill="currentColor"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z" fill="currentColor"/></svg></span><b>Gemini AI</b><small>내 계정으로 확인</small></div><div class="ar" aria-hidden="true"><span>결과 돌려줌</span></div><div class="nd "><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11h7M9 15h7M9 19h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>학습지</b><small>문제 3개, 정답·해설</small></div></div></div>
+
+<h3><span class="no">2-3</span>실제 화면으로 보기</h3>
+<div class="shots">
+<figure><img src="img/app-gen-button.png" alt="웹앱 2단계 학습지 만들기 버튼 화면" loading="lazy" width="760"><figcaption><b>①</b> 웹앱에서 '학습지 만들기'를 누르면, 앱스크립트가 API 키로 Gemini를 부릅니다.</figcaption></figure>
+<figure><img src="img/app-worksheet.png" alt="생성된 학생용 문제지와 부모용 정답 해설 화면" loading="lazy" width="760"><figcaption><b>②</b> AI가 돌려준 결과가 학생용 문제지와 부모용 정답·해설로 나뉘어 보입니다.</figcaption></figure>
+</div>
+<p class="knote">웹앱 미리보기에서 찍은 실제 화면입니다. 미리보기는 예시 문제로 움직입니다.</p>
+
+<h3><span class="no">2-4</span>무료와 유료, 그리고 키 지키기</h3>
+<div class="tier">
+<div class="tc free"><span class="tt">무료 등급</span><b>처음 만든 키</b><ul><li>요금 0원</li><li>한도를 넘으면 잠시 멈춤</li><li>입력 내용이 Google 서비스 개선에 쓰일 수 있음</li></ul><span class="here">오늘 수업은 여기까지</span></div>
+<div class="tar" aria-hidden="true"><span>결제 계정 연결</span></div>
+<div class="tc paid"><span class="tt">유료 등급</span><b>결제 계정을 연결한 키</b><ul><li>쓴 만큼 요금 (입력·출력 글자 양 기준)</li><li>사용 한도가 높아짐</li></ul></div>
+</div>
+<ul class="ox2">
+<li class="o"><span class="mk">O</span><span>내 Apps Script의 <b>스크립트 속성</b>에만 넣기</span></li>
+<li class="x"><span class="mk">X</span><span>화면, 시트 셀, 채팅, 단톡방에 붙이기</span></li>
+<li class="x"><span class="mk">X</span><span>아이 이름, 학교, 성적 입력하기</span></li>
+<li class="o"><span class="mk">O</span><span>키가 퍼졌다면 AI Studio에서 바로 삭제하고 새로 만들기</span></li>
+</ul>
 <p class="src">출처: Google, <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini Developer API pricing</a>, <a href="https://ai.google.dev/gemini-api/docs/billing">Billing</a>, <a href="https://ai.google.dev/gemini-api/docs/rate-limits">Rate limits</a> (2026년 12월 9일 확인). 한도와 요금은 바뀔 수 있으니 수업 전에 다시 확인합니다.</p>
+
+<h3 class="kpart">② 앱스크립트는 무엇을 할까</h3>
+<div class="chat">
+<div class="msg me"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff4c4"/><path d="M12 60c2-12 10-18 20-18s18 6 20 18z" fill="#2457d6"/><circle cx="32" cy="27" r="12" fill="#ffd9c2"/><path d="M19 30c-1-11 5-18 13-18s14 7 13 18c-2-6-7-9-13-9s-11 3-13 9z" fill="#3a2a20"/><circle cx="27.5" cy="28.5" r="1.6" fill="#1b1d24"/><circle cx="36.5" cy="28.5" r="1.6" fill="#1b1d24"/><path d="M28 33q4 3 8 0" stroke="#c0563a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div class="bub"><b class="who">학부모</b>코딩을 할 줄 몰라도 웹앱을 만들 수 있나요? 서버 같은 게 따로 필요하지 않아요?</div></div>
+<div class="msg co"><div class="bub"><b class="who">연필 코치</b>서버는 필요 없어요. 구글 시트 안에 붙어 사는 작은 프로그램이 <span class="kw">앱스크립트</span>예요. 시트를 사본으로 만들면 코드도 함께 따라오니까, 오늘은 붙여 넣고 <b>배포</b> 버튼만 누르면 돼요.</div><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#ffe75a"/><g transform="rotate(-40 32 32)"><rect x="14" y="26" width="30" height="12" fill="#ff9f1c" stroke="#1b1d24" stroke-width="2"/><rect x="10" y="26" width="6" height="12" rx="2" fill="#e8432a" stroke="#1b1d24" stroke-width="2"/><path d="M44 26l10 6-10 6z" fill="#ffd9a8" stroke="#1b1d24" stroke-width="2" stroke-linejoin="round"/><path d="M51 30.2l3 1.8-3 1.8z" fill="#1b1d24"/></g></svg></div>
 </div>
-<div class="kcard"><h3><span class="no">2</span>앱스크립트</h3>
-<dl>
-<dt>개념</dt>
-<dd>Google 시트, 문서, 드라이브 같은 Google 도구에 <b>붙여 쓰는 작은 프로그램</b>입니다. 별도 서버나 설치 없이 Google 계정만 있으면 무료로 쓸 수 있고, 만든 프로그램을 <b>웹앱 주소</b>로 열 수도 있습니다.</dd>
-<dt>언제 사용하는가?</dt>
-<dd>시트에 쌓인 자료를 읽고 쓰거나, 반복되는 일을 자동으로 처리하거나, 시트를 바탕으로 간단한 화면(웹앱)을 만들고 싶을 때 씁니다.</dd>
-<dt>사례 예시</dt>
-<dd><ul>
-<li>오늘 실습: 시트의 '단원 기준표'를 읽어 단원 목록을 보여 주고, AI가 만든 학습지를 '저장된 학습지' 탭에, 틀린 문항을 '오답노트' 탭에 적습니다.</li>
-<li>메뉴 '학습지 웹앱 &gt; 연결 시험'을 누르면 키 저장 여부와 AI 연결을 점검해 '연결 확인' 탭에 적습니다.</li>
-<li>다른 예: 설문 응답이 시트에 들어오면 담당자에게 메일을 보내기, 매주 출석 시트를 정리하기.</li>
-</ul></dd>
-</dl>
-<p class="ok" style="margin-top:12px">사본을 만들면 시트에 붙은 앱스크립트 코드도 함께 복사됩니다. 처음 실행할 때 "확인되지 않은 앱" 안내가 나오는 것은 내가 만든 스크립트이기 때문이며, 내 계정으로 허용하면 됩니다. 하루에 쓸 수 있는 양(예: 외부 호출 횟수)에 한도가 있지만, 오늘 실습에서 쓰는 양은 그보다 훨씬 적습니다.</p>
+
+<h3><span class="no">2-5</span>앱스크립트로 하는 일 세 가지</h3>
+<div class="three">
+<div class="box"><h4>시트 읽고 쓰기</h4><p>예: 단원 기준표를 읽어 학년·단원 목록으로 보여 주기</p></div>
+<div class="box"><h4>반복 일 자동으로</h4><p>예: 설문 응답이 들어오면 안내 메일 보내기</p></div>
+<div class="box on"><h4>시트로 화면 만들기</h4><p>예: 오늘 만드는 <b>우리 아이 맞춤 학습지</b> 웹앱</p></div>
+</div>
+
+<h3><span class="no">2-6</span>앱스크립트란?</h3>
+<p class="say"><b>Google Apps Script</b>는 Google 시트·문서·Gmail 같은 서비스를 다루는 <b>클라우드 기반 자바스크립트 플랫폼</b>입니다. 설치 없이 브라우저에서 코드를 쓰고, Google 서버에서 실행됩니다.</p>
+<p>집에 빗대면 <b>시트 안에 사는 비서</b>입니다. 시트(서랍장)에서 단원표를 꺼내 웹앱(창구)에 보여 주고, 만든 학습지와 오답을 다시 서랍에 넣어 둡니다.</p>
+<div class="kfig"><div class="flow3"><div class="nd "><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 9h16M4 15h16M10 9v12" stroke="currentColor" stroke-width="2"/></svg></span><b>Google 시트</b><small>단원·학습지·오답 저장</small></div><div class="ar" aria-hidden="true"><span>읽고 쓰기</span></div><div class="nd hot"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>앱스크립트</b><small>시트에 붙은 작은 프로그램</small></div><div class="ar" aria-hidden="true"><span>화면 만들기</span></div><div class="nd "><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="6.5" r=".9" fill="currentColor"/><circle cx="9.5" cy="6.5" r=".9" fill="currentColor"/></svg></span><b>웹앱 화면</b><small>나만 여는 주소</small></div></div></div>
+<ul class="tabs4">
+<li><span class="tab">단원 기준표</span><span class="dir">읽기</span><span>학년·과목·단원 목록과 출제 범위를 웹앱에 보여 줌</span></li>
+<li><span class="tab">저장된 학습지</span><span class="dir w">쓰기</span><span>검수를 마친 학습지를 한 줄로 저장</span></li>
+<li><span class="tab">오답노트</span><span class="dir w">쓰기</span><span>틀린 문항과 이유, 추천 문제를 저장</span></li>
+<li><span class="tab">연결 확인</span><span class="dir w">쓰기</span><span>메뉴 '연결 시험' 결과를 적음</span></li>
+</ul>
+
+<h3><span class="no">2-7</span>실제 화면으로 보기</h3>
+<div class="shots">
+<figure><div class="mock" role="img" aria-label="Apps Script 프로젝트 설정의 스크립트 속성 화면 예시"><div class="mbar">Apps Script · 프로젝트 설정</div><div class="mbody"><p class="mt">스크립트 속성</p><div class="mgrid"><span class="mh">속성</span><span class="mh">값</span><span class="mv">GEMINI_API_KEY</span><span class="mv dots">••••••••••••</span></div><span class="mbtn">스크립트 속성 저장</span></div></div><figcaption><b>①</b> API 키를 넣는 곳. 왼쪽 톱니바퀴(프로젝트 설정) 아래쪽에 있습니다. <span class="knote">화면 구조를 그린 예시로, 실제 화면과 조금 다를 수 있습니다.</span></figcaption></figure>
+<figure><img src="img/app-recommend.png" alt="오답노트에 저장된 오답과 비슷한 문제 추천 화면" loading="lazy" width="760"><figcaption><b>②</b> 앱스크립트가 '오답노트' 탭에 적은 오답으로 비슷한 문제를 만든 화면입니다.</figcaption></figure>
+</div>
+<p class="ok">처음 실행할 때 "확인되지 않은 앱" 안내가 나오는 것은 내가 만든 스크립트이기 때문입니다. 고급 &gt; 이동 &gt; 허용을 누르면 됩니다. 하루에 쓸 수 있는 양에 한도가 있지만, 오늘 실습에서 쓰는 양은 그보다 훨씬 적습니다.</p>
 <p class="src">출처: Google, <a href="https://developers.google.com/apps-script/overview">Apps Script overview</a>, <a href="https://developers.google.com/apps-script/guides/web">Web Apps</a>, <a href="https://developers.google.com/apps-script/guides/services/quotas">Quotas for Google Services</a> (2026년 12월 9일 확인).</p>
-</div>
-</div>
 </div></section>
 
 <section class="band soft" id="labs"><div class="in">
