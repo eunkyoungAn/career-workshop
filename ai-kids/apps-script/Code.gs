@@ -1,0 +1,128 @@
+/**
+ * 우리 아이 맞춤 학습지 웹앱 (복사용 템플릿)
+ * - 이 스크립트는 '단원 기준표' 시트가 있는 Google 시트에 붙어 있는(컨테이너 바인딩) Apps Script입니다.
+ * - API 키는 코드나 시트 셀에 쓰지 않습니다. 프로젝트 설정 > 스크립트 속성에 GEMINI_API_KEY로 저장합니다.
+ * - 선택 속성: GEMINI_MODEL(기본값 아래 DEFAULT_MODEL), DAILY_LIMIT(하루 생성 한도, 기본 20)
+ * - 아이 이름, 학교, 성적은 어디에도 입력하지 않습니다.
+ */
+
+var DEFAULT_MODEL = 'gemini-3.5-flash-lite'; // 2026년 12월 기준 무료 등급 표기 모델. 사용 전 Google AI Studio에서 다시 확인하세요.
+var UNIT_SHEET = '단원 기준표';
+var SAVE_SHEET = '저장된 학습지';
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('우리 아이 맞춤 학습지')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+/** 단원 기준표의 행을 화면에서 쓰기 좋은 객체 목록으로 돌려줍니다. */
+function getUnits() {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(UNIT_SHEET);
+  if (!sh) throw new Error("'" + UNIT_SHEET + "' 시트를 찾을 수 없습니다.");
+  var rows = sh.getDataRange().getDisplayValues();
+  var out = [];
+  for (var i = 1; i < rows.length; i++) {
+    var r = rows[i];
+    if (!r[0]) continue;
+    out.push({
+      id: r[0], level: r[1], grade: r[2], subject: r[3], curriculum: r[4],
+      unit: r[5], scope: r[6], compose: r[7], exclude: r[8],
+      difficulty: r[9], count: Number(r[10]) || 3
+    });
+  }
+  return out;
+}
+
+function findUnit_(unitId) {
+  var units = getUnits();
+  for (var i = 0; i < units.length; i++) if (units[i].id === unitId) return units[i];
+  throw new Error('단원 ID를 찾을 수 없습니다: ' + unitId);
+}
+
+/** AI에 보낼 요청문. 출제 범위와 문항 유형만 전달하고, 개인정보는 넣지 않습니다. */
+function buildPrompt_(u) {
+  return [
+    '너는 초·중등 학습지를 만드는 교사야. 아래 단원의 복습 문제를 새로 만들어 줘.',
+    '- 학년·과목: ' + u.grade + ' ' + u.subject + ' (' + u.curriculum + ')',
+    '- 단원: ' + u.unit,
+    '- 출제 범위: ' + u.scope,
+    '- 문항 구성: ' + u.compose,
+    '- 제외·확인 사항: ' + u.exclude,
+    '- 난이도: ' + u.difficulty + ', 문항 수: ' + u.count + '개',
+    '규칙: 출제 범위 밖의 개념과 낱말은 쓰지 마. 해설은 이 학년 아이가 읽을 수 있는 말로 짧게 써.',
+    '학생용 문제와 부모용 정답·해설을 반드시 분리해.',
+    '아래 JSON 형식으로만 답해. 다른 말은 쓰지 마.',
+    '{"questions":[{"no":1,"question":"..."}],"answers":[{"no":1,"answer":"...","explanation":"..."}]}'
+  ].join('\n');
+}
+
+/** 키가 없거나 막혔을 때 '프롬프트 복사'로 쓰는 요청문 */
+function getPrompt(unitId) {
+  return buildPrompt_(findUnit_(unitId));
+}
+
+function todayKey_() {
+  return 'COUNT_' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd');
+}
+
+/** 오늘 생성 횟수와 하루 한도(제공자가 정한 운영 기준) */
+function getStatus() {
+  var p = PropertiesService.getScriptProperties();
+  return {
+    used: Number(p.getProperty(todayKey_())) || 0,
+    limit: Number(p.getProperty('DAILY_LIMIT')) || 20,
+    hasKey: !!p.getProperty('GEMINI_API_KEY'),
+    model: p.getProperty('GEMINI_MODEL') || DEFAULT_MODEL
+  };
+}
+
+/** 학습지 생성: 내 Gemini API 키로 한 번 호출합니다. */
+function generateWorksheet(unitId) {
+  var p = PropertiesService.getScriptProperties();
+  var key = p.getProperty('GEMINI_API_KEY');
+  if (!key) throw new Error('API 키가 없습니다. 프로젝트 설정 > 스크립트 속성에 GEMINI_API_KEY를 저장하세요.');
+  var st = getStatus();
+  if (st.used >= st.limit) throw new Error('오늘 생성 한도(' + st.limit + '회)에 도달했습니다. 내일 다시 쓰거나 DAILY_LIMIT을 조정하세요.');
+
+  var u = findUnit_(unitId);
+  var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(st.model) + ':generateContent';
+  var res = UrlFetchApp.fetch(url, {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { 'x-goog-api-key': key },
+    payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: buildPrompt_(u) }] }] }),
+    muteHttpExceptions: true
+  });
+  var code = res.getResponseCode();
+  if (code === 429) throw new Error('무료 사용 한도에 걸렸습니다. 잠시 뒤 다시 시도하거나 강사 초안으로 검수 실습을 이어 가세요.');
+  if (code >= 400) throw new Error('생성에 실패했습니다(' + code + '). 키와 모델 이름(GEMINI_MODEL)을 확인하세요.');
+
+  var body = JSON.parse(res.getContentText());
+  var text = '';
+  var parts = (((body.candidates || [])[0] || {}).content || {}).parts || [];
+  for (var i = 0; i < parts.length; i++) if (parts[i].text) text += parts[i].text;
+  var data = parseJson_(text);
+
+  p.setProperty(todayKey_(), String(st.used + 1));
+  return { unit: u, questions: data.questions || [], answers: data.answers || [], model: st.model };
+}
+
+function parseJson_(text) {
+  var t = String(text).replace(/```json|```/g, '').trim();
+  var s = t.indexOf('{'), e = t.lastIndexOf('}');
+  if (s < 0 || e < 0) throw new Error('AI 답을 읽지 못했습니다. 다시 생성해 보세요.');
+  return JSON.parse(t.slice(s, e + 1));
+}
+
+/** 검수를 마친 학습지를 '저장된 학습지' 시트에 한 줄로 저장합니다. 화면에서 [학습지, 검수 메모]를 보냅니다. */
+function saveWorksheet(arg) {
+  var data = arg[0], note = arg[1];
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(SAVE_SHEET) || ss.insertSheet(SAVE_SHEET);
+  if (sh.getLastRow() === 0) sh.appendRow(['저장 시각', '단원 ID', '단원', '학생용 문제', '부모용 정답·해설', '검수 메모']);
+  var q = (data.questions || []).map(function (x) { return x.no + '. ' + x.question; }).join('\n');
+  var a = (data.answers || []).map(function (x) { return x.no + '. ' + x.answer + ' / ' + x.explanation; }).join('\n');
+  sh.appendRow([new Date(), data.unit.id, data.unit.grade + ' ' + data.unit.subject + ' · ' + data.unit.unit, q, a, note || '']);
+  return true;
+}
