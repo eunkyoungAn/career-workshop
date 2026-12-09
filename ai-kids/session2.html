@@ -132,6 +132,7 @@
 .ggrid{display:grid;grid-template-columns:36px minmax(0,1.6fr) minmax(0,1fr)}
 .ggrid span{border-right:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:4px 8px;min-height:28px}
 .ggrid .gh,.ggrid .gn{background:#f8f9fa;color:#5f6368;text-align:center;font-size:12px}
+.ggrid .ya{background:#fff2c5;text-align:right}.ggrid .hd{background:#eef2f7;font-weight:700}
 .ggrid .sel{outline:2px solid #1a73e8;outline-offset:-2px}
 .two-files{display:flex;align-items:stretch;gap:10px;margin:14px 0 16px}
 .ff{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
@@ -292,15 +293,15 @@
 <p class="src">출처: Google, <a href="https://developers.google.com/apps-script/overview">Apps Script overview</a>, <a href="https://developers.google.com/apps-script/guides/web">Web Apps</a>, <a href="https://developers.google.com/apps-script/guides/services/quotas">Quotas for Google Services</a> (2026년 12월 9일 확인).</p>
 
 <h3><span class="no">2-8</span>미니 과제: 구구단 함수 직접 만들기</h3>
-<p>코드 몇 줄로 시트에 <b>나만의 함수</b>를 하나 만들어 봅니다. 시트 칸에 <code>=GUGUDAN(7)</code>을 넣으면 7단이 아래로 채워집니다. 3분이면 됩니다.</p>
+<p>코드 몇 줄로 시트에 <b>나만의 함수</b>를 하나 만들어 봅니다. 미니 과제 시트의 노란 칸에 숫자를 넣으면, 내가 만든 <code>GUGUDAN</code> 함수가 그 단을 B열에 채워 줍니다. 3분이면 됩니다.</p>
 <div class="mini">
 <div>
 <ol class="steps2">
-<li><a href="https://sheets.new" target="_blank" rel="noopener"><b>sheets.new</b></a>로 <b>새 빈 시트</b>를 엽니다. 오늘 실습용 사본과는 따로 만듭니다.</li>
-<li>메뉴 <b>확장 프로그램 &gt; Apps Script</b>를 열고, 원래 있던 <code>myFunction</code> 코드를 모두 지운 뒤 아래 코드를 붙여 넣고 저장(Ctrl+S)합니다.</li>
-<li>시트로 돌아와 A1 칸에 <code>=GUGUDAN(7)</code>을 입력합니다. 숫자를 3, 9로 바꿔 보세요.</li>
+<li>강사가 나눠 준 <a href="https://docs.google.com/spreadsheets/d/1vY3F4yCAT7PDLTs9548MQPRVvapSVCl6KsGJDWiJPfI/edit?usp=sharing" target="_blank" rel="noopener"><b>구구단 미니 과제 시트</b></a>의 사본을 만듭니다(파일 &gt; 사본 만들기).</li>
+<li>사본에서 <b>확장 프로그램 &gt; Apps Script</b>를 열고, 편집기 안의 코드를 모두 지운 뒤 아래 코드를 붙여 넣고 <b>저장</b>(Ctrl+S)합니다. 편집기의 <b>실행 버튼은 누르지 않습니다.</b></li>
+<li>시트로 돌아와 노란 <b>A2</b> 칸에 2~9 중 하나를 넣어 봅니다. B2에 미리 들어 있는 <code>=GUGUDAN(A2)</code>가 B열에 그 단을 채웁니다.</li>
 </ol>
-<div class="code"><div class="ch"><span>Code.gs · 1단계</span><button type="button" class="btn cp">복사</button></div><pre>/** 1단계: 시트 칸에 =GUGUDAN(7) 처럼 씁니다. @customfunction */
+<div class="code"><div class="ch"><span>Code.gs · 1단계</span><button type="button" class="btn cp">복사</button></div><pre>/** 1단계: 시트 칸에 =GUGUDAN(A2) 처럼 씁니다. @customfunction */
 function GUGUDAN(n) {
   const rows = [];
   for (let i = 1; i &lt;= 9; i++) rows.push([n + &#x27; × &#x27; + i + &#x27; = &#x27; + n * i]);
@@ -308,9 +309,9 @@ function GUGUDAN(n) {
 }</pre></div>
 <p class="ok">이렇게 시트 칸에서 쓰는 함수(맞춤 함수)는 권한 승인 창 없이 바로 결과가 나옵니다. 출처: Google, <a href="https://developers.google.com/apps-script/guides/sheets/functions">Custom Functions in Google Sheets</a> (2026년 12월 9일 확인).</p>
 </div>
-<figure class="gsfig"><div class="gs" role="img" aria-label="시트 A1 칸에 =GUGUDAN(7)을 입력하면 7단 9줄이 아래로 채워진 모습 예시">
-<div class="gbar"><span class="fx">fx</span><code>=GUGUDAN(7)</code></div>
-<div class="ggrid"><span class="gh"></span><span class="gh">A</span><span class="gh">B</span><span class="gn">1</span><span class="gc sel">7 × 1 = 7</span><span class="gc"></span><span class="gn">2</span><span class="gc">7 × 2 = 14</span><span class="gc"></span><span class="gn">3</span><span class="gc">7 × 3 = 21</span><span class="gc"></span><span class="gn">4</span><span class="gc">7 × 4 = 28</span><span class="gc"></span><span class="gn">5</span><span class="gc">7 × 5 = 35</span><span class="gc"></span><span class="gn">6</span><span class="gc">7 × 6 = 42</span><span class="gc"></span><span class="gn">7</span><span class="gc">7 × 7 = 49</span><span class="gc"></span><span class="gn">8</span><span class="gc">7 × 8 = 56</span><span class="gc"></span><span class="gn">9</span><span class="gc">7 × 9 = 63</span><span class="gc"></span></div></div><figcaption>결과 예시: A1에 입력하면 A1~A9가 채워집니다. 시트 화면 구조를 그린 그림입니다.</figcaption></figure>
+<figure class="gsfig"><div class="gs" role="img" aria-label="미니 과제 시트: A2에 7을 넣으면 B2부터 B10까지 7단이 채워진 모습">
+<div class="gbar"><span class="fx">fx</span><code>=GUGUDAN(A2)</code></div>
+<div class="ggrid"><span class="gh"></span><span class="gh">A</span><span class="gh">B</span><span class="gn">1</span><span class="gc hd">몇 단?</span><span class="gc hd">구구단 결과</span><span class="gn">2</span><span class="gc ya">7</span><span class="gc sel">7 × 1 = 7</span><span class="gn">3</span><span class="gc"></span><span class="gc">7 × 2 = 14</span><span class="gn">4</span><span class="gc"></span><span class="gc">7 × 3 = 21</span><span class="gn">5</span><span class="gc"></span><span class="gc">7 × 4 = 28</span><span class="gn">6</span><span class="gc"></span><span class="gc">7 × 5 = 35</span><span class="gn">7</span><span class="gc"></span><span class="gc">7 × 6 = 42</span><span class="gn">8</span><span class="gc"></span><span class="gc">7 × 7 = 49</span><span class="gn">9</span><span class="gc"></span><span class="gc">7 × 8 = 56</span><span class="gn">10</span><span class="gc"></span><span class="gc">7 × 9 = 63</span></div></div><figcaption>결과 예시: 노란 A2에 7을 넣으면 B2~B10에 7단이 채워집니다. 미니 과제 시트를 옮겨 그린 그림입니다.</figcaption></figure>
 </div>
 
 <h3><span class="no">2-9</span>한 걸음 더: 웹 페이지로 만든다면?</h3>
@@ -337,7 +338,7 @@ function GUGUDAN(n) {
 </div>
 <figure class="gsfig"><img src="img/gugudan-web.png" alt="하늘색 배경에 구름과 해가 있고 2단부터 9단 버튼, 7단 결과가 보이는 구구단 웹 페이지" loading="lazy" width="720"><figcaption>완성 화면: 위 Index.html을 브라우저로 연 모습입니다(7단 선택). 실제 웹앱에서는 Code.gs가 결과를 보내 줍니다.</figcaption></figure>
 </div>
-<div class="code"><div class="ch"><span>Code.gs · 전체 (웹 페이지용)</span><button type="button" class="btn cp">복사</button></div><pre>/** 1단계: 시트 칸에 =GUGUDAN(7) 처럼 씁니다. @customfunction */
+<div class="code"><div class="ch"><span>Code.gs · 전체 (웹 페이지용)</span><button type="button" class="btn cp">복사</button></div><pre>/** 1단계: 시트 칸에 =GUGUDAN(A2) 처럼 씁니다. @customfunction */
 function GUGUDAN(n) {
   const rows = [];
   for (let i = 1; i &lt;= 9; i++) rows.push([n + &#x27; × &#x27; + i + &#x27; = &#x27; + n * i]);
