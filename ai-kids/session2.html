@@ -141,10 +141,21 @@
 .ext{align-self:flex-start;font:700 12px ui-monospace,monospace;border-radius:6px;padding:1px 8px;color:#fff;background:#1b1d24}
 .ext.ht{background:#e8432a}.ext.url{background:#2457d6}
 .plus,.eq{align-self:center;font:400 34px Jua,sans-serif;color:var(--red)}
-.fnx{margin:14px 0 0;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}
+.fnx-old{margin:14px 0 0;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}
 .fnx summary{cursor:pointer}
 .fnx tr.hl td{background:#fff4c4}
 @media(max-width:760px){.mini{grid-template-columns:minmax(0,1fr)}.two-files{flex-direction:column}.plus,.eq{text-align:center;line-height:1}}
+.fncard{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0 0;background:#eef8ff;border:2px solid #4fb3f6;border-radius:16px;padding:14px 18px}
+.fncard small{display:block;color:var(--mute);font-size:14px}
+.fncard .btn{flex:none;background:var(--ink);color:#fff}
+.fnlink{margin:12px 0 0;font-size:14px;color:var(--mute)}.fnlink .btn{min-height:38px;font-size:14px;margin-right:6px}
+#fnDlg{width:min(980px,94vw);max-height:88vh;border:0;border-radius:18px;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#fnDlg::backdrop{background:rgba(27,29,36,.45)}
+#fnDlg .dh{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff4c4;padding:12px 18px;border-bottom:1px solid var(--line)}
+#fnDlg h4{margin:0;font:400 22px Jua,sans-serif}
+#fnDlg .db{padding:4px 18px 16px}
+#fnDlg tr.hl td{background:#fff4c4}
+@media(max-width:600px){.fncard{flex-direction:column;align-items:stretch}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -251,6 +262,26 @@
 <li><span class="tab">오답노트</span><span class="dir w">쓰기</span><span>틀린 문항과 이유, 추천 문제를 저장</span></li>
 <li><span class="tab">연결 확인</span><span class="dir w">쓰기</span><span>메뉴 '연결 시험' 결과를 적음</span></li>
 </ul>
+<div class="fncard"><div><b>Apps Script 편집기의 '실행할 함수 선택' 목록, 무엇인가요?</b><small>오늘 쓰는 코드 속 함수 12개와, 직접 실행할 함수 하나</small></div><button type="button" class="btn" data-fn>함수 목록 열기</button></div>
+<dialog id="fnDlg" aria-labelledby="fnT"><div class="dh"><h4 id="fnT">'실행할 함수 선택' 목록 읽는 법</h4><button type="button" class="btn" data-close aria-label="닫기">닫기</button></div>
+<div class="db"><p>편집기 위쪽 <b>실행</b> 버튼 옆 목록에는 Code.gs에 있는 함수가 모두 나옵니다. 대부분은 <b>웹앱이나 메뉴가 알아서 부르는 함수</b>라서, 오늘 직접 고르는 것은 <b>testConnection</b> 하나뿐입니다. 이름이 <code>_</code>로 끝나는 함수(예: <code>callGemini_</code>)는 안에서만 쓰는 함수라 목록에 나오지 않습니다.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>함수 이름</th><th>하는 일</th><th>누가 부르나</th><th>직접 실행</th></tr></thead><tbody>
+<tr class="hl"><td><code>testConnection</code></td><td>시트, 단원 수, 키 저장 여부, AI 응답을 점검해 '연결 확인' 탭에 적습니다.</td><td>메뉴 '연결 시험'</td><td><b>오늘 실행</b></td></tr>
+<tr><td><code>onOpen</code></td><td>시트를 열 때 '학습지 웹앱' 메뉴를 붙입니다.</td><td>시트를 열 때 자동</td><td>안 함. 메뉴가 안 보이면 시트를 새로고침</td></tr>
+<tr><td><code>prepareSaveSheet</code></td><td>'저장된 학습지' 탭과 머리글이 없으면 만듭니다.</td><td>메뉴 '저장 시트 준비'</td><td>필요할 때 메뉴로</td></tr>
+<tr><td><code>doGet</code></td><td>웹앱 주소를 열면 Index.html 화면을 보냅니다.</td><td>웹앱 주소를 열 때 자동</td><td>안 함</td></tr>
+<tr><td><code>getUnits</code></td><td>'단원 기준표'를 읽어 학년·단원 목록을 만듭니다.</td><td>웹앱 1단계</td><td>안 함</td></tr>
+<tr><td><code>getStatus</code></td><td>오늘 쓴 횟수, 하루 한도, 키 저장 여부를 알려 줍니다(키 값은 보내지 않음).</td><td>웹앱 화면 위쪽</td><td>안 함</td></tr>
+<tr><td><code>getPrompt</code></td><td>고른 단원으로 AI에 보낼 요청문을 만듭니다.</td><td>'프롬프트 복사' 버튼</td><td>안 함</td></tr>
+<tr><td><code>generateWorksheet</code></td><td>Gemini를 불러 문제 3개와 정답·해설을 만듭니다. 하루 사용 횟수가 1 늘어납니다.</td><td>'학습지 만들기' 버튼</td><td>안 함</td></tr>
+<tr><td><code>saveWorksheet</code></td><td>검수를 마친 학습지를 '저장된 학습지' 탭에 한 줄로 적습니다.</td><td>'저장' 버튼</td><td>안 함</td></tr>
+<tr><td><code>saveWrongNotes</code></td><td>틀린 문항과 틀린 이유, 메모를 '오답노트' 탭에 적습니다.</td><td>'오답노트에 저장' 버튼</td><td>안 함</td></tr>
+<tr><td><code>getWrongNotes</code></td><td>'오답노트' 탭을 읽어 오답 목록과 이유별 개수를 보여 줍니다.</td><td>웹앱 6단계</td><td>안 함</td></tr>
+<tr><td><code>recommendSimilar</code></td><td>오답 하나로 비슷한 문제를 AI에 만들게 하고 '추천 문제' 칸에 적습니다. 사용 횟수가 1 늘어납니다.</td><td>'비슷한 문제 추천' 버튼</td><td>안 함</td></tr>
+</tbody></table></div>
+<p class="ok">'안 함'인 함수를 편집기에서 고르고 실행하면 단원 ID 같은 값이 비어 있어 대부분 오류로 끝납니다. 실수로 눌렀어도 시트와 API 키에는 문제가 없으니 그대로 두고 testConnection을 다시 고르면 됩니다.</p>
+</div></dialog>
+
 
 <h3><span class="no">2-7</span>실제 화면으로 보기</h3>
 <div class="shots">
@@ -405,24 +436,7 @@ function getGugudan(n) {
 <li>내 사본에서 확장 프로그램 &gt; Apps Script를 열고, <b>프로젝트 설정의 스크립트 속성</b>에 <code>GEMINI_API_KEY</code>로 키를 저장합니다. 시트를 새로 고친 뒤 메뉴 <b>학습지 웹앱 &gt; 연결 시험</b>을 누르고 '연결 확인' 탭에서 결과를 봅니다.</li>
 <li>웹 앱으로 배포하면서 <b>액세스 권한을 '나만'</b>으로 정하고, 받은 웹앱 주소를 열어 봅니다.<small><a href="https://developers.google.com/apps-script/guides/web">웹앱 배포·권한 안내</a></small></li>
 </ol>
-<details class="fnx"><summary><b>Apps Script의 '실행할 함수 선택' 목록, 무엇인가요?</b></summary>
-<p>편집기 위쪽 <b>실행</b> 버튼 옆 목록에는 Code.gs에 있는 함수가 모두 나옵니다. 대부분은 <b>웹앱이나 메뉴가 알아서 부르는 함수</b>라서, 오늘 직접 고르는 것은 <b>testConnection</b> 하나뿐입니다. 이름이 <code>_</code>로 끝나는 함수(예: <code>callGemini_</code>)는 안에서만 쓰는 함수라 목록에 나오지 않습니다.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>함수 이름</th><th>하는 일</th><th>누가 부르나</th><th>직접 실행</th></tr></thead><tbody>
-<tr class="hl"><td><code>testConnection</code></td><td>시트, 단원 수, 키 저장 여부, AI 응답을 점검해 '연결 확인' 탭에 적습니다.</td><td>메뉴 '연결 시험'</td><td><b>오늘 실행</b></td></tr>
-<tr><td><code>onOpen</code></td><td>시트를 열 때 '학습지 웹앱' 메뉴를 붙입니다.</td><td>시트를 열 때 자동</td><td>안 함. 메뉴가 안 보이면 시트를 새로고침</td></tr>
-<tr><td><code>prepareSaveSheet</code></td><td>'저장된 학습지' 탭과 머리글이 없으면 만듭니다.</td><td>메뉴 '저장 시트 준비'</td><td>필요할 때 메뉴로</td></tr>
-<tr><td><code>doGet</code></td><td>웹앱 주소를 열면 Index.html 화면을 보냅니다.</td><td>웹앱 주소를 열 때 자동</td><td>안 함</td></tr>
-<tr><td><code>getUnits</code></td><td>'단원 기준표'를 읽어 학년·단원 목록을 만듭니다.</td><td>웹앱 1단계</td><td>안 함</td></tr>
-<tr><td><code>getStatus</code></td><td>오늘 쓴 횟수, 하루 한도, 키 저장 여부를 알려 줍니다(키 값은 보내지 않음).</td><td>웹앱 화면 위쪽</td><td>안 함</td></tr>
-<tr><td><code>getPrompt</code></td><td>고른 단원으로 AI에 보낼 요청문을 만듭니다.</td><td>'프롬프트 복사' 버튼</td><td>안 함</td></tr>
-<tr><td><code>generateWorksheet</code></td><td>Gemini를 불러 문제 3개와 정답·해설을 만듭니다. 하루 사용 횟수가 1 늘어납니다.</td><td>'학습지 만들기' 버튼</td><td>안 함</td></tr>
-<tr><td><code>saveWorksheet</code></td><td>검수를 마친 학습지를 '저장된 학습지' 탭에 한 줄로 적습니다.</td><td>'저장' 버튼</td><td>안 함</td></tr>
-<tr><td><code>saveWrongNotes</code></td><td>틀린 문항과 틀린 이유, 메모를 '오답노트' 탭에 적습니다.</td><td>'오답노트에 저장' 버튼</td><td>안 함</td></tr>
-<tr><td><code>getWrongNotes</code></td><td>'오답노트' 탭을 읽어 오답 목록과 이유별 개수를 보여 줍니다.</td><td>웹앱 6단계</td><td>안 함</td></tr>
-<tr><td><code>recommendSimilar</code></td><td>오답 하나로 비슷한 문제를 AI에 만들게 하고 '추천 문제' 칸에 적습니다. 사용 횟수가 1 늘어납니다.</td><td>'비슷한 문제 추천' 버튼</td><td>안 함</td></tr>
-</tbody></table></div>
-<p class="ok">'안 함'인 함수를 편집기에서 고르고 실행하면 단원 ID 같은 값이 비어 있어 대부분 오류로 끝납니다. 실수로 눌렀어도 시트와 API 키에는 문제가 없으니 그대로 두고 testConnection을 다시 고르면 됩니다.</p>
-</details>
+<p class="fnlink"><button type="button" class="btn" data-fn>'실행할 함수 선택' 목록 설명 보기</button> 연결 시험은 메뉴로 하거나, 목록에서 <code>testConnection</code>을 골라 실행합니다.</p>
 <div class="ybox">확인할 결과: '연결 확인' 탭의 종합 판정이 정상, 나만 열 수 있는 내 웹앱 주소</div>
 <p class="ok" style="margin-top:10px">권한 허용이나 무료 한도 때문에 막히면 손을 들어 주세요. 연결은 '미완료'로 두고, 강사가 준비한 초안이나 '프롬프트 복사'로 다음 실습을 계속할 수 있습니다.</p>
 </div></div>
@@ -519,6 +533,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 if(location.hash)setLab(location.hash.slice(1),true);
 }
 document.querySelectorAll('.code .cp').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.code').querySelector('pre').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500)}).catch(()=>{const r=document.createRange();r.selectNodeContents(b.closest('.code').querySelector('pre'));const g=getSelection();g.removeAllRanges();g.addRange(r)})}));
+const fnDlg=document.getElementById('fnDlg');document.querySelectorAll('[data-fn]').forEach(b=>b.addEventListener('click',()=>fnDlg.showModal()));fnDlg.querySelector('[data-close]').addEventListener('click',()=>fnDlg.close());fnDlg.addEventListener('click',e=>{if(e.target===fnDlg)fnDlg.close()});
 </script>
 </body>
 </html>
