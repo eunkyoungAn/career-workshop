@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 아이 맞춤 학습지</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 수업 사이트(AI로 만드는 우리 아이 학습자료)와 같은 공책 테마: 밝은 노랑 머리, 흰 카드, 빨간 강조, 병아리 */
+:root{--ink:#1b1d24;--mute:#5a5f6b;--line:#eadfb0;--yel:#ffe75a;--soft:#fff1a8;--gold:#f2c200;--red:#e8432a;--blue:#2457d6;--ok:#1f8a4c;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.2;margin:0 0 .5em}
+.in{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background-color:var(--yel);background-image:linear-gradient(rgba(214,160,0,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(214,160,0,.12) 1px,transparent 1px);background-size:24px 24px;padding:28px 0 24px;position:relative;overflow:hidden}
+header h1{font-size:clamp(28px,4.5vw,42px)}
+header p{margin:0;max-width:60ch}
+.chick{position:absolute;right:max(4vw,16px);top:12px;width:110px;height:110px}
+.status{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{background:#fff;border:1.5px solid var(--gold);border-radius:99px;padding:3px 12px;font-size:14px}
+.pill.bad{border-color:var(--red);color:var(--red);font-weight:700}
+main{padding:24px 0 40px}
+.step{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.step h2{font-size:22px;display:flex;align-items:center;gap:10px}
+.no{display:inline-grid;place-items:center;min-width:2.2em;height:1.6em;border-radius:8px;background:var(--ink);color:#fff;font:700 14px "Noto Sans KR",sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label.f{display:grid;gap:4px;font-weight:500;flex:1 1 180px}
+select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.btn.main{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.unit{background:var(--soft);border:2px solid var(--gold);border-radius:12px;padding:12px 16px;margin-top:12px;display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 12px;font-size:15px}
+.unit dt{color:var(--mute)}.unit dd{margin:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sheet{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.sheet h3{font-size:19px}
+.sheet ol{margin:0;padding-left:1.3em}.sheet li{margin-bottom:10px}
+.sheet .ex{display:block;color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:0 8px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.t-st{background:var(--ink);color:#fff}.t-pa{background:var(--red);color:#fff}
+.checks{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:2px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checks input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--red)}
+.msg{margin-top:12px;border-radius:12px;padding:12px 16px;font-weight:700}
+.msg.ok{background:#e8f6ee;border:2px solid var(--ok);color:#145c33}
+.msg.err{background:#fdecea;border:2px solid var(--red);color:#9f2716}
+.msg.info{background:var(--soft);border:2px solid var(--gold)}
+pre{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:12px;font:14px/1.6 "Noto Sans KR",sans-serif;margin:8px 0}
+.muted{color:var(--mute);font-size:14px}
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:6px 12px}
+footer{background:var(--yel);padding:16px 0;font-size:14px}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid var(--soft);border-top-color:var(--red);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.chick{width:70px;height:70px;top:8px}header h1{padding-right:72px}.unit{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+@media print{header,footer,.demo,.noprint,.step:not(.printme){display:none!important}.printme{border:0;padding:0}.printme .sheet:not(.pick){display:none}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar" hidden>미리보기 화면입니다. 예시 단원과 예시 학습지로 동작하며, AI를 호출하지 않습니다.</div>
+<header><div class="in">
+<svg class="chick" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="112" rx="34" ry="5" fill="rgba(120,80,0,.14)"/><path d="M50 100v9m-5 0h10M66 100v9m-5 0h10" stroke="#f08a1c" stroke-width="3.5" stroke-linecap="round" fill="none"/><ellipse cx="56" cy="72" rx="38" ry="31" fill="#fff7c7" stroke="#d9a400" stroke-width="2.5"/><circle cx="79" cy="40" r="24" fill="#fff7c7" stroke="#d9a400" stroke-width="2.5"/><path d="M58 76q14 10 28-2q-10-14-28 2z" fill="#ffe680" stroke="#d9a400" stroke-width="2"/><path d="M74 18q3-11 8-1q5-8 6 3" stroke="#d9a400" stroke-width="2.5" fill="#fff7c7" stroke-linecap="round"/><circle cx="87" cy="36" r="3.8" fill="#1b1d24"/><circle cx="85" cy="48" r="4.5" fill="#ffad9e" opacity=".85"/><path d="M100 39l13 4.5-13 5z" fill="#f08a1c" stroke="#c96a00" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<h1>우리 아이 맞춤 학습지</h1>
+<p>아이가 배운 단원을 고르면, 내 AI가 복습 문제 3개를 만들고 학생용 문제지와 부모용 정답지를 나눠 줍니다. 아이 이름, 학교, 성적은 입력하지 않습니다.</p>
+<div class="status" id="status"></div>
+</div></header>
+
+<main><div class="in">
+<section class="step"><h2><span class="no">1</span>단원 고르기</h2>
+<div class="row">
+<label class="f">학년<select id="grade"></select></label>
+<label class="f">과목<select id="subject"></select></label>
+<label class="f">단원<select id="unit"></select></label>
+</div>
+<dl class="unit" id="unitInfo"></dl>
+</section>
+
+<section class="step noprint"><h2><span class="no">2</span>학습지 만들기</h2>
+<div class="row"><button class="btn main" type="button" id="gen">학습지 만들기</button><button class="btn" type="button" id="copyPrompt">프롬프트 복사</button></div>
+<p class="muted">키가 연결되지 않았거나 무료 한도에 걸렸다면 '프롬프트 복사'로 요청문을 복사해 다른 AI 화면에 붙여 넣을 수 있습니다.</p>
+<div id="genMsg" aria-live="polite"></div>
+<pre id="promptBox" hidden></pre>
+</section>
+
+<section class="step printme" id="result" hidden><h2><span class="no">3</span>학습지</h2>
+<div class="two">
+<div class="sheet" id="stuSheet"><h3>학생용 문제지<span class="tag t-st">아이에게</span></h3><ol id="qList"></ol>
+<div class="row noprint"><button class="btn" type="button" data-print="stuSheet">문제지 인쇄</button></div></div>
+<div class="sheet" id="parSheet"><h3>부모용 정답·해설<span class="tag t-pa">부모만</span></h3><ol id="aList"></ol>
+<div class="row noprint"><button class="btn" type="button" data-print="parSheet">정답지 인쇄</button></div></div>
+</div>
+</section>
+
+<section class="step noprint" id="review" hidden><h2><span class="no">4</span>검수하고 저장하기</h2>
+<ul class="checks" id="checks"></ul>
+<label class="f">검수 메모(고친 곳과 이유 한 줄)<textarea id="note" rows="2" placeholder="예: 3번은 분모가 다른 분수라 범위를 벗어나서 분모가 같은 분수로 바꿨다."></textarea></label>
+<div class="row" style="margin-top:10px"><button class="btn main" type="button" id="save" disabled>검수 완료, 저장하기</button></div>
+<div id="saveMsg" aria-live="polite"></div>
+</section>
+</div></main>
+
+<footer><div class="in">커리어캐쳐 학부모 AI 자녀교육 워크숍 2회기 · 내 계정에서만 작동하는 개인용 웹앱</div></footer>
+
+<script>
+(function(){
+var DEMO=(typeof google==='undefined'||!google.script||!google.script.run);
+var $=function(id){return document.getElementById(id)};
+var units=[],current=null,result=null;
+var CHECKS=['단원 기준표의 출제 범위 안에 있다.','정답을 직접 풀어 확인했다.','해설이 아이 학년이 이해할 수 있는 말이다.','아이 이름, 학교, 성적이 들어 있지 않다.'];
+
+var SAMPLE_UNITS=[
+{id:'E4-M01',level:'초등',grade:'초4',subject:'수학',curriculum:'2022 개정',unit:'분수의 덧셈과 뺄셈',scope:'분모가 같은 진분수의 덧셈·뺄셈',compose:'덧셈 1, 뺄셈 1, 틀린 풀이 고치기 1',exclude:'분모가 다른 분수·통분 제외',difficulty:'기초',count:3},
+{id:'M2-S02',level:'중등',grade:'중2',subject:'과학',curriculum:'2022 개정',unit:'물질의 구성',scope:'기본 원소 이름과 기호 짝짓기: H, C, O, Na, Cl, Fe',compose:'이름→기호 1, 기호→이름 1, 짝 오류 찾기 1',exclude:'화학식·원자량 계산 제외. 카드 6쌍으로도 활용',difficulty:'기초',count:3}];
+var SAMPLE_RESULT={questions:[{no:1,question:'2/7 + 3/7을 계산하세요.'},{no:2,question:'6/9 - 2/9를 계산하세요.'},{no:3,question:'민지는 1/5 + 2/5 = 3/10이라고 풀었습니다. 틀린 곳을 찾아 바르게 고쳐 보세요.'}],answers:[{no:1,answer:'5/7',explanation:'분모가 같으면 분모는 그대로 두고 분자끼리 더해요. 2+3=5이므로 5/7이에요.'},{no:2,answer:'4/9',explanation:'분모는 그대로 두고 분자끼리 빼요. 6-2=4이므로 4/9예요.'},{no:3,answer:'3/5',explanation:'분모끼리 더하면 안 돼요. 분모 5는 그대로 두고 분자 1+2=3을 써서 3/5예요.'}]};
+
+function call(fn,arg,ok,fail){
+ if(DEMO){setTimeout(function(){try{ok(demo(fn,arg))}catch(e){fail(e)}},500);return}
+ var r=google.script.run.withSuccessHandler(ok).withFailureHandler(fail);r[fn](arg);
+}
+function demo(fn,arg){
+ if(fn==='getUnits')return SAMPLE_UNITS;
+ if(fn==='getStatus')return {used:3,limit:20,hasKey:true,model:'gemini-3.5-flash-lite'};
+ if(fn==='getPrompt')return '너는 초·중등 학습지를 만드는 교사야. 아래 단원의 복습 문제를 새로 만들어 줘.\n- 학년·과목: '+current.grade+' '+current.subject+'\n- 단원: '+current.unit+'\n- 출제 범위: '+current.scope+'\n(미리보기용 요약)';
+ if(fn==='generateWorksheet'){var r=JSON.parse(JSON.stringify(SAMPLE_RESULT));r.unit=current;return r}
+ if(fn==='saveWorksheet')return true;
+}
+function msg(el,cls,text,spin){el.innerHTML='';var d=document.createElement('div');d.className='msg '+cls;if(spin){var s=document.createElement('span');s.className='spin';d.appendChild(s)}d.appendChild(document.createTextNode(text));el.appendChild(d)}
+function opts(sel,vals){sel.innerHTML='';vals.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o)})}
+function uniq(a){return a.filter(function(v,i){return a.indexOf(v)===i})}
+function fillSubjects(){opts($('subject'),uniq(units.filter(function(u){return u.grade===$('grade').value}).map(function(u){return u.subject})));fillUnits()}
+function fillUnits(){var list=units.filter(function(u){return u.grade===$('grade').value&&u.subject===$('subject').value});
+ $('unit').innerHTML='';list.forEach(function(u){var o=document.createElement('option');o.value=u.id;o.textContent=u.unit;$('unit').appendChild(o)});showUnit()}
+function showUnit(){current=units.filter(function(u){return u.id===$('unit').value})[0]||null;var dl=$('unitInfo');dl.innerHTML='';if(!current)return;
+ [['출제 범위',current.scope],['문항 구성',current.compose],['제외·확인',current.exclude],['난이도·문항 수',current.difficulty+' · '+current.count+'문항']].forEach(function(p){var dt=document.createElement('dt');dt.textContent=p[0];var dd=document.createElement('dd');dd.textContent=p[1];dl.appendChild(dt);dl.appendChild(dd)})}
+function status(){call('getStatus',null,function(s){var b=$('status');b.innerHTML='';
+ [[s.hasKey?'내 API 키 연결됨':'API 키 미연결',!s.hasKey],['오늘 생성 '+s.used+' / '+s.limit+'회',s.used>=s.limit],['모델 '+s.model,false]].forEach(function(p){var e=document.createElement('span');e.className='pill'+(p[1]?' bad':'');e.textContent=p[0];b.appendChild(e)})},function(){})}
+function render(r){result=r;var q=$('qList'),a=$('aList');q.innerHTML='';a.innerHTML='';
+ r.questions.forEach(function(x){var li=document.createElement('li');li.textContent=x.question;q.appendChild(li)});
+ r.answers.forEach(function(x){var li=document.createElement('li');var b=document.createElement('b');b.textContent=x.answer;var s=document.createElement('span');s.className='ex';s.textContent=x.explanation;li.appendChild(b);li.appendChild(s);a.appendChild(li)});
+ $('result').hidden=false;$('review').hidden=false;
+ $('checks').innerHTML='';CHECKS.forEach(function(c,i){var li=document.createElement('li');li.innerHTML='<label><input type="checkbox"><span></span></label>';li.querySelector('span').textContent=c;$('checks').appendChild(li)});
+ $('save').disabled=true;$('saveMsg').innerHTML='';}
+
+$('grade').addEventListener('change',fillSubjects);$('subject').addEventListener('change',fillUnits);$('unit').addEventListener('change',showUnit);
+$('gen').addEventListener('click',function(){if(!current)return;$('gen').disabled=true;msg($('genMsg'),'info','학습지를 만드는 중입니다. 10~30초쯤 걸릴 수 있어요.',true);
+ call('generateWorksheet',current.id,function(r){$('gen').disabled=false;msg($('genMsg'),'ok','학습지를 만들었어요. 아래에서 먼저 직접 풀어 보고 검수하세요.');render(r);status()},
+ function(e){$('gen').disabled=false;msg($('genMsg'),'err',(e&&e.message)||String(e))})});
+$('copyPrompt').addEventListener('click',function(){if(!current)return;call('getPrompt',current.id,function(t){var p=$('promptBox');p.hidden=false;p.textContent=t;
+ try{navigator.clipboard.writeText(t).then(function(){msg($('genMsg'),'ok','프롬프트를 복사했어요.')},function(){msg($('genMsg'),'info','아래 요청문을 직접 선택해 복사하세요.')})}catch(e){msg($('genMsg'),'info','아래 요청문을 직접 선택해 복사하세요.')}},function(e){msg($('genMsg'),'err',(e&&e.message)||String(e))})});
+$('checks').addEventListener('change',function(){var all=[].every.call($('checks').querySelectorAll('input'),function(i){return i.checked});$('save').disabled=!all});
+$('save').addEventListener('click',function(){$('save').disabled=true;call('saveWorksheet',[result,$('note').value],function(){msg($('saveMsg'),'ok',DEMO?'미리보기에서는 저장하지 않습니다. 실제 웹앱에서는 "저장된 학습지" 시트에 한 줄로 저장됩니다.':'"저장된 학습지" 시트에 저장했어요.')},function(e){$('save').disabled=false;msg($('saveMsg'),'err',(e&&e.message)||String(e))})});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-print]');if(!b)return;['stuSheet','parSheet'].forEach(function(id){$(id).classList.toggle('pick',id===b.dataset.print)});window.print()});
+
+if(DEMO)$('demoBar').hidden=false;
+call('getUnits',null,function(u){units=u;opts($('grade'),uniq(u.map(function(x){return x.grade})));fillSubjects()},function(e){msg($('genMsg'),'err',(e&&e.message)||String(e))});
+status();
+})();
+</script>
+</body>
+</html>
