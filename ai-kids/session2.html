@@ -186,6 +186,10 @@ details.sec .secb{padding-top:14px}
 .fcontact span{font-size:13px;color:#5a4a00;margin-right:8px}
 .fcontact a,.fnote a{color:inherit}
 .fnote{margin:6px 0 0;font-size:14px}
+.secb h3:has(>.no){margin-top:1.5cm;padding-top:0}
+.secb>h3:first-child,.secb>.chat+h3:has(>.no){margin-top:28px}
+.secb .kpart{margin-top:2cm}
+@media(max-width:700px){.secb h3:has(>.no){margin-top:1.1cm}.secb .kpart{margin-top:1.5cm}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
