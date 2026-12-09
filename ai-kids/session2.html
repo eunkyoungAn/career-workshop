@@ -33,8 +33,19 @@
 .flow span{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:3px 12px}
 .flow i{font-style:normal;color:var(--red)}
 .why4{margin:0;padding-left:1.2em}.why4 li{margin-bottom:4px}
+.know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.kcard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.kcard h3{margin:0 0 10px;font-family:Jua,sans-serif;font-weight:400;font-size:22px;display:flex;align-items:center;gap:10px}
+.kcard dl{margin:0;display:grid;gap:10px}
+.kcard dt{font-weight:700;color:var(--red);font-size:15px}
+.kcard dd{margin:2px 0 0}
+.kcard ul{margin:4px 0 0;padding-left:1.2em}
+.pay{margin-top:12px;background:#fdecea;border:2px solid var(--red);border-radius:12px;padding:12px 14px;font-size:15px}
+.pay b{color:var(--red)}
+.pay ul{margin:6px 0 0;padding-left:1.2em}
+.src{font-size:13px;color:var(--mute);margin-top:10px}
 .status{font-weight:700}
-@media(max-width:700px){.stops{grid-template-columns:minmax(0,1fr);gap:10px}.stops::before{left:41px;right:auto;top:10px;bottom:10px;width:8px;height:auto}.stops li{flex-direction:row;text-align:left;gap:14px}.stops a{width:72px;height:72px;flex:none;font-size:15px}.goals{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.stops{grid-template-columns:minmax(0,1fr);gap:10px}.stops::before{left:41px;right:auto;top:10px;bottom:10px;width:8px;height:auto}.stops li{flex-direction:row;text-align:left;gap:14px}.stops a{width:72px;height:72px;flex:none;font-size:15px}.goals{grid-template-columns:minmax(0,1fr)}.know{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -71,6 +82,51 @@
 <div class="warn"><b>꼭 지켜 주세요</b><br>API 키는 <b>내 Apps Script 설정에만</b> 넣습니다. 화면, 시트 셀, 채팅, 단톡방에 붙이지 않습니다. 아이 이름, 학교, 성적도 입력하지 않습니다.</div>
 <p class="ok">수업 중에는 유료 결제를 연결하지 않습니다. 무료 사용 한도는 바뀔 수 있으니 <a href="https://ai.google.dev/gemini-api/docs/rate-limits">Gemini API 사용 한도 안내</a>에서 확인합니다.</p>
 <p class="ok">실습 원본 시트는 <a href="https://docs.google.com/spreadsheets/d/1Ub_qWB04_bemJi2RPR2k2y5cvDI9HYV9SS8vWTdxuPk/edit">학부모용 우리 아이 맞춤 학습지 원본</a>입니다. 초1~중3 단원 기준 39개가 들어 있고, 학년·과목·단원과 출제 범위는 이 시트의 '단원 기준표' 탭에서 불러옵니다. 원본은 보기만 하고, 실습은 내 사본에서 합니다.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="know"><div class="in">
+<h2>이것만은 알고 가기!</h2>
+<p>실습에서 계속 나오는 두 낱말입니다. 오늘 만드는 웹앱은 <b>앱스크립트</b>가 시트와 화면을 이어 주고, <b>API 키</b>로 내 Gemini AI를 불러 문제를 만듭니다.</p>
+<div class="know">
+<div class="kcard"><h3><span class="no">1</span>API 키</h3>
+<dl>
+<dt>개념</dt>
+<dd>내 프로그램이 AI 같은 외부 서비스를 쓸 때 "이 요청은 내 계정에서 온 것"이라고 알려 주는 <b>열쇠 문자열</b>입니다. 열쇠를 가진 사람은 누구나 내 계정 이름으로 AI를 쓸 수 있으므로, 비밀번호처럼 다룹니다.</dd>
+<dt>언제 사용하는가?</dt>
+<dd>내가 만든 웹앱이나 프로그램이 AI를 <b>직접 불러 결과를 받아 와야 할 때</b> 씁니다. 채팅 화면에서 AI와 대화할 때는 로그인으로 충분해서 키가 필요 없습니다.</dd>
+<dt>사례 예시</dt>
+<dd><ul>
+<li>오늘 실습: 웹앱에서 '학습지 만들기'를 누르면, 앱스크립트가 내 Gemini API 키로 AI에 요청해 문제 3개를 받아 옵니다.</li>
+<li>'비슷한 문제 추천'도 같은 키로 한 번 더 AI를 부릅니다.</li>
+<li>다른 예: 날씨 앱이 기상 서비스의 키로 날씨 정보를 받아 오는 것과 같은 원리입니다.</li>
+</ul></dd>
+</dl>
+<div class="pay"><b>유료 사용 안내</b>
+<ul>
+<li>Google AI Studio에서 처음 만든 키는 <b>무료 등급</b>으로 시작합니다. 정해진 사용 한도 안에서만 쓸 수 있고, 한도를 넘으면 잠시 막힐 뿐 돈이 나가지 않습니다.</li>
+<li><b>결제 계정을 연결하는 순간 유료 등급</b>으로 바뀌어, 쓴 만큼(입력·출력 글자 양 기준) 요금이 나옵니다. 오늘 수업에서는 결제를 연결하지 않습니다.</li>
+<li>무료 등급에서는 입력한 내용이 Google의 서비스 개선에 쓰일 수 있습니다. 아이 이름, 학교, 성적은 넣지 않습니다.</li>
+<li>키는 내 Apps Script의 스크립트 속성에만 넣고, 화면·시트 셀·채팅·단톡방에 붙이지 않습니다. 키가 퍼졌다면 AI Studio에서 바로 삭제하고 새로 만듭니다.</li>
+</ul></div>
+<p class="src">출처: Google, <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini Developer API pricing</a>, <a href="https://ai.google.dev/gemini-api/docs/billing">Billing</a>, <a href="https://ai.google.dev/gemini-api/docs/rate-limits">Rate limits</a> (2026년 12월 9일 확인). 한도와 요금은 바뀔 수 있으니 수업 전에 다시 확인합니다.</p>
+</div>
+<div class="kcard"><h3><span class="no">2</span>앱스크립트</h3>
+<dl>
+<dt>개념</dt>
+<dd>Google 시트, 문서, 드라이브 같은 Google 도구에 <b>붙여 쓰는 작은 프로그램</b>입니다. 별도 서버나 설치 없이 Google 계정만 있으면 무료로 쓸 수 있고, 만든 프로그램을 <b>웹앱 주소</b>로 열 수도 있습니다.</dd>
+<dt>언제 사용하는가?</dt>
+<dd>시트에 쌓인 자료를 읽고 쓰거나, 반복되는 일을 자동으로 처리하거나, 시트를 바탕으로 간단한 화면(웹앱)을 만들고 싶을 때 씁니다.</dd>
+<dt>사례 예시</dt>
+<dd><ul>
+<li>오늘 실습: 시트의 '단원 기준표'를 읽어 단원 목록을 보여 주고, AI가 만든 학습지를 '저장된 학습지' 탭에, 틀린 문항을 '오답노트' 탭에 적습니다.</li>
+<li>메뉴 '학습지 웹앱 &gt; 연결 시험'을 누르면 키 저장 여부와 AI 연결을 점검해 '연결 확인' 탭에 적습니다.</li>
+<li>다른 예: 설문 응답이 시트에 들어오면 담당자에게 메일을 보내기, 매주 출석 시트를 정리하기.</li>
+</ul></dd>
+</dl>
+<p class="ok" style="margin-top:12px">사본을 만들면 시트에 붙은 앱스크립트 코드도 함께 복사됩니다. 처음 실행할 때 "확인되지 않은 앱" 안내가 나오는 것은 내가 만든 스크립트이기 때문이며, 내 계정으로 허용하면 됩니다. 하루에 쓸 수 있는 양(예: 외부 호출 횟수)에 한도가 있지만, 오늘 실습에서 쓰는 양은 그보다 훨씬 적습니다.</p>
+<p class="src">출처: Google, <a href="https://developers.google.com/apps-script/overview">Apps Script overview</a>, <a href="https://developers.google.com/apps-script/guides/web">Web Apps</a>, <a href="https://developers.google.com/apps-script/guides/services/quotas">Quotas for Google Services</a> (2026년 12월 9일 확인).</p>
 </div>
 </div>
 </div></section>
