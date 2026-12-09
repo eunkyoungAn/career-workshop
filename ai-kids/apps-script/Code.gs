@@ -61,6 +61,7 @@ function buildPrompt_(u) {
     '- 제외·확인 사항: ' + u.exclude,
     '- 난이도: ' + u.difficulty + ', 문항 수: ' + u.count + '개',
     '규칙: 출제 범위 밖의 개념과 낱말은 쓰지 마. 해설은 이 학년 아이가 읽을 수 있는 말로 짧게 써.',
+    '수식은 LaTeX나 $ 기호를 쓰지 말고 일반 글자로 써. 예: x², 3x² − x, 1/2, −1/2, 2 × 3, 6 ÷ 2, 60°, √16.',
     '학생용 문제와 부모용 정답·해설을 반드시 분리해.',
     '아래 JSON 형식으로만 답해. 다른 말은 쓰지 마.',
     '{"questions":[{"no":1,"question":"..."}],"answers":[{"no":1,"answer":"...","explanation":"..."}]}'
@@ -116,9 +117,54 @@ function generateWorksheet(unitId) {
   var st = getStatus();
   if (st.used >= st.limit) throw new Error('오늘 생성 한도(' + st.limit + '회)에 도달했습니다. 내일 다시 쓰거나 DAILY_LIMIT을 조정하세요.');
   var u = findUnit_(unitId);
-  var data = parseJson_(callGemini_(buildPrompt_(u)));
+  var data = plainAll_(parseJson_(callGemini_(buildPrompt_(u))));
   PropertiesService.getScriptProperties().setProperty(todayKey_(), String(st.used + 1));
   return { unit: u, questions: data.questions || [], answers: data.answers || [], model: st.model };
+}
+
+/* ---------- 수식 정리 ----------
+ * AI가 LaTeX($x^2$, \frac{1}{2} 등)로 답하면 화면에 기호가 그대로 보입니다.
+ * 학생·부모가 읽기 쉬운 일반 글자(x², 1/2, ×, ÷)로 바꿉니다. */
+var SUP_ = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '+': '⁺', 'n': 'ⁿ' };
+function sup_(s) {
+  var out = '';
+  for (var i = 0; i < s.length; i++) { if (!SUP_[s[i]]) return null; out += SUP_[s[i]]; }
+  return out;
+}
+function plainMath_(text) {
+  var s = String(text == null ? '' : text);
+  if (!/[\\$^]/.test(s)) return s;
+  var i, prev;
+  s = s.replace(/\\\(|\\\)|\\\[|\\\]|\$/g, '');
+  s = s.replace(/\\(?:text|mathrm|mathbf|textbf|operatorname)\s*\{([^{}]*)\}/g, '$1');
+  s = s.replace(/\\left\s*|\\right\s*/g, '');
+  for (i = 0; i < 5; i++) {
+    prev = s;
+    s = s.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, function (m, a, b) {
+      a = a.trim(); b = b.trim();
+      var wrap = function (x) { return /^[\w.²³]+$/.test(x) ? x : '(' + x + ')'; };
+      return wrap(a) + '/' + wrap(b);
+    });
+    s = s.replace(/\\sqrt\s*\{([^{}]*)\}/g, function (m, a) { return /^\w+$/.test(a) ? '√' + a : '√(' + a + ')'; });
+    if (s === prev) break;
+  }
+  s = s.replace(/\\[dt]?frac\s*(\d)\s*(\d)/g, '$1/$2');
+  s = s.replace(/\^\s*\{?\\circ\}?/g, '°');
+  s = s.replace(/\^\s*\{([^{}]*)\}/g, function (m, a) { var t = sup_(a.trim()); return t !== null ? t : '^(' + a + ')'; });
+  s = s.replace(/\^\s*([0-9n])/g, function (m, a) { return SUP_[a]; });
+  var SYM = { times: '×', div: '÷', cdot: '·', le: '≤', leq: '≤', ge: '≥', geq: '≥', neq: '≠', ne: '≠', pm: '±', pi: 'π',
+    circ: '°', angle: '∠', triangle: '△', approx: '≈', infty: '∞', degree: '°', rightarrow: '→', to: '→', quad: ' ', qquad: ' ' };
+  s = s.replace(/\\([a-zA-Z]+)/g, function (m, w) { return SYM.hasOwnProperty(w) ? SYM[w] : m; });
+  s = s.replace(/\\[,;:! ]/g, ' ').replace(/\\([{}%&_#])/g, '$1');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '$1');
+  return s.replace(/[ \t]{2,}/g, ' ');
+}
+/** 객체·배열 안의 모든 글자에 plainMath_를 적용합니다. */
+function plainAll_(v) {
+  if (typeof v === 'string') return plainMath_(v);
+  if (Array.isArray(v)) return v.map(plainAll_);
+  if (v && typeof v === 'object') { var o = {}; for (var k in v) if (v.hasOwnProperty(k)) o[k] = plainAll_(v[k]); return o; }
+  return v;
 }
 
 function parseJson_(text) {
@@ -138,6 +184,99 @@ function saveWorksheet(arg) {
   var a = (data.answers || []).map(function (x) { return x.no + '. ' + x.answer + ' / ' + x.explanation; }).join('\n');
   sh.appendRow([new Date(), data.unit.id, data.unit.grade + ' ' + data.unit.subject + ' · ' + data.unit.unit, q, a, note || '']);
   return true;
+}
+
+/* ---------- 오답노트 ----------
+ * 아이가 푼 학습지를 O/X로 채점하고, 틀린 문항을 이유와 함께 '오답노트' 탭에 남깁니다.
+ * 오답마다 '비슷한 문제 추천'을 누르면 같은 단원 범위에서 비슷한 문제 2개를 AI로 만들어 같은 줄에 적습니다.
+ * 아이 이름, 학교, 성적은 적지 않습니다. 메모에는 아이가 한 말이나 막힌 곳만 짧게 씁니다. */
+var WRONG_SHEET = '오답노트';
+var WRONG_HEADER = ['기록 시각', '단원 ID', '단원', '문제', '정답', '해설', '틀린 이유', '메모', '추천 문제'];
+var WHY_LIST = ['계산 실수', '개념을 몰라서', '문제를 잘못 읽어서', '끝까지 못 풀어서', '기타'];
+
+function wrongSheet_() {
+  var ss = getSS_();
+  var sh = ss.getSheetByName(WRONG_SHEET) || ss.insertSheet(WRONG_SHEET);
+  if (sh.getLastRow() === 0) { sh.appendRow(WRONG_HEADER); sh.setFrozenRows(1); }
+  return sh;
+}
+
+/** arg = [단원 ID, [{question, answer, explanation, why, note}]] 틀린 문항만 보냅니다. */
+function saveWrongNotes(arg) {
+  var u = findUnit_(arg[0]);
+  var list = arg[1] || [];
+  if (!list.length) return 0;
+  var t = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm');
+  var rows = list.map(function (x) {
+    var why = WHY_LIST.indexOf(x.why) >= 0 ? x.why : '미기록';
+    return [t, u.id, u.grade + ' ' + u.subject + ' · ' + u.unit, String(x.question || ''), String(x.answer || ''),
+      String(x.explanation || ''), why, String(x.note || '').slice(0, 200), ''];
+  });
+  var sh = wrongSheet_();
+  var start = sh.getLastRow() + 1;
+  sh.getRange(start, 1, rows.length, WRONG_HEADER.length).setNumberFormat('@').setValues(rows);
+  return rows.length;
+}
+
+/** 오답노트를 최근 것부터 돌려줍니다. unitId를 주면 그 단원만 봅니다. */
+function getWrongNotes(unitId) {
+  var rows = wrongSheet_().getDataRange().getDisplayValues();
+  var out = [];
+  for (var i = rows.length - 1; i >= 1 && out.length < 50; i--) {
+    var d = rows[i];
+    if (!d[3]) continue;
+    if (unitId && d[1] !== unitId) continue;
+    out.push({ row: i + 1, time: d[0], unitId: d[1], unit: d[2], question: d[3], answer: d[4], explanation: d[5], why: d[6], note: d[7], recsText: d[8] });
+  }
+  var byWhy = {};
+  out.forEach(function (n) { byWhy[n.why] = (byWhy[n.why] || 0) + 1; });
+  return { notes: out, byWhy: byWhy };
+}
+
+/** 추천 문제를 시트에서 바로 읽을 수 있는 글로 바꿉니다. */
+function recsText_(recs) {
+  return recs.map(function (x, i) {
+    return (i + 1) + '. ' + x.question + '\n   정답: ' + x.answer + '\n   해설: ' + x.explanation;
+  }).join('\n');
+}
+
+function recommendPrompt_(u, n) {
+  return [
+    '너는 초·중등 학습지를 만드는 교사야. 아이가 아래 문제를 틀렸어. 같은 개념을 다시 연습할 비슷한 문제 2개를 만들어 줘.',
+    '- 학년·과목: ' + u.grade + ' ' + u.subject + ' (' + u.curriculum + ')',
+    '- 단원: ' + u.unit,
+    '- 출제 범위: ' + u.scope,
+    '- 제외·확인 사항: ' + u.exclude,
+    '- 틀린 문제: ' + n.question,
+    '- 정답: ' + n.answer,
+    '- 틀린 이유: ' + n.why + (n.note ? ' (' + n.note + ')' : ''),
+    '규칙: 숫자와 상황만 바꾸고 같은 개념을 묻는다. 출제 범위 밖의 개념과 낱말은 쓰지 않는다. 첫 문제는 틀린 문제보다 조금 쉽게, 둘째 문제는 같은 수준으로 만든다.',
+    '틀린 이유가 계산 실수면 실수하기 쉬운 단계가 드러나게, 개념을 몰라서면 개념을 한 번 더 짚게, 문제를 잘못 읽어서면 조건을 꼼꼼히 읽어야 풀리게 만든다.',
+    '해설은 이 학년 아이가 읽을 수 있는 말로 짧게 쓴다.',
+    '수식은 LaTeX나 $ 기호를 쓰지 말고 일반 글자로 써. 예: x², 3x² − x, 1/2, −1/2, 2 × 3, 6 ÷ 2, 60°, √16.',
+    '아래 JSON 형식으로만 답해. 다른 말은 쓰지 마.',
+    '{"items":[{"question":"...","answer":"...","explanation":"..."}]}'
+  ].join('\n');
+}
+
+/** 오답 한 줄(시트 행 번호)에 대해 비슷한 문제 2개를 만들어 '추천 문제' 칸에 적습니다. */
+function recommendSimilar(row) {
+  row = Number(row);
+  var sh = wrongSheet_();
+  if (!(row >= 2 && row <= sh.getLastRow())) throw new Error('오답노트 줄을 찾을 수 없습니다. 오답노트를 다시 불러오세요.');
+  var d = sh.getRange(row, 1, 1, WRONG_HEADER.length).getDisplayValues()[0];
+  var st = getStatus();
+  if (st.used >= st.limit) throw new Error('오늘 생성 한도(' + st.limit + '회)에 도달했습니다. 내일 다시 쓰거나 DAILY_LIMIT을 조정하세요.');
+  var u = findUnit_(d[1]);
+  var n = { question: d[3], answer: d[4], why: d[6], note: d[7] };
+  var data = plainAll_(parseJson_(callGemini_(recommendPrompt_(u, n))));
+  PropertiesService.getScriptProperties().setProperty(todayKey_(), String(st.used + 1));
+  var recs = (data.items || []).slice(0, 2).map(function (x) {
+    return { question: String(x.question || ''), answer: String(x.answer || ''), explanation: String(x.explanation || '') };
+  });
+  if (!recs.length) throw new Error('AI가 문제를 만들지 못했습니다. 다시 시도하세요.');
+  sh.getRange(row, 9).setNumberFormat('@').setValue(recsText_(recs));
+  return recs;
 }
 
 /** 편집기에서 직접 실행하는 연결 시험(1교시 '테스트 호출'). 결과는 실행 로그에 나옵니다. */
