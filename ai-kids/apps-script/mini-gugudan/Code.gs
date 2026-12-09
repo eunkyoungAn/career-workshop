@@ -1,4 +1,4 @@
-/** 1단계: 시트 칸에 =GUGUDAN(7) 처럼 씁니다. @customfunction */
+/** 1단계: 시트 칸에 =GUGUDAN(A2) 처럼 씁니다. @customfunction */
 function GUGUDAN(n) {
   const rows = [];
   for (let i = 1; i <= 9; i++) rows.push([n + ' × ' + i + ' = ' + n * i]);
