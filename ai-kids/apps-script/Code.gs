@@ -1,12 +1,14 @@
 /**
  * 우리 아이 맞춤 학습지 웹앱 (복사용 템플릿)
- * - 이 스크립트는 '단원 기준표' 시트가 있는 Google 시트에 붙어 있는(컨테이너 바인딩) Apps Script입니다.
+ * - 시트에 붙은 스크립트로도, 따로 떨어진 스크립트로도 동작합니다.
+ *   따로 떨어진 경우에는 스크립트 속성 SHEET_ID(없으면 DEFAULT_SHEET_ID)의 시트를 씁니다.
  * - API 키는 코드나 시트 셀에 쓰지 않습니다. 프로젝트 설정 > 스크립트 속성에 GEMINI_API_KEY로 저장합니다.
- * - 선택 속성: GEMINI_MODEL(기본값 아래 DEFAULT_MODEL), DAILY_LIMIT(하루 생성 한도, 기본 20)
+ * - 선택 속성: GEMINI_MODEL(기본값 DEFAULT_MODEL), DAILY_LIMIT(하루 생성 한도, 기본 20), SHEET_ID
  * - 아이 이름, 학교, 성적은 어디에도 입력하지 않습니다.
  */
 
 var DEFAULT_MODEL = 'gemini-3.5-flash-lite'; // 2026년 12월 기준 무료 등급 표기 모델. 사용 전 Google AI Studio에서 다시 확인하세요.
+var DEFAULT_SHEET_ID = '1SLumKxIKhEUqyEspUadg7QIm742yS6Bec4UK9teXtPk'; // [복사용] 우리 아이 맞춤 학습지 웹앱 템플릿
 var UNIT_SHEET = '단원 기준표';
 var SAVE_SHEET = '저장된 학습지';
 
@@ -16,9 +18,17 @@ function doGet() {
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
+/** 시트에 붙어 있으면 그 시트를, 아니면 SHEET_ID(또는 기본값)의 시트를 엽니다. */
+function getSS_() {
+  var active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) return active;
+  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID') || DEFAULT_SHEET_ID;
+  return SpreadsheetApp.openById(id);
+}
+
 /** 단원 기준표의 행을 화면에서 쓰기 좋은 객체 목록으로 돌려줍니다. */
 function getUnits() {
-  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(UNIT_SHEET);
+  var sh = getSS_().getSheetByName(UNIT_SHEET);
   if (!sh) throw new Error("'" + UNIT_SHEET + "' 시트를 찾을 수 없습니다.");
   var rows = sh.getDataRange().getDisplayValues();
   var out = [];
@@ -77,34 +87,37 @@ function getStatus() {
   };
 }
 
-/** 학습지 생성: 내 Gemini API 키로 한 번 호출합니다. */
-function generateWorksheet(unitId) {
+/** Gemini에 요청문 하나를 보내고 답 글자를 돌려줍니다. */
+function callGemini_(prompt) {
   var p = PropertiesService.getScriptProperties();
   var key = p.getProperty('GEMINI_API_KEY');
   if (!key) throw new Error('API 키가 없습니다. 프로젝트 설정 > 스크립트 속성에 GEMINI_API_KEY를 저장하세요.');
-  var st = getStatus();
-  if (st.used >= st.limit) throw new Error('오늘 생성 한도(' + st.limit + '회)에 도달했습니다. 내일 다시 쓰거나 DAILY_LIMIT을 조정하세요.');
-
-  var u = findUnit_(unitId);
-  var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(st.model) + ':generateContent';
+  var model = p.getProperty('GEMINI_MODEL') || DEFAULT_MODEL;
+  var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
   var res = UrlFetchApp.fetch(url, {
     method: 'post',
     contentType: 'application/json',
     headers: { 'x-goog-api-key': key },
-    payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: buildPrompt_(u) }] }] }),
+    payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }] }),
     muteHttpExceptions: true
   });
   var code = res.getResponseCode();
   if (code === 429) throw new Error('무료 사용 한도에 걸렸습니다. 잠시 뒤 다시 시도하거나 강사 초안으로 검수 실습을 이어 가세요.');
   if (code >= 400) throw new Error('생성에 실패했습니다(' + code + '). 키와 모델 이름(GEMINI_MODEL)을 확인하세요.');
-
   var body = JSON.parse(res.getContentText());
   var text = '';
   var parts = (((body.candidates || [])[0] || {}).content || {}).parts || [];
   for (var i = 0; i < parts.length; i++) if (parts[i].text) text += parts[i].text;
-  var data = parseJson_(text);
+  return text;
+}
 
-  p.setProperty(todayKey_(), String(st.used + 1));
+/** 학습지 생성: 내 Gemini API 키로 한 번 호출합니다. */
+function generateWorksheet(unitId) {
+  var st = getStatus();
+  if (st.used >= st.limit) throw new Error('오늘 생성 한도(' + st.limit + '회)에 도달했습니다. 내일 다시 쓰거나 DAILY_LIMIT을 조정하세요.');
+  var u = findUnit_(unitId);
+  var data = parseJson_(callGemini_(buildPrompt_(u)));
+  PropertiesService.getScriptProperties().setProperty(todayKey_(), String(st.used + 1));
   return { unit: u, questions: data.questions || [], answers: data.answers || [], model: st.model };
 }
 
@@ -118,11 +131,19 @@ function parseJson_(text) {
 /** 검수를 마친 학습지를 '저장된 학습지' 시트에 한 줄로 저장합니다. 화면에서 [학습지, 검수 메모]를 보냅니다. */
 function saveWorksheet(arg) {
   var data = arg[0], note = arg[1];
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = getSS_();
   var sh = ss.getSheetByName(SAVE_SHEET) || ss.insertSheet(SAVE_SHEET);
   if (sh.getLastRow() === 0) sh.appendRow(['저장 시각', '단원 ID', '단원', '학생용 문제', '부모용 정답·해설', '검수 메모']);
   var q = (data.questions || []).map(function (x) { return x.no + '. ' + x.question; }).join('\n');
   var a = (data.answers || []).map(function (x) { return x.no + '. ' + x.answer + ' / ' + x.explanation; }).join('\n');
   sh.appendRow([new Date(), data.unit.id, data.unit.grade + ' ' + data.unit.subject + ' · ' + data.unit.unit, q, a, note || '']);
   return true;
+}
+
+/** 편집기에서 직접 실행하는 연결 시험(1교시 '테스트 호출'). 결과는 실행 로그에 나옵니다. */
+function testConnection() {
+  var st = getStatus();
+  Logger.log('키 저장 여부: ' + (st.hasKey ? '있음' : '없음') + ' / 모델: ' + st.model + ' / 오늘 생성: ' + st.used + '/' + st.limit);
+  Logger.log('연결된 시트: ' + getSS_().getName() + ' / 단원 수: ' + getUnits().length);
+  Logger.log('AI 답: ' + callGemini_('한 문장으로 인사해 줘.'));
 }
