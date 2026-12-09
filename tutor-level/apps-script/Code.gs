@@ -217,6 +217,51 @@ function callGemini_(prompt) {
   return text;
 }
 
+/* ---------- 수식 정리 ----------
+ * AI가 LaTeX($x^2$, \frac{1}{2} 등)로 답하면 화면에 기호가 그대로 보입니다.
+ * 학생·부모가 읽기 쉬운 일반 글자(x², 1/2, ×, ÷)로 바꿉니다. */
+var SUP_ = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '+': '⁺', 'n': 'ⁿ' };
+function sup_(s) {
+  var out = '';
+  for (var i = 0; i < s.length; i++) { if (!SUP_[s[i]]) return null; out += SUP_[s[i]]; }
+  return out;
+}
+function plainMath_(text) {
+  var s = String(text == null ? '' : text);
+  if (!/[\\$^]/.test(s)) return s;
+  var i, prev;
+  s = s.replace(/\\\(|\\\)|\\\[|\\\]|\$/g, '');
+  s = s.replace(/\\(?:text|mathrm|mathbf|textbf|operatorname)\s*\{([^{}]*)\}/g, '$1');
+  s = s.replace(/\\left\s*|\\right\s*/g, '');
+  for (i = 0; i < 5; i++) {
+    prev = s;
+    s = s.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, function (m, a, b) {
+      a = a.trim(); b = b.trim();
+      var wrap = function (x) { return /^[\w.²³]+$/.test(x) ? x : '(' + x + ')'; };
+      return wrap(a) + '/' + wrap(b);
+    });
+    s = s.replace(/\\sqrt\s*\{([^{}]*)\}/g, function (m, a) { return /^\w+$/.test(a) ? '√' + a : '√(' + a + ')'; });
+    if (s === prev) break;
+  }
+  s = s.replace(/\\[dt]?frac\s*(\d)\s*(\d)/g, '$1/$2');
+  s = s.replace(/\^\s*\{?\\circ\}?/g, '°');
+  s = s.replace(/\^\s*\{([^{}]*)\}/g, function (m, a) { var t = sup_(a.trim()); return t !== null ? t : '^(' + a + ')'; });
+  s = s.replace(/\^\s*([0-9n])/g, function (m, a) { return SUP_[a]; });
+  var SYM = { times: '×', div: '÷', cdot: '·', le: '≤', leq: '≤', ge: '≥', geq: '≥', neq: '≠', ne: '≠', pm: '±', pi: 'π',
+    circ: '°', angle: '∠', triangle: '△', approx: '≈', infty: '∞', degree: '°', rightarrow: '→', to: '→', quad: ' ', qquad: ' ' };
+  s = s.replace(/\\([a-zA-Z]+)/g, function (m, w) { return SYM.hasOwnProperty(w) ? SYM[w] : m; });
+  s = s.replace(/\\[,;:! ]/g, ' ').replace(/\\([{}%&_#])/g, '$1');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '$1');
+  return s.replace(/[ \t]{2,}/g, ' ');
+}
+/** 객체·배열 안의 모든 글자에 plainMath_를 적용합니다. */
+function plainAll_(v) {
+  if (typeof v === 'string') return plainMath_(v);
+  if (Array.isArray(v)) return v.map(plainAll_);
+  if (v && typeof v === 'object') { var o = {}; for (var k in v) if (v.hasOwnProperty(k)) o[k] = plainAll_(v[k]); return o; }
+  return v;
+}
+
 function parseJson_(text) {
   var t = String(text).replace(/```json|```/g, '').trim();
   var s = t.indexOf('{'), e = t.lastIndexOf('}');
@@ -236,6 +281,7 @@ function variantPrompt_(it, lv) {
     '- 본보기 해설: ' + it.explanation,
     '규칙: 숫자와 상황만 바꾸고 같은 개념을 묻는다. 이 레벨보다 높은 개념은 쓰지 않는다. 정답은 하나로 정해지게 한다.',
     '객관식이면 보기를 "① ..." 형식으로 줄바꿈해 choices에 넣고, 아니면 choices는 빈 문자열로 둔다. 해설은 교사가 채점할 때 보도록 짧게 쓴다.',
+    '수식은 LaTeX나 $ 기호를 쓰지 말고 일반 글자로 써. 예: x², 3x² − x, 1/2, −1/2, 2 × 3, 6 ÷ 2, 60°, √16.',
     '아래 JSON 형식으로만 답해. 다른 말은 쓰지 마.',
     '{"items":[{"question":"...","choices":"","answer":"...","explanation":"..."}]}'
   ].filter(String).join('\n');
@@ -248,7 +294,7 @@ function generateVariants(id) {
   var st = getStatus();
   if (st.used >= st.limit) throw new Error('오늘 AI 생성 한도(' + st.limit + '회)에 도달했습니다.');
   var lv = getLevels_().filter(function (l) { return l.level === it.level; })[0];
-  var data = parseJson_(callGemini_(variantPrompt_(it, lv)));
+  var data = plainAll_(parseJson_(callGemini_(variantPrompt_(it, lv))));
   PropertiesService.getScriptProperties().setProperty(todayKey_(), String(st.used + 1));
 
   var all = readBank_(), n = 0;

@@ -61,6 +61,7 @@ function buildPrompt_(u) {
     '- 제외·확인 사항: ' + u.exclude,
     '- 난이도: ' + u.difficulty + ', 문항 수: ' + u.count + '개',
     '규칙: 출제 범위 밖의 개념과 낱말은 쓰지 마. 해설은 이 학년 아이가 읽을 수 있는 말로 짧게 써.',
+    '수식은 LaTeX나 $ 기호를 쓰지 말고 일반 글자로 써. 예: x², 3x² − x, 1/2, −1/2, 2 × 3, 6 ÷ 2, 60°, √16.',
     '학생용 문제와 부모용 정답·해설을 반드시 분리해.',
     '아래 JSON 형식으로만 답해. 다른 말은 쓰지 마.',
     '{"questions":[{"no":1,"question":"..."}],"answers":[{"no":1,"answer":"...","explanation":"..."}]}'
@@ -116,9 +117,54 @@ function generateWorksheet(unitId) {
   var st = getStatus();
   if (st.used >= st.limit) throw new Error('오늘 생성 한도(' + st.limit + '회)에 도달했습니다. 내일 다시 쓰거나 DAILY_LIMIT을 조정하세요.');
   var u = findUnit_(unitId);
-  var data = parseJson_(callGemini_(buildPrompt_(u)));
+  var data = plainAll_(parseJson_(callGemini_(buildPrompt_(u))));
   PropertiesService.getScriptProperties().setProperty(todayKey_(), String(st.used + 1));
   return { unit: u, questions: data.questions || [], answers: data.answers || [], model: st.model };
+}
+
+/* ---------- 수식 정리 ----------
+ * AI가 LaTeX($x^2$, \frac{1}{2} 등)로 답하면 화면에 기호가 그대로 보입니다.
+ * 학생·부모가 읽기 쉬운 일반 글자(x², 1/2, ×, ÷)로 바꿉니다. */
+var SUP_ = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '+': '⁺', 'n': 'ⁿ' };
+function sup_(s) {
+  var out = '';
+  for (var i = 0; i < s.length; i++) { if (!SUP_[s[i]]) return null; out += SUP_[s[i]]; }
+  return out;
+}
+function plainMath_(text) {
+  var s = String(text == null ? '' : text);
+  if (!/[\\$^]/.test(s)) return s;
+  var i, prev;
+  s = s.replace(/\\\(|\\\)|\\\[|\\\]|\$/g, '');
+  s = s.replace(/\\(?:text|mathrm|mathbf|textbf|operatorname)\s*\{([^{}]*)\}/g, '$1');
+  s = s.replace(/\\left\s*|\\right\s*/g, '');
+  for (i = 0; i < 5; i++) {
+    prev = s;
+    s = s.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, function (m, a, b) {
+      a = a.trim(); b = b.trim();
+      var wrap = function (x) { return /^[\w.²³]+$/.test(x) ? x : '(' + x + ')'; };
+      return wrap(a) + '/' + wrap(b);
+    });
+    s = s.replace(/\\sqrt\s*\{([^{}]*)\}/g, function (m, a) { return /^\w+$/.test(a) ? '√' + a : '√(' + a + ')'; });
+    if (s === prev) break;
+  }
+  s = s.replace(/\\[dt]?frac\s*(\d)\s*(\d)/g, '$1/$2');
+  s = s.replace(/\^\s*\{?\\circ\}?/g, '°');
+  s = s.replace(/\^\s*\{([^{}]*)\}/g, function (m, a) { var t = sup_(a.trim()); return t !== null ? t : '^(' + a + ')'; });
+  s = s.replace(/\^\s*([0-9n])/g, function (m, a) { return SUP_[a]; });
+  var SYM = { times: '×', div: '÷', cdot: '·', le: '≤', leq: '≤', ge: '≥', geq: '≥', neq: '≠', ne: '≠', pm: '±', pi: 'π',
+    circ: '°', angle: '∠', triangle: '△', approx: '≈', infty: '∞', degree: '°', rightarrow: '→', to: '→', quad: ' ', qquad: ' ' };
+  s = s.replace(/\\([a-zA-Z]+)/g, function (m, w) { return SYM.hasOwnProperty(w) ? SYM[w] : m; });
+  s = s.replace(/\\[,;:! ]/g, ' ').replace(/\\([{}%&_#])/g, '$1');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '$1');
+  return s.replace(/[ \t]{2,}/g, ' ');
+}
+/** 객체·배열 안의 모든 글자에 plainMath_를 적용합니다. */
+function plainAll_(v) {
+  if (typeof v === 'string') return plainMath_(v);
+  if (Array.isArray(v)) return v.map(plainAll_);
+  if (v && typeof v === 'object') { var o = {}; for (var k in v) if (v.hasOwnProperty(k)) o[k] = plainAll_(v[k]); return o; }
+  return v;
 }
 
 function parseJson_(text) {
