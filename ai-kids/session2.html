@@ -157,6 +157,17 @@
 #fnDlg .db{padding:4px 18px 16px}
 #fnDlg tr.hl td{background:#fff4c4}
 @media(max-width:600px){.fncard{flex-direction:column;align-items:stretch}}
+.made{margin-top:22px}
+.made4{list-style:none;padding:0;margin:14px 0 8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:none}
+.made4 li{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px}
+.made4 li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:3px;background:var(--red)}
+.made4 li.on{border:2px solid var(--red);background:#fff8f5}
+.made4 .mn{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px}
+.made4 li.on .mn{background:var(--red)}
+.made4 b{font-family:Jua,sans-serif;font-weight:400;font-size:19px}
+.made4 code{align-self:flex-start;background:#1e2a3a;color:#e8f1ff;border-radius:8px;padding:3px 8px;font-size:13.5px}
+.made4 small{color:var(--mute);font-size:14px}
+@media(max-width:760px){.made4{grid-template-columns:minmax(0,1fr)}.made4 li:not(:last-child)::after{right:auto;left:28px;top:auto;bottom:-12px;width:3px;height:12px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -313,6 +324,17 @@ function GUGUDAN(n) {
 <div class="gbar"><span class="fx">fx</span><code>=GUGUDAN(A2)</code></div>
 <div class="ggrid"><span class="gh"></span><span class="gh">A</span><span class="gh">B</span><span class="gn">1</span><span class="gc hd">몇 단?</span><span class="gc hd">구구단 결과</span><span class="gn">2</span><span class="gc ya">7</span><span class="gc sel">7 × 1 = 7</span><span class="gn">3</span><span class="gc"></span><span class="gc">7 × 2 = 14</span><span class="gn">4</span><span class="gc"></span><span class="gc">7 × 3 = 21</span><span class="gn">5</span><span class="gc"></span><span class="gc">7 × 4 = 28</span><span class="gn">6</span><span class="gc"></span><span class="gc">7 × 5 = 35</span><span class="gn">7</span><span class="gc"></span><span class="gc">7 × 6 = 42</span><span class="gn">8</span><span class="gc"></span><span class="gc">7 × 7 = 49</span><span class="gn">9</span><span class="gc"></span><span class="gc">7 × 8 = 56</span><span class="gn">10</span><span class="gc"></span><span class="gc">7 × 9 = 63</span></div></div><figcaption>결과 예시: 노란 A2에 7을 넣으면 B2~B10에 7단이 채워집니다. 미니 과제 시트를 옮겨 그린 그림입니다.</figcaption></figure>
 </div>
+
+<div class="chat made">
+<div class="msg me"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff4c4"/><path d="M12 60c2-12 10-18 20-18s18 6 20 18z" fill="#2457d6"/><circle cx="32" cy="27" r="12" fill="#ffd9c2"/><path d="M19 30c-1-11 5-18 13-18s14 7 13 18c-2-6-7-9-13-9s-11 3-13 9z" fill="#3a2a20"/><circle cx="27.5" cy="28.5" r="1.6" fill="#1b1d24"/><circle cx="36.5" cy="28.5" r="1.6" fill="#1b1d24"/><path d="M28 33q4 3 8 0" stroke="#c0563a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div class="bub"><b class="who">학부모</b>B열에 구구단이 나왔어요! 그런데 이 중에서 제가 만든 건 정확히 뭐예요?</div></div>
+<div class="msg co"><div class="bub"><b class="who">연필 코치</b>직접 만드신 건 <span class="kw">GUGUDAN 함수</span>예요. 원래 구글 시트에는 없던 함수라서, 코드를 저장한 순간 이 시트에서만 쓸 수 있는 함수가 새로 생긴 거예요. 나머지는 그 함수를 <b>부르고</b>, <b>결과를 보고</b>, <b>완성한</b> 단계예요.</div><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#ffe75a"/><g transform="rotate(-40 32 32)"><rect x="14" y="26" width="30" height="12" fill="#ff9f1c" stroke="#1b1d24" stroke-width="2"/><rect x="10" y="26" width="6" height="12" rx="2" fill="#e8432a" stroke="#1b1d24" stroke-width="2"/><path d="M44 26l10 6-10 6z" fill="#ffd9a8" stroke="#1b1d24" stroke-width="2" stroke-linejoin="round"/><path d="M51 30.2l3 1.8-3 1.8z" fill="#1b1d24"/></g></svg></div>
+</div>
+<ol class="made4">
+<li class="on"><span class="mn">1</span><b>내가 만든 코드</b><code>GUGUDAN(n)</code><small>Apps Script에 붙여 넣고 저장한 맞춤 함수</small></li>
+<li><span class="mn">2</span><b>함수를 부르는 수식</b><code>=GUGUDAN(A2)</code><small>시트 B2 칸에 들어 있는 수식</small></li>
+<li><span class="mn">3</span><b>함수의 실행 결과</b><code>7 × 1 = 7 … 7 × 9 = 63</code><small>B2~B10에 나온 9줄</small></li>
+<li><span class="mn">4</span><b>완성된 결과물</b><code>A2 숫자 → B열 자동</code><small>숫자만 바꾸면 구구단이 저절로 바뀌는 시트</small></li>
+</ol>
 
 <h3><span class="no">2-9</span>한 걸음 더: 웹 페이지로 만든다면?</h3>
 <div class="chat">
