@@ -33,12 +33,6 @@
 .flow span{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:3px 12px}
 .flow i{font-style:normal;color:var(--red)}
 .why4{margin:0;padding-left:1.2em}.why4 li{margin-bottom:4px}
-.kbox{background:#fff;border:2px solid var(--line);border-radius:18px;padding:20px 22px;margin-top:16px}
-.kh{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-family:Jua,sans-serif;font-weight:400;font-size:26px}
-.kn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#ffe75a;border:3px solid var(--ink);font-size:20px}
-.krow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.krow:first-of-type{border-top:0}
-.kl{margin:0;font-weight:700;color:var(--red);font-size:16px;padding-top:4px}
 .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff1a8;color:var(--ink)}
 .ic svg{width:26px;height:26px}
 .flow3{display:flex;align-items:stretch;gap:0}
@@ -98,7 +92,32 @@
 .src{font-size:13px;color:var(--mute);margin-top:12px}
 .status{font-weight:700}
 @media(max-width:700px){.stops{grid-template-columns:minmax(0,1fr);gap:10px}.stops::before{left:41px;right:auto;top:10px;bottom:10px;width:8px;height:auto}.stops li{flex-direction:row;text-align:left;gap:14px}.stops a{width:72px;height:72px;flex:none;font-size:15px}.goals{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.krow{grid-template-columns:minmax(0,1fr);gap:8px}.flow3,.tier{flex-direction:column}.ar,.tar{flex:0 0 46px}.ar::before,.tar::before{left:50%;right:auto;top:4px;bottom:12px;width:3px;height:auto;border-top:0}.tar::before{border-left:3px dashed var(--red);background:none}.ar::after,.tar::after{left:50%;right:auto;top:auto;bottom:2px;margin:0 0 0 -7px;border:7px solid transparent;border-top:10px solid var(--red);border-bottom:0}.ar span,.tar span{margin:0 0 0 80px}.vs,.use3,.shots,.ox2{grid-template-columns:minmax(0,1fr)}.tabs4 li{grid-template-columns:8em 3.4em minmax(0,1fr);gap:8px;font-size:14px}}
+.klead{margin:0 0 6px}
+.kpart{font-size:clamp(24px,3vw,30px);margin:1.6em 0 .6em;padding-top:1em;border-top:2px dashed var(--line)}
+.kpart:first-of-type{border-top:0;padding-top:0}
+.chat{display:grid;gap:14px;margin:0 0 8px;max-width:900px;margin-inline:auto}
+.msg{display:flex;align-items:flex-end;gap:10px}
+.msg.co{justify-content:flex-end}
+.av{width:56px;height:56px;flex:none}
+.bub{max-width:min(78%,620px);padding:12px 16px;border-radius:18px;font-size:16px;line-height:1.7}
+.bub .who{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
+.me .bub{background:#fff;border:1.5px solid var(--line);border-bottom-left-radius:4px}
+.co .bub{background:#fff8d6;border:1.5px solid #f2cf3a;border-bottom-right-radius:4px}
+.kw{display:inline-block;font-size:13px;font-weight:700;padding:0 8px;border-radius:99px;background:var(--red);color:#fff;vertical-align:1px;white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:#fffdf3;border:1.5px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.box h4{font-family:Jua,sans-serif;font-weight:400;font-size:20px;margin:0}
+.box p{margin:0;flex:1}
+.box.on{border:2px solid var(--ink);background:#fff}
+.kfig{margin:14px 0 6px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.kfig .flow3{margin:0}
+#know .tabs4,#know .ox2{margin-top:14px}
+@media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}.av{width:40px;height:40px}.bub{max-width:82%;font-size:15px;padding:10px 12px}}
+@media(max-width:760px){.flow3,.tier{flex-direction:column}.ar,.tar{flex:0 0 46px}.ar::before,.tar::before{left:50%;right:auto;top:4px;bottom:12px;width:3px;height:auto;border-top:0}.tar::before{border-left:3px dashed var(--red);background:none}.ar::after,.tar::after{left:50%;right:auto;top:auto;bottom:2px;margin:0 0 0 -7px;border:7px solid transparent;border-top:10px solid var(--red);border-bottom:0}.ar span,.tar span{margin:0 0 0 80px}.vs,.use3,.shots,.ox2{grid-template-columns:minmax(0,1fr)}.tabs4 li{grid-template-columns:8em 3.4em minmax(0,1fr);gap:8px;font-size:14px}}
+.kpart{font-size:clamp(26px,3.2vw,32px)}
+#know .say{margin-top:14px}
+#know .say+p{margin-top:10px}
+#know .ox2{margin-top:16px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -141,75 +160,78 @@
 
 <section class="band" id="know"><div class="in">
 <h2>이것만은 알고 가기!</h2>
-<p>오늘 웹앱은 두 가지로 움직입니다. <b>앱스크립트</b>가 시트와 화면을 이어 주고, <b>API 키</b>로 내 Gemini AI를 불러 문제를 만듭니다.</p>
+<p class="klead">오늘 웹앱을 움직이는 두 가지, <b>API 키</b>와 <b>앱스크립트</b>를 먼저 알고 실습에 들어갑니다.</p>
 
-<div class="kbox">
-<h3 class="kh"><span class="kn">1</span>API 키</h3>
+<h3 class="kpart">① API 키는 왜 필요할까</h3>
+<div class="chat">
+<div class="msg me"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff4c4"/><path d="M12 60c2-12 10-18 20-18s18 6 20 18z" fill="#2457d6"/><circle cx="32" cy="27" r="12" fill="#ffd9c2"/><path d="M19 30c-1-11 5-18 13-18s14 7 13 18c-2-6-7-9-13-9s-11 3-13 9z" fill="#3a2a20"/><circle cx="27.5" cy="28.5" r="1.6" fill="#1b1d24"/><circle cx="36.5" cy="28.5" r="1.6" fill="#1b1d24"/><path d="M28 33q4 3 8 0" stroke="#c0563a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div class="bub"><b class="who">학부모</b>Gemini는 그냥 로그인해서 쓰는데, 오늘 웹앱에는 왜 API 키를 넣어야 하나요?</div></div>
+<div class="msg co"><div class="bub"><b class="who">연필 코치</b>채팅창에서는 <b>내가 직접</b> AI와 이야기하지만, 웹앱에서는 <b>프로그램이 나 대신</b> AI를 불러요. 그때 "이 사람 계정으로 왔어요"라고 보여 주는 출입 카드가 <span class="kw">API 키</span>예요.</div><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#ffe75a"/><g transform="rotate(-40 32 32)"><rect x="14" y="26" width="30" height="12" fill="#ff9f1c" stroke="#1b1d24" stroke-width="2"/><rect x="10" y="26" width="6" height="12" rx="2" fill="#e8432a" stroke="#1b1d24" stroke-width="2"/><path d="M44 26l10 6-10 6z" fill="#ffd9a8" stroke="#1b1d24" stroke-width="2" stroke-linejoin="round"/><path d="M51 30.2l3 1.8-3 1.8z" fill="#1b1d24"/></g></svg></div>
+</div>
 
-<div class="krow"><p class="kl">개념</p>
-<div><div class="flow3"><div class="nd "><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="6.5" r=".9" fill="currentColor"/><circle cx="9.5" cy="6.5" r=".9" fill="currentColor"/></svg></span><b>내 웹앱</b><small>학습지 만들기 버튼</small></div><div class="ar" aria-hidden="true"><span>API 키로 요청</span></div><div class="nd hot"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z" fill="currentColor"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z" fill="currentColor"/></svg></span><b>Gemini AI</b><small>내 계정으로 확인</small></div><div class="ar" aria-hidden="true"><span>결과 돌려줌</span></div><div class="nd "><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11h7M9 15h7M9 19h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>학습지</b><small>문제 3개, 정답·해설</small></div></div>
-<p class="kcap"><span class="keytag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12.5 12H21M18 12v3.5M21 12v2.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>API 키</span> = 내 계정으로 AI를 부르는 <b>열쇠</b>. 열쇠를 가진 사람은 누구나 내 계정으로 AI를 쓸 수 있어서 <b>비밀번호처럼</b> 지킵니다.</p></div></div>
+<h3><span class="no">2-1</span>같은 Gemini도 쓰는 방식에 따라 키가 필요합니다</h3>
+<div class="three">
+<div class="box"><h4>Gemini 채팅</h4><p>gemini.google.com에 로그인해서 직접 묻고 답을 받습니다.</p><span class="pill no">키 필요 없음</span></div>
+<div class="box"><h4>내 웹앱</h4><p>'학습지 만들기' 버튼을 누르면 프로그램이 나 대신 AI에 요청합니다.</p><span class="pill yes">키 필요</span></div>
+<div class="box on"><h4>키를 두는 곳</h4><p>내 앱스크립트의 <b>스크립트 속성</b>. 화면이나 시트에는 보이지 않습니다.</p><span class="pill yes">오늘 넣는 곳</span></div>
+</div>
 
-<div class="krow"><p class="kl">언제 쓰나</p>
-<div class="vs">
-<div class="vc"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><b>AI와 채팅할 때</b><small>Gemini 화면에 로그인해서 대화</small><span class="pill no">키 필요 없음</span></div>
-<div class="vc on"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="6.5" r=".9" fill="currentColor"/><circle cx="9.5" cy="6.5" r=".9" fill="currentColor"/></svg></span><b>내 웹앱이 AI를 부를 때</b><small>버튼을 누르면 프로그램이 AI에 요청</small><span class="pill yes">키 필요</span></div>
-</div></div>
+<h3><span class="no">2-2</span>API 키란?</h3>
+<p class="say"><b>API 키</b>는 내 프로그램이 Gemini AI를 부를 때 <b>내 계정으로 왔다는 것을 증명하는 문자열</b>입니다. Google AI Studio에서 만들고, 키를 가진 사람은 누구나 내 계정으로 AI를 쓸 수 있습니다.</p>
+<p>아파트에 빗대면 <b>공동현관 출입 카드</b>입니다. 카드를 대면 문이 열리듯, 웹앱이 키를 보여 주면 Gemini가 요청을 받아 줍니다. 그래서 카드처럼 <b>남에게 빌려주거나 사진 찍어 올리지 않습니다.</b></p>
+<div class="kfig"><div class="flow3"><div class="nd "><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="6.5" r=".9" fill="currentColor"/><circle cx="9.5" cy="6.5" r=".9" fill="currentColor"/></svg></span><b>내 웹앱</b><small>학습지 만들기 버튼</small></div><div class="ar" aria-hidden="true"><span>API 키로 요청</span></div><div class="nd hot"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z" fill="currentColor"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z" fill="currentColor"/></svg></span><b>Gemini AI</b><small>내 계정으로 확인</small></div><div class="ar" aria-hidden="true"><span>결과 돌려줌</span></div><div class="nd "><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11h7M9 15h7M9 19h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>학습지</b><small>문제 3개, 정답·해설</small></div></div></div>
 
-<div class="krow"><p class="kl">실제 화면</p>
-<div><div class="shots">
+<h3><span class="no">2-3</span>실제 화면으로 보기</h3>
+<div class="shots">
 <figure><img src="img/app-gen-button.png" alt="웹앱 2단계 학습지 만들기 버튼 화면" loading="lazy" width="760"><figcaption><b>①</b> 웹앱에서 '학습지 만들기'를 누르면, 앱스크립트가 API 키로 Gemini를 부릅니다.</figcaption></figure>
 <figure><img src="img/app-worksheet.png" alt="생성된 학생용 문제지와 부모용 정답 해설 화면" loading="lazy" width="760"><figcaption><b>②</b> AI가 돌려준 결과가 학생용 문제지와 부모용 정답·해설로 나뉘어 보입니다.</figcaption></figure>
 </div>
-<p class="knote">웹앱 미리보기에서 찍은 실제 화면입니다. 미리보기는 예시 문제로 움직입니다.</p></div></div>
+<p class="knote">웹앱 미리보기에서 찍은 실제 화면입니다. 미리보기는 예시 문제로 움직입니다.</p>
 
-<div class="krow"><p class="kl">유료 사용</p>
+<h3><span class="no">2-4</span>무료와 유료, 그리고 키 지키기</h3>
 <div class="tier">
 <div class="tc free"><span class="tt">무료 등급</span><b>처음 만든 키</b><ul><li>요금 0원</li><li>한도를 넘으면 잠시 멈춤</li><li>입력 내용이 Google 서비스 개선에 쓰일 수 있음</li></ul><span class="here">오늘 수업은 여기까지</span></div>
 <div class="tar" aria-hidden="true"><span>결제 계정 연결</span></div>
 <div class="tc paid"><span class="tt">유료 등급</span><b>결제 계정을 연결한 키</b><ul><li>쓴 만큼 요금 (입력·출력 글자 양 기준)</li><li>사용 한도가 높아짐</li></ul></div>
-</div></div>
-
-<div class="krow"><p class="kl">키 지키기</p>
+</div>
 <ul class="ox2">
-<li class="o"><span class="mk">O</span>내 Apps Script의 <b>스크립트 속성</b>에만 넣기</li>
-<li class="x"><span class="mk">X</span>화면, 시트 셀, 채팅, 단톡방에 붙이기</li>
-<li class="x"><span class="mk">X</span>아이 이름, 학교, 성적 입력하기</li>
-<li class="o"><span class="mk">O</span>키가 퍼졌다면 AI Studio에서 바로 삭제하고 새로 만들기</li>
-</ul></div>
+<li class="o"><span class="mk">O</span><span>내 Apps Script의 <b>스크립트 속성</b>에만 넣기</span></li>
+<li class="x"><span class="mk">X</span><span>화면, 시트 셀, 채팅, 단톡방에 붙이기</span></li>
+<li class="x"><span class="mk">X</span><span>아이 이름, 학교, 성적 입력하기</span></li>
+<li class="o"><span class="mk">O</span><span>키가 퍼졌다면 AI Studio에서 바로 삭제하고 새로 만들기</span></li>
+</ul>
 <p class="src">출처: Google, <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini Developer API pricing</a>, <a href="https://ai.google.dev/gemini-api/docs/billing">Billing</a>, <a href="https://ai.google.dev/gemini-api/docs/rate-limits">Rate limits</a> (2026년 12월 9일 확인). 한도와 요금은 바뀔 수 있으니 수업 전에 다시 확인합니다.</p>
+
+<h3 class="kpart">② 앱스크립트는 무엇을 할까</h3>
+<div class="chat">
+<div class="msg me"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff4c4"/><path d="M12 60c2-12 10-18 20-18s18 6 20 18z" fill="#2457d6"/><circle cx="32" cy="27" r="12" fill="#ffd9c2"/><path d="M19 30c-1-11 5-18 13-18s14 7 13 18c-2-6-7-9-13-9s-11 3-13 9z" fill="#3a2a20"/><circle cx="27.5" cy="28.5" r="1.6" fill="#1b1d24"/><circle cx="36.5" cy="28.5" r="1.6" fill="#1b1d24"/><path d="M28 33q4 3 8 0" stroke="#c0563a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div class="bub"><b class="who">학부모</b>코딩을 할 줄 몰라도 웹앱을 만들 수 있나요? 서버 같은 게 따로 필요하지 않아요?</div></div>
+<div class="msg co"><div class="bub"><b class="who">연필 코치</b>서버는 필요 없어요. 구글 시트 안에 붙어 사는 작은 프로그램이 <span class="kw">앱스크립트</span>예요. 시트를 사본으로 만들면 코드도 함께 따라오니까, 오늘은 붙여 넣고 <b>배포</b> 버튼만 누르면 돼요.</div><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#ffe75a"/><g transform="rotate(-40 32 32)"><rect x="14" y="26" width="30" height="12" fill="#ff9f1c" stroke="#1b1d24" stroke-width="2"/><rect x="10" y="26" width="6" height="12" rx="2" fill="#e8432a" stroke="#1b1d24" stroke-width="2"/><path d="M44 26l10 6-10 6z" fill="#ffd9a8" stroke="#1b1d24" stroke-width="2" stroke-linejoin="round"/><path d="M51 30.2l3 1.8-3 1.8z" fill="#1b1d24"/></g></svg></div>
 </div>
 
-<div class="kbox">
-<h3 class="kh"><span class="kn">2</span>앱스크립트</h3>
+<h3><span class="no">2-5</span>앱스크립트로 하는 일 세 가지</h3>
+<div class="three">
+<div class="box"><h4>시트 읽고 쓰기</h4><p>예: 단원 기준표를 읽어 학년·단원 목록으로 보여 주기</p></div>
+<div class="box"><h4>반복 일 자동으로</h4><p>예: 설문 응답이 들어오면 안내 메일 보내기</p></div>
+<div class="box on"><h4>시트로 화면 만들기</h4><p>예: 오늘 만드는 <b>우리 아이 맞춤 학습지</b> 웹앱</p></div>
+</div>
 
-<div class="krow"><p class="kl">개념</p>
-<div><div class="flow3"><div class="nd "><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 9h16M4 15h16M10 9v12" stroke="currentColor" stroke-width="2"/></svg></span><b>Google 시트</b><small>단원·학습지·오답 저장</small></div><div class="ar" aria-hidden="true"><span>읽고 쓰기</span></div><div class="nd hot"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>앱스크립트</b><small>시트에 붙은 작은 프로그램</small></div><div class="ar" aria-hidden="true"><span>화면 만들기</span></div><div class="nd "><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="6.5" r=".9" fill="currentColor"/><circle cx="9.5" cy="6.5" r=".9" fill="currentColor"/></svg></span><b>웹앱 화면</b><small>나만 여는 주소</small></div></div>
-<p class="kcap">설치도 서버도 없이 <b>Google 계정만 있으면 무료</b>로 씁니다. 시트를 사본으로 만들면 코드도 함께 복사됩니다.</p></div></div>
-
-<div class="krow"><p class="kl">언제 쓰나</p>
-<div class="use3">
-<div class="vc"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 9h16M4 15h16M10 9v12" stroke="currentColor" stroke-width="2"/></svg></span><b>시트 읽고 쓰기</b><small>예: 단원 기준표를 읽어 목록으로 보여 주기</small></div>
-<div class="vc"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>반복 일 자동으로</b><small>예: 설문 응답이 오면 메일 보내기</small></div>
-<div class="vc"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="6.5" r=".9" fill="currentColor"/><circle cx="9.5" cy="6.5" r=".9" fill="currentColor"/></svg></span><b>시트로 화면 만들기</b><small>예: 오늘 만드는 학습지 웹앱</small></div>
-</div></div>
-
-<div class="krow"><p class="kl">오늘 하는 일</p>
+<h3><span class="no">2-6</span>앱스크립트란?</h3>
+<p class="say"><b>Google Apps Script</b>는 Google 시트·문서·Gmail 같은 서비스를 다루는 <b>클라우드 기반 자바스크립트 플랫폼</b>입니다. 설치 없이 브라우저에서 코드를 쓰고, Google 서버에서 실행됩니다.</p>
+<p>집에 빗대면 <b>시트 안에 사는 비서</b>입니다. 시트(서랍장)에서 단원표를 꺼내 웹앱(창구)에 보여 주고, 만든 학습지와 오답을 다시 서랍에 넣어 둡니다.</p>
+<div class="kfig"><div class="flow3"><div class="nd "><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 9h16M4 15h16M10 9v12" stroke="currentColor" stroke-width="2"/></svg></span><b>Google 시트</b><small>단원·학습지·오답 저장</small></div><div class="ar" aria-hidden="true"><span>읽고 쓰기</span></div><div class="nd hot"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>앱스크립트</b><small>시트에 붙은 작은 프로그램</small></div><div class="ar" aria-hidden="true"><span>화면 만들기</span></div><div class="nd "><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="6.5" r=".9" fill="currentColor"/><circle cx="9.5" cy="6.5" r=".9" fill="currentColor"/></svg></span><b>웹앱 화면</b><small>나만 여는 주소</small></div></div></div>
 <ul class="tabs4">
 <li><span class="tab">단원 기준표</span><span class="dir">읽기</span><span>학년·과목·단원 목록과 출제 범위를 웹앱에 보여 줌</span></li>
 <li><span class="tab">저장된 학습지</span><span class="dir w">쓰기</span><span>검수를 마친 학습지를 한 줄로 저장</span></li>
 <li><span class="tab">오답노트</span><span class="dir w">쓰기</span><span>틀린 문항과 이유, 추천 문제를 저장</span></li>
 <li><span class="tab">연결 확인</span><span class="dir w">쓰기</span><span>메뉴 '연결 시험' 결과를 적음</span></li>
-</ul></div>
+</ul>
 
-<div class="krow"><p class="kl">실제 화면</p>
+<h3><span class="no">2-7</span>실제 화면으로 보기</h3>
 <div class="shots">
 <figure><div class="mock" role="img" aria-label="Apps Script 프로젝트 설정의 스크립트 속성 화면 예시"><div class="mbar">Apps Script · 프로젝트 설정</div><div class="mbody"><p class="mt">스크립트 속성</p><div class="mgrid"><span class="mh">속성</span><span class="mh">값</span><span class="mv">GEMINI_API_KEY</span><span class="mv dots">••••••••••••</span></div><span class="mbtn">스크립트 속성 저장</span></div></div><figcaption><b>①</b> API 키를 넣는 곳. 왼쪽 톱니바퀴(프로젝트 설정) 아래쪽에 있습니다. <span class="knote">화면 구조를 그린 예시로, 실제 화면과 조금 다를 수 있습니다.</span></figcaption></figure>
 <figure><img src="img/app-recommend.png" alt="오답노트에 저장된 오답과 비슷한 문제 추천 화면" loading="lazy" width="760"><figcaption><b>②</b> 앱스크립트가 '오답노트' 탭에 적은 오답으로 비슷한 문제를 만든 화면입니다.</figcaption></figure>
-</div></div>
+</div>
 <p class="ok">처음 실행할 때 "확인되지 않은 앱" 안내가 나오는 것은 내가 만든 스크립트이기 때문입니다. 고급 &gt; 이동 &gt; 허용을 누르면 됩니다. 하루에 쓸 수 있는 양에 한도가 있지만, 오늘 실습에서 쓰는 양은 그보다 훨씬 적습니다.</p>
 <p class="src">출처: Google, <a href="https://developers.google.com/apps-script/overview">Apps Script overview</a>, <a href="https://developers.google.com/apps-script/guides/web">Web Apps</a>, <a href="https://developers.google.com/apps-script/guides/services/quotas">Quotas for Google Services</a> (2026년 12월 9일 확인).</p>
-</div>
 </div></section>
 
 <section class="band soft" id="labs"><div class="in">
