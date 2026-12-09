@@ -168,6 +168,24 @@
 .made4 code{align-self:flex-start;background:#1e2a3a;color:#e8f1ff;border-radius:8px;padding:3px 8px;font-size:13.5px}
 .made4 small{color:var(--mute);font-size:14px}
 @media(max-width:760px){.made4{grid-template-columns:minmax(0,1fr)}.made4 li:not(:last-child)::after{right:auto;left:28px;top:auto;bottom:-12px;width:3px;height:12px}}
+details.sec{border:0;padding:0}
+details.sec>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0;min-height:0}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{margin:0}
+details.sec>summary small{display:block;font-weight:400;color:var(--mute);font-size:15px;margin-top:4px}
+details.sec .tg{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;position:relative;transition:transform .2s}
+details.sec .tg::before,details.sec .tg::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:3px;margin:-1.5px 0 0 -8px;background:var(--ink);border-radius:2px}
+details.sec .tg::after{transform:rotate(90deg);transition:transform .2s}
+details.sec[open] .tg{background:#ffe75a}
+details.sec[open] .tg::after{transform:rotate(0)}
+details.sec>summary:hover .tg{background:#ffe75a}
+details.sec .secb{padding-top:14px}
+#goal,#know,#labs,#result{padding-block:clamp(22px,3vw,34px)}
+.fbrand{margin:0;font-size:18px}
+.fcontact{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px 22px}
+.fcontact span{font-size:13px;color:#5a4a00;margin-right:8px}
+.fcontact a,.fnote a{color:inherit}
+.fnote{margin:6px 0 0;font-size:14px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -189,7 +207,8 @@
 </div></header>
 
 <section class="band" id="goal"><div class="in">
-<h2>오늘의 목표와 준비</h2>
+<details class="sec"><summary><span class="st"><h2>오늘의 목표와 준비</h2><small>오늘 해낼 네 가지와 수업 전 확인할 것</small></span><span class="tg" aria-hidden="true"></span></summary>
+<div class="secb">
 <h3><span class="no">1-1</span>오늘 해낼 네 가지</h3>
 <ol class="goals">
 <li><b>1</b><span>내 Gemini API를 연결하고 <strong>테스트 호출에 성공</strong>한다.</span></li>
@@ -206,10 +225,12 @@
 <p class="ok">실습 원본 시트는 <a href="https://docs.google.com/spreadsheets/d/1Ub_qWB04_bemJi2RPR2k2y5cvDI9HYV9SS8vWTdxuPk/edit">학부모용 우리 아이 맞춤 학습지 원본</a>입니다. 초1~중3 단원 기준 39개가 들어 있고, 학년·과목·단원과 출제 범위는 이 시트의 '단원 기준표' 탭에서 불러옵니다. 원본은 보기만 하고, 실습은 내 사본에서 합니다.</p>
 </div>
 </div>
+</div></details>
 </div></section>
 
 <section class="band" id="know"><div class="in">
-<h2>이것만은 알고 가기!</h2>
+<details class="sec"><summary><span class="st"><h2>이것만은 알고 가기!</h2><small>API 키와 앱스크립트, 구구단 미니 과제</small></span><span class="tg" aria-hidden="true"></span></summary>
+<div class="secb">
 <p class="klead">오늘 웹앱을 움직이는 두 가지, <b>API 키</b>와 <b>앱스크립트</b>를 먼저 알고 실습에 들어갑니다.</p>
 
 <h3 class="kpart">① API 키는 왜 필요할까</h3>
@@ -442,10 +463,12 @@ function getGugudan(n) {
 &lt;/html&gt;</pre></div>
 <p class="ok">시트 함수는 .gs 파일 하나로 충분하지만, 웹 페이지는 화면을 그리는 HTML 파일이 꼭 있어야 합니다. 출처: Google, <a href="https://developers.google.com/apps-script/guides/html">HTML Service</a>, <a href="https://developers.google.com/apps-script/guides/web">Web Apps</a> (2026년 12월 9일 확인).</p>
 
+</div></details>
 </div></section>
 
 <section class="band soft" id="labs"><div class="in">
-<h2>실습</h2>
+<details class="sec"><summary><span class="st"><h2>실습</h2><small>도구 연결 → 학습지 만들기 → 오답노트와 추천 문제</small></span><span class="tg" aria-hidden="true"></span></summary>
+<div class="secb">
 <p>아래 실습을 차례로 진행합니다. <b>실습 이름 옆 체크박스를 표시하면 그 실습 상자가 열리고</b>, 표시를 지우면 닫힙니다. 맨 위 노선도의 교시를 눌러도 해당 상자가 열립니다.</p>
 <div class="labs">
 
@@ -508,20 +531,28 @@ function getGugudan(n) {
 </div></div>
 
 </div>
+</div></details>
 </div></section>
 
 <section class="band" id="result"><div class="in">
-<h2>오늘 확인할 결과</h2>
+<details class="sec"><summary><span class="st"><h2>오늘 확인할 결과</h2><small>기술 성과와 학습 성과 체크리스트</small></span><span class="tg" aria-hidden="true"></span></summary>
+<div class="secb">
 <p><b>기술 성과</b>와 <b>학습 성과</b>를 따로 봅니다. 연결이 막혀도 학습지 실습은 끝까지 할 수 있습니다.</p>
 <div class="two">
 <div class="sheet"><h3>기술 성과</h3><ul class="checks" id="tech"></ul></div>
 <div class="sheet"><h3>학습 성과</h3><ul class="checks" id="learn"></ul></div>
 </div>
 <p class="ybox" id="resOut" aria-live="polite"></p>
+</div></details>
 </div></section>
 
 <footer class="band sun"><div class="in">
-<p style="margin:0"><b>커리어캐쳐</b> 학부모 AI 자녀교육 워크숍 2회기 자료 · 2026년 12월 9일 기준. <a href="index.html" style="color:inherit">1회기 자료로 돌아가기</a></p>
+<p class="fbrand"><b>Purple Career Consulting</b> · 커리어캐쳐 안은경</p>
+<ul class="fcontact">
+<li><span>이메일</span><a href="mailto:dms5147@gmail.com">dms5147@gmail.com</a></li>
+<li><span>인스타그램</span><a href="https://www.instagram.com/career_catcher_ek/" target="_blank" rel="noopener">@career_catcher_ek</a></li>
+</ul>
+<p class="fnote">학부모 AI 자녀교육 워크숍 2회기 자료 · 2026년 12월 9일 기준. <a href="index.html">1회기 자료로 돌아가기</a></p>
 </div></footer>
 
 <script>
@@ -557,6 +588,9 @@ if(location.hash)setLab(location.hash.slice(1),true);
 }
 document.querySelectorAll('.code .cp').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.code').querySelector('pre').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500)}).catch(()=>{const r=document.createRange();r.selectNodeContents(b.closest('.code').querySelector('pre'));const g=getSelection();g.removeAllRanges();g.addRange(r)})}));
 const fnDlg=document.getElementById('fnDlg');document.querySelectorAll('[data-fn]').forEach(b=>b.addEventListener('click',()=>fnDlg.showModal()));fnDlg.querySelector('[data-close]').addEventListener('click',()=>fnDlg.close());fnDlg.addEventListener('click',e=>{if(e.target===fnDlg)fnDlg.close()});
+function openTo(h){const t=h&&document.querySelector(h);if(!t)return;let d=t.closest('details');while(d){d.open=true;d=d.parentElement.closest('details')}t.querySelectorAll?.(':scope > details.sec').forEach(x=>x.open=true);requestAnimationFrame(()=>t.scrollIntoView({block:'start'}))}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){openTo(a.getAttribute('href'))}});
+window.addEventListener('hashchange',()=>openTo(location.hash));if(location.hash)openTo(location.hash);
 </script>
 </body>
 </html>
