@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="s2.css?v=20261210e">
+<link rel="stylesheet" href="s2.css?v=20261210f">
 <style>
 .stops{grid-template-columns:repeat(4,minmax(0,1fr))}
 .stops::before{left:12%;right:12%}
@@ -37,7 +37,7 @@
 <p>여행지와 날짜를 넣으면 AI가 일정을 짜 주고, 지도·항공편을 열어 주고, 구글 캘린더에 일정을 넣어 주는 웹앱 <b>AI Travel Planner</b>를 직접 만듭니다. 원을 누르면 그 실습으로 갑니다.</p>
 <div class="route">
 <ol class="stops">
-<li><a href="#mini" aria-label="미니 실습으로 이동">미니<br>실습</a><div><b>미니 실습</b><br><span>맞춤 함수 하나, Gemini 한 줄 답</span></div></li>
+<li><a href="#mini" aria-label="미니 실습으로 이동">미니<br>실습</a><div><b>미니 실습</b><br><span>트리 웹 앱 배포, Gemini 한 줄 답</span></div></li>
 <li><a href="#lab1" aria-label="실습 1로 이동">실습 1</a><div><b>도구 연결하기</b><br><span>연결 시험 성공, 내 웹앱 주소</span></div></li>
 <li><a href="#lab2" aria-label="실습 2로 이동">실습 2</a><div><b>내 앱 써 보기</b><br><span>일정·지도·항공편·캘린더</span></div></li>
 <li><a href="#lab3" aria-label="실습 3으로 이동">실습 3</a><div><b>말로 고쳐 보기</b><br><span>요청문으로 기능 더하기</span></div></li>
@@ -49,7 +49,7 @@
 <div class="secb">
 <h3><span class="no">1-1</span>오늘 해낼 네 가지</h3>
 <ol class="goals">
-<li><b>1</b><span>미니 실습으로 <strong>내가 만든 함수</strong>와 <strong>API로 받은 AI 답</strong>을 한 번씩 확인한다.</span></li>
+<li><b>1</b><span>미니 실습으로 <strong>내 웹 앱 주소</strong>와 <strong>API로 받은 AI 답</strong>을 한 번씩 확인한다.</span></li>
 <li><b>2</b><span>실습 시트에 내 Gemini API 키를 연결하고 <strong>연결 시험에 성공</strong>한다.</span></li>
 <li><b>3</b><span>나만 여는 웹앱으로 <strong>여행 일정을 만들고 구글 캘린더에 등록</strong>한다.</span></li>
 <li><b>4</b><span>오류가 나거나 바꾸고 싶은 점이 생기면 <strong>요청문으로 AI에게 고쳐 달라고</strong> 한다.</span></li>
@@ -162,52 +162,55 @@
 <p class="ok">처음 실행할 때 "Google에서 확인하지 않은 앱" 안내가 나오는 것은 내가 만든 스크립트라 구글 검수를 받지 않았기 때문입니다. 내가 직접 넣은 내 코드일 때만 고급 &gt; 이동 &gt; 허용을 누릅니다. 하루에 쓸 수 있는 양에 한도가 있지만, 오늘 실습에서 쓰는 양은 그보다 훨씬 적습니다.</p>
 <p class="src">출처: Google, <a href="https://developers.google.com/apps-script/overview">Apps Script overview</a>, <a href="https://developers.google.com/apps-script/guides/web">Web Apps</a>, <a href="https://developers.google.com/apps-script/guides/services/quotas">Quotas for Google Services</a> (2026년 12월 9일 확인).</p>
 </div></details>
-<details class="sub" id="mini"><summary><h3><span class="no">2-8</span>미니 실습 1 · 앱스크립트: 여행 기간 함수 만들기</h3><span class="tg" aria-hidden="true"></span></summary>
+<details class="sub" id="mini"><summary><h3><span class="no">2-8</span>미니 실습 1 · 앱스크립트: 크리스마스트리 웹 앱 만들기</h3><span class="tg" aria-hidden="true"></span></summary>
 <div class="subb">
-<p>코드 몇 줄로 시트에 <b>나만의 함수</b>를 하나 만들어 봅니다. 출발일과 도착일을 넣으면 내가 만든 <code>TRIPDAYS</code> 함수가 "2박 3일"처럼 여행 기간을 알려 줍니다. 3분이면 됩니다.</p>
+<p>파일 두 개를 제자리에 넣고 <b>배포</b> 버튼을 눌러, 나만의 웹 앱 주소를 하나 받아 봅니다. 본 실습의 여행 웹앱과 똑같은 구조(Code.gs + HTML 파일 + 웹 앱 배포)를 작은 크기로 먼저 해 보는 것입니다. <b>API 키는 필요 없습니다.</b> 10분이면 됩니다.</p>
+<div class="dlrow"><a class="btn dl" href="files/mini/Code.gs" download="Code.gs">Code.gs 내려받기</a><a class="btn dl" href="files/mini/ChristmasTree.html" download="ChristmasTree.html">ChristmasTree.html 내려받기</a><a class="btn" href="files/mini/ChristmasTree.html" target="_blank" rel="noopener">완성 화면 미리 보기</a></div>
 <div class="mini">
 <div>
 <ol class="steps2">
-<li>새 탭에서 <a href="https://sheets.new" target="_blank" rel="noopener"><b>sheets.new</b></a>를 열어 빈 시트를 만듭니다. 개인 Gmail 계정으로 엽니다.</li>
-<li>A1에 <b>출발일</b>, B1에 <b>도착일</b>, C1에 <b>여행 기간</b>을 적고, A2에 <b>2026-12-10</b>, B2에 <b>2026-12-12</b>를 넣습니다.</li>
-<li>메뉴 <b>확장 프로그램 &gt; Apps Script</b>를 열고, 편집기 안의 코드를 모두 지운 뒤 아래 코드를 붙여 넣고 <b>저장</b>(Ctrl+S)합니다. 실행 버튼은 누르지 않습니다.</li>
-<li>시트로 돌아와 C2에 <code>=TRIPDAYS(A2, B2)</code>를 입력합니다. <b>2박 3일</b>이 나오면 성공입니다.</li>
+<li><a href="https://docs.google.com/spreadsheets/d/1Hn2z1SBJA_5WzGfd89hCIz8MGFojVm27w5SGn6r1wu4/copy" target="_blank" rel="noopener"><b>크리스마스트리 실습 시트 사본 만들기</b></a>를 열고 <b>사본 만들기</b>를 누릅니다. 사본의 '실습 안내' 탭에 오늘 순서가 적혀 있습니다.</li>
+<li>사본에서 <b>확장 프로그램 &gt; Apps Script</b>를 엽니다. 기본 <b>Code.gs</b>의 내용을 모두 지우고, 내려받은 Code.gs 전체(아래 상자와 같음)를 붙여 넣습니다.</li>
+<li>"파일" 옆 <b>＋</b> &gt; <b>HTML</b>을 누르고 이름에 <b>ChristmasTree</b>를 입력합니다. 기본 내용을 지우고 ChristmasTree.html 전체를 붙여 넣은 뒤 <b>저장</b>(Ctrl+S)합니다.<small>HTML 파일을 두 번 누르면 브라우저에서 트리가 열립니다. 코드를 복사하려면 마우스 오른쪽 &gt; 연결 프로그램 &gt; 메모장(맥은 텍스트 편집기)으로 열고 Ctrl+A, Ctrl+C 합니다. 글꼴이 들어 있어 파일이 길기 때문에 붙여 넣는 데 몇 초 걸릴 수 있습니다.</small></li>
+<li>오른쪽 위 <b>배포 &gt; 새 배포</b> &gt; 톱니바퀴 &gt; <b>웹 앱</b>. 실행은 <b>나</b>, 액세스 권한은 <b>나만</b>으로 두고 <b>배포</b>를 누릅니다.<small class="helplk"><a href="#wkDeploy">어렵다면 이미지로 살펴보기</a></small></li>
+<li>받은 <b>웹 앱 URL</b>을 새 탭에서 엽니다. 트리가 흔들리고, <b>흔들림 멈추기</b> 버튼으로 멈췄다 다시 흔들 수 있으면 성공입니다.</li>
 </ol>
-<div class="code"><div class="ch"><span>Code.gs · 미니 실습 1</span><button type="button" class="btn cp">복사</button></div><pre>/** 미니 실습 1: 시트 칸에 =TRIPDAYS(A2, B2) 처럼 씁니다. @customfunction */
-function TRIPDAYS(start, end) {
-  if (!(start instanceof Date) || !(end instanceof Date)) return &#x27;날짜를 넣어 주세요&#x27;;
-  const nights = Math.round((end - start) / 86400000);
-  return nights + &#x27;박 &#x27; + (nights + 1) + &#x27;일&#x27;;
+<div class="code"><div class="ch"><span>Code.gs · 미니 실습 1</span><button type="button" class="btn cp">복사</button></div><pre>/** 웹 앱 주소를 열면 ChristmasTree.html을 표시합니다. */
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile(&#x27;ChristmasTree&#x27;)
+    .setTitle(&#x27;Merry Christmas&#x27;)
+    .addMetaTag(&#x27;viewport&#x27;, &#x27;width=device-width, initial-scale=1&#x27;);
 }</pre></div>
 
-<p class="ok">이렇게 시트 칸에서 쓰는 함수(맞춤 함수)는 권한 승인 창 없이 바로 결과가 나옵니다. "날짜를 넣어 주세요"가 나오면 A2·B2가 날짜가 아니라 글자로 들어간 것이니, 2026-12-10처럼 하이픈으로 다시 적습니다. 출처: Google, <a href="https://developers.google.com/apps-script/guides/sheets/functions">Custom Functions in Google Sheets</a> (2026년 12월 9일 확인).</p>
+<p class="ok"><b>바꿔 보기</b> ChristmasTree 파일에서 Ctrl+F로 <code>4.9s</code>를 찾아 <code>3s</code>로 바꾸면 흔들림이 빨라집니다. 이미 받은 주소에 반영하려면 저장한 뒤 <b>배포 &gt; 배포 관리</b> &gt; 연필 모양 &gt; 버전 <b>새 버전</b> &gt; 배포를 누릅니다.</p>
+<p class="ok">HTML 파일 이름은 반드시 <b>ChristmasTree</b>입니다. 이름이 다르면 Code.gs의 <code>createHtmlOutputFromFile('ChristmasTree')</code>가 파일을 찾지 못해 웹 앱이 열리지 않습니다. 글꼴: 네이버 나눔스퀘어 ExtraBold (<a href="https://hangeul.naver.com/font">네이버 글꼴 및 라이선스 안내</a>). 출처: Google, <a href="https://developers.google.com/apps-script/guides/web">Web Apps</a>, <a href="https://developers.google.com/apps-script/guides/html">HTML Service</a> (2026년 12월 9일 확인).</p>
 </div>
-<figure class="gsfig"><div class="gs" role="img" aria-label="미니 실습 시트: A2 출발일 2026-12-10, B2 도착일 2026-12-12, C2에 2박 3일"><div class="gbar"><span class="fx">fx</span><code>=TRIPDAYS(A2, B2)</code></div><div class="ggrid" style="grid-template-columns:32px repeat(3,minmax(0,1fr))"><span class="gh"></span><span class="gh">A</span><span class="gh">B</span><span class="gh">C</span><span class="gn">1</span><span class="gc hd">출발일</span><span class="gc hd">도착일</span><span class="gc hd">여행 기간</span><span class="gn">2</span><span class="gc ya">2026-12-10</span><span class="gc ya">2026-12-12</span><span class="gc sel">2박 3일</span><span class="gn">3</span><span class="gc ya">2026-12-24</span><span class="gc ya">2026-12-28</span><span class="gc">4박 5일</span></div></div><figcaption>결과 예시: 노란 칸의 날짜를 바꾸면 C열의 여행 기간이 저절로 바뀝니다.</figcaption></figure>
+<figure class="gsfig"><a href="files/mini/ChristmasTree.html" target="_blank" rel="noopener" class="wimg" style="display:block"><picture><source media="(max-width:600px)" srcset="img/s2/xmas_m.jpg"><img src="img/s2/xmas.jpg" alt="Merry Christmas 제목과 흔들림 멈추기 버튼, 짙은 초록 바탕에 점자 문자로 그린 크리스마스트리" loading="lazy" width="1600" height="1025"></picture></a><figcaption>결과 예시: 웹 앱 주소를 열면 점자 문자로 그린 트리가 물결처럼 흔들립니다. 그림을 누르면 미리 보기가 새 탭에서 열립니다.</figcaption></figure>
 </div>
 <div class="chat made">
-<div class="msg me"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff1ea"/><path d="M12 60c2-12 10-18 20-18s18 6 20 18z" fill="#ff5a36"/><circle cx="32" cy="27" r="12" fill="#ffd9c2"/><path d="M19 26c0-9 6-14 13-14s13 5 13 14c-3-4-8-6-13-6s-10 2-13 6z" fill="#3a2a20"/><circle cx="27.5" cy="28" r="1.6" fill="#12233d"/><circle cx="36.5" cy="28" r="1.6" fill="#12233d"/><path d="M28 33q4 3 8 0" stroke="#c0563a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div class="bub"><b class="who">수강생</b>C2에 2박 3일이 나왔어요! 그런데 이 중에서 제가 만든 건 정확히 뭐예요?</div></div>
-<div class="msg co"><div class="bub"><b class="who">기장 코치</b>직접 만드신 건 <span class="kw">TRIPDAYS 함수</span>예요. 원래 구글 시트에는 없던 함수라서, 코드를 저장한 순간 이 시트에서만 쓸 수 있는 함수가 새로 생긴 거예요. 웹앱의 Code.gs도 이런 함수 여러 개를 모아 둔 파일이에요.</div><svg class="av" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#dff1ff"/><use href="#plane" x="6" y="32" width="108" height="54"/></svg></div>
+<div class="msg me"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff1ea"/><path d="M12 60c2-12 10-18 20-18s18 6 20 18z" fill="#ff5a36"/><circle cx="32" cy="27" r="12" fill="#ffd9c2"/><path d="M19 26c0-9 6-14 13-14s13 5 13 14c-3-4-8-6-13-6s-10 2-13 6z" fill="#3a2a20"/><circle cx="27.5" cy="28" r="1.6" fill="#12233d"/><circle cx="36.5" cy="28" r="1.6" fill="#12233d"/><path d="M28 33q4 3 8 0" stroke="#c0563a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div class="bub"><b class="who">수강생</b>트리가 흔들려요! 그런데 이 중에서 제가 만든 건 정확히 뭐예요?</div></div>
+<div class="msg co"><div class="bub"><b class="who">기장 코치</b>직접 만드신 건 <span class="kw">웹 앱 주소</span>예요. Code.gs의 <b>doGet</b>이 "주소를 열면 ChristmasTree 화면을 보내라"는 일을 맡고, 배포 버튼이 그 일을 인터넷 주소로 열어 줬어요. 본 실습의 여행 웹앱도 Code.gs와 Index.html로 <b>똑같이</b> 움직여요.</div><svg class="av" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#dff1ff"/><use href="#plane" x="6" y="32" width="108" height="54"/></svg></div>
 </div>
 <ol class="made4">
-<li class="on"><span class="mn">1</span><b>내가 만든 코드</b><code>TRIPDAYS(start, end)</code><small>Apps Script에 붙여 넣고 저장한 맞춤 함수</small></li>
-<li><span class="mn">2</span><b>함수를 부르는 수식</b><code>=TRIPDAYS(A2, B2)</code><small>시트 C2 칸에 넣은 수식</small></li>
-<li><span class="mn">3</span><b>함수의 실행 결과</b><code>2박 3일</code><small>C2에 나온 여행 기간</small></li>
-<li><span class="mn">4</span><b>완성된 결과물</b><code>날짜 → 기간 자동</code><small>날짜만 바꾸면 기간이 저절로 바뀌는 시트</small></li>
+<li class="on"><span class="mn">1</span><b>일하는 코드</b><code>doGet()</code><small>주소를 열면 화면을 보내는 Code.gs의 함수</small></li>
+<li><span class="mn">2</span><b>보이는 화면</b><code>ChristmasTree.html</code><small>제목, 버튼, 점자 트리를 그리는 HTML 파일</small></li>
+<li><span class="mn">3</span><b>배포한 결과</b><code>웹 앱 URL</code><small>나만 열 수 있는 내 웹 앱 주소</small></li>
+<li><span class="mn">4</span><b>본 실습으로</b><code>Code.gs + Index.html</code><small>여행 웹앱은 여기에 Gemini 호출이 더해진 것</small></li>
 </ol>
 </div></details>
 <details class="sub"><summary><h3><span class="no">2-9</span>미니 실습 2 · API: 내 키로 Gemini에게 한 줄 묻기</h3><span class="tg" aria-hidden="true"></span></summary>
 <div class="subb">
-<p>미니 실습 1의 편집기에서 이어 합니다. <b>API 키를 스크립트 속성에 넣고</b>, 코드로 Gemini에게 질문 하나를 보내 답을 받아 봅니다. 본 실습의 웹앱이 버튼 뒤에서 하는 일을 한 줄로 줄인 것입니다. 5분이면 됩니다.</p>
+<p>미니 실습 1의 Apps Script 편집기에서 이어 합니다. <b>API 키를 스크립트 속성에 넣고</b>, 코드로 Gemini에게 질문 하나를 보내 답을 받아 봅니다. 본 실습의 웹앱이 버튼 뒤에서 하는 일을 한 줄로 줄인 것입니다. 5분이면 됩니다.</p>
 <div class="mini">
 <div>
 <ol class="steps2">
 <li><a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a>에서 API 키를 만들고 복사합니다.<small class="helplk"><a href="#wkKey">어렵다면 이미지로 발급 방식 살펴보기</a></small></li>
 <li>편집기 왼쪽 <b>톱니바퀴(프로젝트 설정)</b> &gt; 맨 아래 <b>스크립트 속성 추가</b>. 속성에 <code>GEMINI_API_KEY</code>, 값에 복사한 키를 넣고 <b>스크립트 속성 저장</b>을 누릅니다.<small class="helplk"><a href="#wkProp">어렵다면 이미지로 살펴보기</a></small></li>
-<li>왼쪽 <b>&lt;&gt;(편집기)</b>로 돌아와 TRIPDAYS 코드 <b>아래에</b> 다음 코드를 붙여 넣고 저장합니다.</li>
+<li>왼쪽 <b>&lt;&gt;(편집기)</b>로 돌아와 Code.gs의 doGet 코드 <b>아래에</b> 다음 코드를 붙여 넣고 저장합니다.</li>
 <li>위쪽 함수 목록에서 <b>askGemini</b>를 고르고 <b>▷ 실행</b>을 누릅니다. 처음 한 번은 권한을 묻습니다. 권한 검토 &gt; 내 계정 &gt; 고급 &gt; 이동 &gt; 허용 순서로 누릅니다.<small class="helplk"><a href="#wkRun">어렵다면 이미지로 살펴보기</a></small></li>
 <li>아래쪽 <b>실행 로그</b>에 Gemini의 답이 한 문장으로 나오면 성공입니다.</li>
 </ol>
-<div class="code"><div class="ch"><span>Code.gs · 미니 실습 2 (TRIPDAYS 아래에 붙이기)</span><button type="button" class="btn cp">복사</button></div><pre>/** 미니 실습 2: 편집기에서 askGemini를 골라 실행합니다. */
+<div class="code"><div class="ch"><span>Code.gs · 미니 실습 2 (doGet 아래에 붙이기)</span><button type="button" class="btn cp">복사</button></div><pre>/** 미니 실습 2: 편집기에서 askGemini를 골라 실행합니다. */
 function askGemini() {
   const key = PropertiesService.getScriptProperties().getProperty(&#x27;GEMINI_API_KEY&#x27;);
   const url = &#x27;https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent&#x27;;
@@ -263,7 +266,7 @@ function askGemini() {
 <details class="wk" id="wkKey"><summary><span class="al">C</span>API 키를 처음 발급한다면?<small>위 2번 · 미니 실습에서 받았다면 건너뛰기</small></summary><div class="wkb"><p class="wknote" style="margin:0">Google AI Studio에서 키를 만들어 복사하는 순서입니다. 화면 이름이 영어로 나오면 Dashboard, Create API key를 찾으면 됩니다.</p><div class="wks"><div class="tx"><b class="n">C-1</b><p>새 탭에서 <a href="https://aistudio.google.com/" target="_blank" rel="noopener">aistudio.google.com</a>을 엽니다. 시트를 쓰는 것과 <b>같은 개인 Gmail 계정</b>으로 로그인합니다. 처음이면 약관 창이 한 번 뜹니다.</p><p>왼쪽 메뉴에서 <b>Dashboard</b>를 누릅니다.</p><p class="tip">만 18세 이상 개인 계정이 필요합니다. 회사·학교 계정은 막혀 있을 수 있습니다.</p></div><figure class="wimg"><img src="img/s2/aistudio.jpg" alt="Google AI Studio 첫 화면, Dashboard 메뉴 위치 표시" loading="lazy" width="1600" height="709"></figure></div><div class="wks"><div class="tx"><b class="n">C-2</b><p>"API 키" 화면 오른쪽 위 <b>API 키 만들기</b>를 누릅니다.</p><p class="tip">이미 키가 하나 보이면 새로 만들지 않고 그 키를 써도 됩니다.</p></div><figure class="wimg"><img src="img/s2/apikey_a.jpg" alt="API 키 목록 화면, 오른쪽 위 API 키 만들기 버튼 표시" loading="lazy" width="1600" height="469"></figure></div><div class="wks"><div class="tx"><b class="n">C-3</b><p>"새 키 만들기" 창에서 이름과 프로젝트는 그대로 두고 <b>키 만들기</b>를 누릅니다.</p></div><figure class="wimg"><img src="img/s2/apikey_b.jpg" alt="새 키 만들기 창, 키 만들기 버튼 표시" loading="lazy" width="1600" height="621"></figure></div><div class="wks"><div class="tx"><b class="n">C-4</b><p>목록의 키 줄에서 <b>복사 아이콘</b>(네모 두 개 겹친 모양)을 누릅니다. 메모장에 잠시 붙여 두고, 다른 사람에게 보내거나 단톡방에 올리지 않습니다.</p></div><figure class="wimg"><img src="img/s2/apikey_c.jpg" alt="API 키 목록의 복사 아이콘 표시" loading="lazy" width="1600" height="415"></figure></div></div></details>
 <details class="wk" id="wkProp"><summary><span class="al">D</span>앱스크립트에 키 넣기<small>위 3번 · 스크립트 속성</small></summary><div class="wkb"><div class="wks"><div class="tx"><b class="n">D-1</b><p>Apps Script 편집기 왼쪽 아이콘 줄 맨 아래 <b>톱니바퀴(프로젝트 설정)</b>를 누릅니다.</p><p>화면 아래쪽 "스크립트 속성"에서 <b>스크립트 속성 추가</b>를 누르고, 속성 칸에 <b>GEMINI_API_KEY</b>, 값 칸에 복사한 키를 붙여 넣습니다.</p><b>스크립트 속성 저장</b>을 누르고, 왼쪽 <b>&lt;&gt;(편집기)</b> 아이콘으로 돌아옵니다.<p class="tip">속성 이름은 한 글자라도 다르면 키를 찾지 못합니다. 대문자와 밑줄까지 그대로 적습니다.</p></div><figure class="wimg"><img src="img/s2/prop.jpg" alt="프로젝트 설정 화면, 톱니바퀴, 스크립트 속성 추가, 속성과 값 칸, 스크립트 속성 저장 표시" loading="lazy" width="1600" height="799"></figure></div></div></details>
 <details class="wk" id="wkRun"><summary><span class="al">E</span>연결 시험과 권한 허용<small>위 4번 · 처음 한 번만</small></summary><div class="wkb"><div class="wks"><div class="tx"><b class="n">E-1</b><p>편집기 위쪽 함수 목록에서 <b>testGeminiConnection</b>을 고르고 <b>▷ 실행</b>을 누릅니다.</p><p>"승인 필요" 창이 뜨면 <b>권한 검토</b>를 누르고 내 구글 계정을 고릅니다.</p></div><figure class="wimg"><picture><source media="(max-width:600px)" srcset="img/s2/run_m.jpg"><img src="img/s2/run.jpg" alt="함수 목록에서 testGeminiConnection 고르기, 실행, 승인 필요 창의 권한 검토" loading="lazy" width="1600" height="573"></picture></figure></div><div class="wks"><div class="tx"><b class="n">E-2</b><p>"Google에서 확인하지 않은 앱" 화면에서 왼쪽 아래 <b>고급</b> &gt; <b>(프로젝트 이름)(으)로 이동</b>을 누릅니다.</p><p>권한 목록에서 <b>모두 선택</b>에 체크하고 <b>계속</b>을 누릅니다. 실행 로그에 <b>Gemini 연결 성공: gemini-3.5-flash-lite</b>가 나오면 연결된 것입니다.</p><p class="tip">캘린더 항목을 빼고 계속을 누르면 나중에 캘린더 등록이 막힙니다.</p></div><figure class="wimg"><picture><source media="(max-width:600px)" srcset="img/s2/advanced_m.jpg"><img src="img/s2/advanced.jpg" alt="고급, 프로젝트로 이동, 모두 선택, 계속, 실행 로그의 Gemini 연결 성공" loading="lazy" width="1600" height="727"></picture></figure></div><div class="wks"><div class="tx"><b class="n">E-3</b><b>내 시트</b> 탭으로 돌아와 새로고침합니다. 위쪽 메뉴에 <b>여행 플래너</b>가 생기면 <b>여행 플래너 &gt; 연결 시험</b>을 누릅니다.<b>연결 확인</b> 탭의 상태 칸이 <b>연결 성공</b>이면 준비 끝입니다.<p class="tip">메뉴가 안 생기면 10초쯤 기다렸다가 한 번 더 새로 고칩니다. 미완료라면 D의 키와 속성 이름을 다시 봅니다.</p></div><figure class="wimg"><img src="img/s2/sheettest.jpg" alt="시트 메뉴 여행 플래너의 연결 시험, 연결 확인 탭 상태 칸의 연결 성공" loading="lazy" width="1600" height="651"></figure></div></div></details>
-<details class="wk"><summary><span class="al">F</span>웹 앱으로 배포하기<small>위 5번 · 액세스 권한은 나만</small></summary><div class="wkb"><div class="wks"><div class="tx"><b class="n">F-1</b><p>편집기 오른쪽 위 파란 <b>배포</b> &gt; <b>새 배포</b>를 누릅니다.</p></div><figure class="wimg"><img src="img/s2/deploy.jpg" alt="편집기 오른쪽 위 배포 버튼과 새 배포 표시" loading="lazy" width="1600" height="621"></figure></div><div class="wks"><div class="tx"><b class="n">F-2</b><p>"유형 선택" 옆 톱니바퀴를 눌러 <b>웹 앱</b>을 고릅니다. 설명에 <b>AI 플래너</b>처럼 적고, 실행은 <b>나</b>, 액세스 권한은 <b>나만</b>으로 둡니다.</p><b>배포</b>를 누르고, 완료 화면의 <b>웹 앱 URL</b>을 복사해 새 탭에서 엽니다.<p class="tip">이 앱은 내 API 키와 내 캘린더를 씁니다. '모든 사용자'로 열면 주소를 아는 누구나 내 키를 쓰게 되니 '나만'으로 둡니다. 휴대폰에서도 같은 구글 계정으로 로그인해 엽니다.</p></div><figure class="wimg"><picture><source media="(max-width:600px)" srcset="img/s2/deployset_m.jpg"><img src="img/s2/deployset.jpg" alt="웹 앱, 설명, 나, 나만, 배포, 웹 앱 URL 복사 표시" loading="lazy" width="1600" height="823"></picture></figure></div></div></details>
+<details class="wk" id="wkDeploy"><summary><span class="al">F</span>웹 앱으로 배포하기<small>위 5번 · 액세스 권한은 나만</small></summary><div class="wkb"><div class="wks"><div class="tx"><b class="n">F-1</b><p>편집기 오른쪽 위 파란 <b>배포</b> &gt; <b>새 배포</b>를 누릅니다.</p></div><figure class="wimg"><img src="img/s2/deploy.jpg" alt="편집기 오른쪽 위 배포 버튼과 새 배포 표시" loading="lazy" width="1600" height="621"></figure></div><div class="wks"><div class="tx"><b class="n">F-2</b><p>"유형 선택" 옆 톱니바퀴를 눌러 <b>웹 앱</b>을 고릅니다. 설명에 <b>AI 플래너</b>처럼 적고, 실행은 <b>나</b>, 액세스 권한은 <b>나만</b>으로 둡니다.</p><b>배포</b>를 누르고, 완료 화면의 <b>웹 앱 URL</b>을 복사해 새 탭에서 엽니다.<p class="tip">이 앱은 내 API 키와 내 캘린더를 씁니다. '모든 사용자'로 열면 주소를 아는 누구나 내 키를 쓰게 되니 '나만'으로 둡니다. 휴대폰에서도 같은 구글 계정으로 로그인해 엽니다.</p></div><figure class="wimg"><picture><source media="(max-width:600px)" srcset="img/s2/deployset_m.jpg"><img src="img/s2/deployset.jpg" alt="웹 앱, 설명, 나, 나만, 배포, 웹 앱 URL 복사 표시" loading="lazy" width="1600" height="823"></picture></figure></div></div></details>
 
 <p class="fnlink"><button type="button" class="btn" data-fn>'실행할 함수 선택' 목록 설명 보기</button> 연결 시험은 메뉴로 하거나, 목록에서 <code>testGeminiConnection</code>을 골라 실행합니다.</p>
 <div class="ybox">확인할 결과: '연결 확인' 탭의 상태가 연결 성공, 나만 열 수 있는 내 웹앱 주소</div>
@@ -416,7 +419,7 @@ function checklist(id,key,items,after){let v=store.get(key,[]);
  $(id).addEventListener('change',e=>{const i=+e.target.dataset.i;v=e.target.checked?[...v,i]:v.filter(x=>x!==i);store.set(key,v);after&&after()});
  return ()=>v;}
 checklist('pre','trv2-pre',['PC와 크롬 브라우저를 준비했다.','개인 Gmail 계정으로 Google AI Studio에 들어갈 수 있다.','같은 계정으로 구글 시트와 Apps Script를 열 수 있다.','가 보고 싶은 여행지와 날짜, 여행 테마를 하나 정했다.']);
-const TE=['미니 실습 1: TRIPDAYS가 여행 기간을 돌려줬다.','미니 실습 2: askGemini 실행 로그에 Gemini의 답이 나왔다.','연결 확인 탭의 상태가 연결 성공이다.','나만 여는 내 웹앱 주소가 열린다.','일정을 만들어 구글 캘린더에 등록했다.'];
+const TE=['미니 실습 1: 크리스마스트리 웹 앱 주소가 열리고 트리가 흔들린다.','미니 실습 2: askGemini 실행 로그에 Gemini의 답이 나왔다.','연결 확인 탭의 상태가 연결 성공이다.','나만 여는 내 웹앱 주소가 열린다.','일정을 만들어 구글 캘린더에 등록했다.'];
 const LE=['API 키를 스크립트 속성에만 두는 이유를 말할 수 있다.','Code.gs와 Index.html이 맡는 일을 구분할 수 있다.','AI 일정에서 직접 확인할 것(가격, 운영시간, 예약)을 하나 찾아 확인했다.','오류 문구로 요청문을 골라 AI에게 이어서 물었다.','바꾸고 싶은 점 하나를 요청문으로 써서 보냈다.'];
 const te=checklist('tech','trv2-tech',TE,()=>resOut()),le=checklist('learn','trv2-learn',LE,()=>resOut());
 const resOut=()=>{const t=te().length,l=le().length;
