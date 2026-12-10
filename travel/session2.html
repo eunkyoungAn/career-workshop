@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261210a">
+<link rel="stylesheet" href="style.css?v=20261210b">
 </head>
 <body data-page="s2">
 <nav aria-label="회기"><div class="in">
@@ -38,7 +38,7 @@
 
 <section class="sec">
 <h3><span class="sub">1-1</span>완성된 앱의 모습</h3>
-<figure class="shot"><img src="img/s2/overview.jpg" alt="AI Travel Planner 완성 화면. 여행지, 출발일, 도착일, 여행 테마 입력칸과 AI 맞춤 일정 생성하기, 구글 플라이트 검색 버튼, 아래에 일정 카드와 구글 캘린더에 등록 버튼" loading="lazy" width="1340" height="754"><figcaption>위쪽은 입력 카드, 아래쪽은 AI가 만든 일정 카드입니다. 빨간 테두리가 오늘 누르게 될 버튼입니다.</figcaption></figure>
+<figure class="shot"><img src="img/s2/overview.jpg" alt="AI Travel Planner 완성 화면. 여행지, 출발일, 도착일, 여행 테마 입력칸과 AI 맞춤 일정 생성하기, 구글 플라이트 검색 버튼, 아래에 일정 카드와 구글 캘린더에 등록 버튼" loading="lazy" width="1500" height="1899"><figcaption>위쪽은 입력 카드, 아래쪽은 AI가 만든 일정 카드입니다. 빨간 테두리가 오늘 누르게 될 버튼입니다. 일정은 예시입니다.</figcaption></figure>
 </section>
 
 <section class="sec">
@@ -114,6 +114,7 @@
 <summary><span class="uno">3</span><span><b>실습: AI Travel Planner 만들기</b><small>그림 속 빨간 테두리를 차례로 누르면 내 웹앱 주소가 생깁니다</small></span><span class="arr"></span></summary>
 <div class="ubody">
 
+<p class="src">실습 그림은 실제 화면을 알아보기 쉽게 다시 그린 안내도입니다. 메뉴 이름과 위치는 화면에 따라 조금 다를 수 있습니다.</p>
 <div class="note"><b>준비물</b> PC와 크롬 브라우저, 개인 구글 계정(Gmail). 회사·학교 계정은 관리자가 막아 두었을 수 있습니다. 실습 파일 두 개는 3-3, 3-4에서 내려받습니다.</div>
 
 <div class="labs">
@@ -127,12 +128,12 @@
 <li><a href="https://aistudio.google.com/" target="_blank" rel="noopener">aistudio.google.com</a>에 접속해 구글 계정으로 로그인합니다.</li>
 <li>왼쪽 메뉴 아래쪽 <b>Dashboard(대시보드)</b>를 누릅니다.</li>
 </ol>
-<figure class="shot"><img src="img/s2/aistudio.jpg" alt="Google AI Studio 화면, 왼쪽 메뉴의 Dashboard에 빨간 테두리와 여기 표시" loading="lazy" width="1170" height="742"></figure>
+<figure class="shot"><img src="img/s2/aistudio.jpg" alt="Google AI Studio 화면, 왼쪽 메뉴의 Dashboard에 빨간 테두리와 여기 표시" loading="lazy" width="1600" height="709"></figure>
 <ol class="steps" start="3" style="counter-reset:s 2">
-<li>오른쪽 위 <b>API 키 만들기</b>를 누르고, 창이 뜨면 <b>키 만들기</b>를 누릅니다.</li>
-<li>목록에 생긴 키를 복사해 메모장에 잠시 붙여 둡니다. 3-5에서 씁니다.</li>
+<li>오른쪽 위 <b>API 키 만들기</b>를 누르고, 창이 뜨면 <b>키 만들기</b>를 누릅니다. (그림 ①, ②)</li>
+<li>목록에 생긴 키의 <b>복사 아이콘</b>을 눌러 메모장에 잠시 붙여 둡니다. 3-5에서 씁니다. (그림 3)</li>
 </ol>
-<figure class="shot"><img src="img/s2/apikey.jpg" alt="API 키 화면, 오른쪽 위 API 키 만들기 버튼과 새 키 만들기 창의 키 만들기 버튼에 빨간 테두리" loading="lazy" width="1184" height="710"><figcaption>키 일부와 프로젝트 번호는 흐리게 가렸습니다.</figcaption></figure>
+<figure class="shot"><picture><source media="(max-width:600px)" srcset="img/s2/apikey_m.jpg"><img src="img/s2/apikey.jpg" alt="API 키 화면, 오른쪽 위 API 키 만들기 버튼과 새 키 만들기 창의 키 만들기 버튼에 빨간 테두리" loading="lazy" width="1600" height="1098"></picture></figure>
 <p class="hard"><a href="#first-key" data-open="first-key">어렵다면 이미지로 살펴보기 →</a> <button type="button" class="pop" data-pop="pop-free">무료로 쓸 때 알아 둘 점</button></p>
 </div>
 </details>
@@ -144,10 +145,10 @@
 <summary><span class="num">처음이라면</span><span><b>API 키 발급을 처음 한다면?</b><small>주소 입력부터 키 복사까지 그림으로</small></span><span class="arr"></span></summary>
 <div class="body">
 <div class="stepimg"><span class="n">1</span><div><p>크롬 주소창에 <b>aistudio.google.com</b>을 입력하고 Enter. 구글 로그인 화면이 나오면 개인 Gmail로 로그인합니다. 처음이면 이용 약관에 동의하는 창이 한 번 뜹니다.</p><p class="src">만 18세 이상 개인 계정이 필요합니다.</p></div></div>
-<div class="stepimg"><span class="n">2</span><div><p>아래 화면이 보이면 로그인된 것입니다. 왼쪽 메뉴에서 <b>Dashboard</b>를 누릅니다.</p><figure class="shot"><img src="img/s2/aistudio.jpg" alt="Google AI Studio 첫 화면, Dashboard 메뉴 위치 표시" loading="lazy" width="1170" height="742"></figure></div></div>
-<div class="stepimg"><span class="n">3</span><div><p>"API 키" 화면 오른쪽 위 <b>API 키 만들기</b>를 누릅니다.</p><figure class="shot"><img src="img/s2/apikey_a.jpg" alt="API 키 목록 화면, 오른쪽 위 API 키 만들기 버튼 표시" loading="lazy" width="1184" height="330"></figure><p class="src">이미 키가 하나 보이면 새로 만들지 않고 그 키를 써도 됩니다. 처음 들어온 계정에는 키가 자동으로 만들어져 있기도 합니다.</p></div></div>
-<div class="stepimg"><span class="n">4</span><div><p>"새 키 만들기" 창에서 이름과 프로젝트는 그대로 두고 <b>키 만들기</b>를 누릅니다.</p><figure class="shot sm"><img src="img/s2/apikey_b.jpg" alt="새 키 만들기 창, 키 만들기 버튼 표시" loading="lazy" width="600" height="345"></figure></div></div>
-<div class="stepimg"><span class="n">5</span><div><p>목록의 키 줄에서 <b>복사 아이콘</b>(네모 두 개 겹친 모양)을 누릅니다. 메모장에 붙여 두고, 다른 사람에게 보내거나 단체방에 올리지 않습니다.</p></div></div>
+<div class="stepimg"><span class="n">2</span><div><p>아래 화면이 보이면 로그인된 것입니다. 왼쪽 메뉴에서 <b>Dashboard</b>를 누릅니다.</p><figure class="shot"><img src="img/s2/aistudio.jpg" alt="Google AI Studio 첫 화면, Dashboard 메뉴 위치 표시" loading="lazy" width="1600" height="709"></figure></div></div>
+<div class="stepimg"><span class="n">3</span><div><p>"API 키" 화면 오른쪽 위 <b>API 키 만들기</b>를 누릅니다.</p><figure class="shot"><img src="img/s2/apikey_a.jpg" alt="API 키 목록 화면, 오른쪽 위 API 키 만들기 버튼 표시" loading="lazy" width="1600" height="469"></figure><p class="src">이미 키가 하나 보이면 새로 만들지 않고 그 키를 써도 됩니다. 처음 들어온 계정에는 키가 자동으로 만들어져 있기도 합니다.</p></div></div>
+<div class="stepimg"><span class="n">4</span><div><p>"새 키 만들기" 창에서 이름과 프로젝트는 그대로 두고 <b>키 만들기</b>를 누릅니다.</p><figure class="shot sm"><img src="img/s2/apikey_b.jpg" alt="새 키 만들기 창, 키 만들기 버튼 표시" loading="lazy" width="1600" height="621"></figure></div></div>
+<div class="stepimg"><span class="n">5</span><div><p>목록의 키 줄에서 <b>복사 아이콘</b>(네모 두 개 겹친 모양)을 누릅니다. 메모장에 붙여 두고, 다른 사람에게 보내거나 단체방에 올리지 않습니다.</p><figure class="shot"><img src="img/s2/apikey_c.jpg" alt="API 키 목록의 복사 아이콘 표시" loading="lazy" width="1600" height="415"></figure></div></div>
 <p><a href="#s31" data-open="s31">← 3-1로 돌아가기</a></p>
 </div>
 </details>
@@ -163,7 +164,7 @@
 <li>왼쪽 위 <b>＋ 새 프로젝트</b>를 누릅니다.</li>
 <li>"제목 없는 프로젝트"를 눌러 이름을 <b>AI 여행 플래너</b>로 바꿉니다.</li>
 </ol>
-<figure class="shot"><img src="img/s2/newproj.jpg" alt="Apps Script 첫 화면 왼쪽 위 새 프로젝트 버튼에 빨간 테두리, 오른쪽에 열린 제목 없는 프로젝트 편집기" loading="lazy" width="1400" height="596"></figure>
+<figure class="shot"><picture><source media="(max-width:600px)" srcset="img/s2/newproj_m.jpg"><img src="img/s2/newproj.jpg" alt="1 새 프로젝트 버튼, 2 제목 없는 프로젝트를 눌러 이름 바꾸기" loading="lazy" width="1600" height="632"></picture></figure>
 <p class="hard"><a href="#first-script" data-open="first-script">어렵다면 이미지로 살펴보기 →</a></p>
 </div>
 </details>
@@ -174,9 +175,9 @@
 <details class="lab first" id="first-script">
 <summary><span class="num">처음이라면</span><span><b>Apps Script를 처음 연다면?</b><small>구글 검색부터 새 프로젝트까지 그림으로</small></span><span class="arr"></span></summary>
 <div class="body">
-<div class="stepimg"><span class="n">1</span><div><p>구글 검색창에 <b>구글 앱스크립트</b>를 입력하고, 결과에서 <b>Apps Script | Google for Developers</b>를 누릅니다.</p><figure class="shot"><img src="img/s2/search.jpg" alt="구글 검색창에 구글앱스크립트 입력, 검색 결과의 Apps Script Google for Developers 표시" loading="lazy" width="1400" height="641"></figure></div></div>
-<div class="stepimg"><span class="n">2</span><div><p>Apps Script 소개 화면에서 파란 <b>스크립트 시작하기</b>를 누릅니다. 로그인 화면이 나오면 개인 Gmail로 로그인합니다.</p><figure class="shot"><img src="img/s2/startscript.jpg" alt="Apps Script 소개 화면의 스크립트 시작하기 버튼 표시" loading="lazy" width="1150" height="650"></figure></div></div>
-<div class="stepimg"><span class="n">3</span><div><p>내 프로젝트 화면 왼쪽 위 <b>＋ 새 프로젝트</b>를 누르면 편집기가 열립니다. 다음부터는 주소창에 <b>script.google.com</b>만 입력해도 됩니다.</p><figure class="shot"><img src="img/s2/newproj.jpg" alt="새 프로젝트 버튼 표시" loading="lazy" width="1400" height="596"></figure></div></div>
+<div class="stepimg"><span class="n">1</span><div><p>구글 검색창에 <b>구글 앱스크립트</b>를 입력하고, 결과에서 <b>Apps Script | Google for Developers</b>를 누릅니다.</p><figure class="shot"><img src="img/s2/search.jpg" alt="구글 검색창에 구글앱스크립트 입력, 검색 결과의 Apps Script Google for Developers 표시" loading="lazy" width="1600" height="626"></figure></div></div>
+<div class="stepimg"><span class="n">2</span><div><p>Apps Script 소개 화면에서 파란 <b>스크립트 시작하기</b>를 누릅니다. 로그인 화면이 나오면 개인 Gmail로 로그인합니다.</p><figure class="shot"><img src="img/s2/startscript.jpg" alt="Apps Script 소개 화면의 스크립트 시작하기 버튼 표시" loading="lazy" width="1600" height="643"></figure></div></div>
+<div class="stepimg"><span class="n">3</span><div><p>내 프로젝트 화면 왼쪽 위 <b>＋ 새 프로젝트</b>를 누르면 편집기가 열립니다. 다음부터는 주소창에 <b>script.google.com</b>만 입력해도 됩니다.</p><figure class="shot"><img src="img/s2/newproj1.jpg" alt="새 프로젝트 버튼 표시" loading="lazy" width="1600" height="576"></figure></div></div>
 <p><a href="#s32" data-open="s32">← 3-2로 돌아가기</a></p>
 </div>
 </details>
@@ -194,7 +195,7 @@
 <li>원래 있던 <code>function myFunction() { }</code>을 모두 지우고 붙여 넣습니다.</li>
 <li>Ctrl+S(맥은 Cmd+S)로 저장합니다.</li>
 </ol>
-<figure class="shot"><img src="img/s2/editor.jpg" alt="Apps Script 편집기 왼쪽 Code.gs 파일과 오른쪽 코드 영역에 빨간 테두리" loading="lazy" width="1176" height="640"></figure>
+<figure class="shot"><img src="img/s2/editor.jpg" alt="Apps Script 편집기 왼쪽 Code.gs 파일과 오른쪽 코드 영역에 빨간 테두리" loading="lazy" width="1600" height="660"></figure>
 <p class="hard"><button type="button" class="pop" data-pop="pop-cache">코드 안의 '캐시'는 무엇인가요?</button></p>
 </div>
 </details>
@@ -207,12 +208,12 @@
 <div class="body">
 <p><a class="dl" href="files/Index.html.md" download="Index.html.md">Index.html 파일 내려받기 <small>.md</small></a></p>
 <ol class="steps">
-<li>편집기 왼쪽 "파일" 옆 <b>＋</b>를 누릅니다. (그림 ①)</li>
-<li><b>HTML</b>을 고릅니다. (그림 ②)</li>
-<li>이름 칸에 <b>Index</b>를 입력하고 Enter. .html은 자동으로 붙습니다. (그림 ③)</li>
+<li>편집기 왼쪽 "파일" 옆 <b>＋</b>를 누릅니다. (그림 1)</li>
+<li><b>HTML</b>을 고릅니다. (그림 2)</li>
+<li>이름 칸에 <b>Index</b>를 입력하고 Enter. .html은 자동으로 붙습니다. (그림 3)</li>
 <li>새 파일의 기본 내용을 지우고, 내려받은 <b>Index.html.md</b>의 "3. 코드" 상자 안 내용을 붙여 넣은 뒤 저장합니다.</li>
 </ol>
-<figure class="shot"><img src="img/s2/addhtml.jpg" alt="파일 옆 플러스 버튼, HTML 메뉴, Index 파일 이름에 순서대로 빨간 테두리" loading="lazy" width="1400" height="623"></figure>
+<figure class="shot"><picture><source media="(max-width:600px)" srcset="img/s2/addhtml_m.jpg"><img src="img/s2/addhtml.jpg" alt="파일 옆 플러스 버튼, HTML 메뉴, Index 파일 이름에 순서대로 빨간 테두리" loading="lazy" width="1600" height="525"></picture></figure>
 <p class="warn">이름은 반드시 대문자 <b>I</b>로 시작하는 <b>Index</b>입니다. index나 Index.html.html이 되면 웹앱이 열리지 않습니다.</p>
 </div>
 </details>
@@ -229,7 +230,7 @@
 <li>속성 칸에 <b>GEMINI_API_KEY</b>, 값 칸에 3-1에서 복사한 키를 붙여 넣습니다.</li>
 <li><b>스크립트 속성 저장</b>을 누르고, 왼쪽 <b>&lt;&gt;(편집기)</b> 아이콘으로 돌아옵니다.</li>
 </ol>
-<figure class="shot"><img src="img/s2/prop.jpg" alt="프로젝트 설정 화면 안내도, 톱니바퀴, 스크립트 속성 추가, 속성과 값 칸, 스크립트 속성 저장에 빨간 테두리" loading="lazy" width="1200" height="564"><figcaption>실제 화면을 단순하게 다시 그린 안내도입니다. 버튼 위치는 조금 다를 수 있습니다.</figcaption></figure>
+<figure class="shot"><img src="img/s2/prop.jpg" alt="프로젝트 설정 화면 안내도, 톱니바퀴, 스크립트 속성 추가, 속성과 값 칸, 스크립트 속성 저장에 빨간 테두리" loading="lazy" width="1600" height="799"></figure>
 <p class="hard"><button type="button" class="pop" data-pop="pop-prop">왜 코드에 키를 적지 않나요?</button></p>
 </div>
 </details>
@@ -241,16 +242,16 @@
 <summary><span class="num">3-6</span><span><b>실행하고 권한 허용하기</b><small>처음 한 번만 하는 승인</small></span><span class="arr"></span></summary>
 <div class="body">
 <ol class="steps">
-<li>편집기 위쪽 함수 목록에서 <b>testConnection</b>을 고르고 <b>▷ 실행</b>을 누릅니다.</li>
+<li>편집기 위쪽 함수 목록에서 <b>testConnection</b>을 고르고(①) <b>▷ 실행</b>을 누릅니다(②).</li>
 <li>"승인 필요" 창이 뜨면 <b>권한 검토</b>를 누르고, 내 구글 계정을 고릅니다.</li>
 </ol>
-<figure class="shot"><img src="img/s2/run.jpg" alt="편집기 위쪽 실행 버튼과 승인 필요 창의 권한 검토 버튼에 빨간 테두리" loading="lazy" width="1400" height="432"><figcaption>그림 속 코드는 다른 예시 프로젝트입니다. 버튼 위치만 보세요.</figcaption></figure>
+<figure class="shot"><picture><source media="(max-width:600px)" srcset="img/s2/run_m.jpg"><img src="img/s2/run.jpg" alt="① 함수 목록에서 testConnection 고르기, ② 실행, ③ 승인 필요 창의 권한 검토" loading="lazy" width="1600" height="573"></picture></figure>
 <ol class="steps" start="3" style="counter-reset:s 2">
 <li>"Google에서 확인하지 않은 앱" 화면에서 왼쪽 아래 <b>고급</b> → <b>(프로젝트 이름)(으)로 이동</b>을 누릅니다.</li>
 <li>권한 목록에서 <b>모두 선택</b>에 체크하고 <b>계속</b>을 누릅니다.</li>
 <li>아래쪽 실행 로그에 <b>연결 성공</b>이 나오면 준비 끝입니다.</li>
 </ol>
-<figure class="shot"><img src="img/s2/advanced.jpg" alt="확인하지 않은 앱 경고의 고급 링크, 권한 화면의 모두 선택과 계속 버튼에 빨간 테두리" loading="lazy" width="1400" height="644"></figure>
+<figure class="shot"><picture><source media="(max-width:600px)" srcset="img/s2/advanced_m.jpg"><img src="img/s2/advanced.jpg" alt="① 고급, ② 프로젝트로 이동, ③ 모두 선택, ④ 계속, ⑤ 실행 로그의 연결 성공" loading="lazy" width="1600" height="727"></picture></figure>
 <p class="hard"><button type="button" class="pop" data-pop="pop-unverified">왜 '확인하지 않은 앱'이라고 나오나요?</button></p>
 </div>
 </details>
@@ -264,13 +265,13 @@
 <ol class="steps">
 <li>오른쪽 위 파란 <b>배포</b> → <b>새 배포</b>를 누릅니다.</li>
 </ol>
-<figure class="shot"><img src="img/s2/deploy.jpg" alt="편집기 오른쪽 위 배포 버튼과 펼친 메뉴의 새 배포에 빨간 테두리" loading="lazy" width="1400" height="603"></figure>
+<figure class="shot"><img src="img/s2/deploy.jpg" alt="편집기 오른쪽 위 배포 버튼과 펼친 메뉴의 새 배포에 빨간 테두리" loading="lazy" width="1600" height="621"></figure>
 <ol class="steps" start="2" style="counter-reset:s 1">
 <li>"유형 선택" 옆 톱니바퀴를 눌러 <b>웹 앱</b>을 고릅니다.</li>
 <li>설명에 <b>AI 플래너</b>처럼 적고, 실행은 <b>나</b>, 액세스 권한은 <b>모든 사용자</b>로 둡니다.</li>
 <li><b>배포</b>를 누르고, 완료 화면의 <b>웹 앱 URL</b>을 복사해 새 탭에서 엽니다.</li>
 </ol>
-<figure class="shot"><img src="img/s2/deployset.jpg" alt="새 배포 창의 설명, 실행 계정, 액세스 권한, 배포 버튼, 완료 화면의 웹 앱 URL에 빨간 테두리" loading="lazy" width="1400" height="548"></figure>
+<figure class="shot"><picture><source media="(max-width:600px)" srcset="img/s2/deployset_m.jpg"><img src="img/s2/deployset.jpg" alt="① 웹 앱, ② 설명, ③ 나, ④ 모든 사용자, ⑤ 배포, ⑥ 웹 앱 URL 복사" loading="lazy" width="1600" height="823"></picture></figure>
 <p class="hard"><button type="button" class="pop" data-pop="pop-access">'모든 사용자'로 두어도 되나요?</button> <button type="button" class="pop" data-pop="pop-redeploy">코드를 고친 뒤에는?</button></p>
 </div>
 </details>
@@ -284,16 +285,16 @@
 <ol class="steps">
 <li>웹앱 주소를 열고 여행지, 출발일, 도착일, 여행 테마를 넣은 뒤 <b>AI 맞춤 일정 생성하기</b>를 누릅니다. 10~40초쯤 걸립니다.</li>
 </ol>
-<figure class="shot"><img src="img/s2/app.jpg" alt="AI Travel Planner 입력 화면, AI 맞춤 일정 생성하기 버튼에 빨간 테두리" loading="lazy" width="1400" height="832"></figure>
+<figure class="shot"><img src="img/s2/app.jpg" alt="AI Travel Planner 입력 화면, AI 맞춤 일정 생성하기 버튼에 빨간 테두리" loading="lazy" width="1500" height="888"></figure>
 <ol class="steps" start="2" style="counter-reset:s 1">
 <li>일정 카드가 나오면 <b>구글 캘린더에 등록</b>을 누릅니다. 구글 캘린더에 "[여행] 여행 제목" 캘린더가 새로 생기고 일정이 들어갑니다.</li>
 <li>일정마다 있는 <b>지도 보기</b>로 위치를 확인하고, 마음에 들면 지도에 저장합니다.</li>
 </ol>
-<figure class="shot"><img src="img/s2/result.jpg" alt="일정 결과 카드, 구글 캘린더에 등록 버튼과 지도 보기 버튼에 빨간 테두리" loading="lazy" width="1400" height="655"></figure>
+<figure class="shot"><img src="img/s2/result.jpg" alt="일정 결과 카드, 구글 캘린더에 등록 버튼과 지도 보기 버튼에 빨간 테두리" loading="lazy" width="1332" height="609"></figure>
 <ol class="steps" start="4" style="counter-reset:s 3">
 <li><b>구글 플라이트 검색</b>을 누르면 여행지와 날짜가 들어간 항공편 검색 화면이 새 창으로 열립니다.</li>
 </ol>
-<figure class="shot"><img src="img/s2/flights.jpg" alt="구글 플라이트 검색 버튼과 열린 구글 항공편 검색 결과" loading="lazy" width="1400" height="510"></figure>
+<figure class="shot"><picture><source media="(max-width:600px)" srcset="img/s2/flights_m.jpg"><img src="img/s2/flights.jpg" alt="1 구글 플라이트 검색 버튼, 2 여행지와 날짜가 들어간 항공편 검색 새 창" loading="lazy" width="1600" height="595"></picture></figure>
 <p class="note">캘린더에 들어간 일정은 AI가 만든 초안입니다. 가격·운영시간·예약 가능 여부는 직접 확인합니다. 테스트가 끝나면 구글 캘린더 설정에서 만든 여행 캘린더를 지워도 됩니다.</p>
 </div>
 </details>
@@ -493,10 +494,10 @@ Index.html에도 입력칸 세 개를 더하고, 두 파일을 전체 코드로 
     e.preventDefault(); history.replaceState(null, '', '#' + a.dataset.open); openTo(a.dataset.open);
   });
   if (location.hash) openTo(location.hash.slice(1));
-  document.addEventListener('click', (e) => { const i = e.target.closest('.shot img'); if (i) window.open(i.src, '_blank', 'noopener'); });
+  document.addEventListener('click', (e) => { const i = e.target.closest('.shot img'); if (i) window.open(i.currentSrc || i.src, '_blank', 'noopener'); });
   window.addEventListener('hashchange', () => openTo(location.hash.slice(1)));
 })();
 </script>
-<script src="app.js?v=20261210a"></script>
+<script src="app.js?v=20261210b"></script>
 </body>
 </html>
