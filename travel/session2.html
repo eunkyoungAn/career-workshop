@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="s2.css?v=20261210j">
+<link rel="stylesheet" href="s2.css?v=20261210k">
 <style>
 .stops{grid-template-columns:repeat(4,minmax(0,1fr))}
 .stops::before{left:12%;right:12%}
@@ -164,24 +164,25 @@
 </div></details>
 <details class="sub" id="mini"><summary><h3><span class="no">2-8</span>미니 실습 · 앱스크립트: 크리스마스트리 웹 앱 만들기</h3><span class="tg" aria-hidden="true"></span></summary>
 <div class="subb">
-<p>파일 두 개를 제자리에 넣고 <b>배포</b> 버튼을 눌러, 나만의 웹 앱 주소를 하나 받아 봅니다. 본 실습의 여행 웹앱과 똑같은 구조(Code.gs + HTML 파일 + 웹 앱 배포)를 작은 크기로 먼저 해 보는 것입니다. <b>API 키는 필요 없습니다.</b> 10분이면 됩니다.</p>
-<div class="dlrow"><a class="btn dl" href="files/mini/Code.gs" download="Code.gs">Code.gs 내려받기</a><a class="btn dl" href="files/mini/ChristmasTree.html.md" download="ChristmasTree.html.md">ChristmasTree.html 내려받기 (md)</a><a class="btn" href="files/mini/ChristmasTree.html" target="_blank" rel="noopener">완성 화면 미리 보기</a></div>
+<p>코드 두 개를 제자리에 붙여 넣고 <b>배포</b> 버튼을 눌러, 나만의 웹 앱 주소를 하나 받아 봅니다. 본 실습의 여행 웹앱과 똑같은 구조(Code.gs + HTML 파일 + 웹 앱 배포)를 작은 크기로 먼저 해 보는 것입니다. <b>API 키는 필요 없습니다.</b> 10분이면 됩니다.</p>
 <div class="mini">
 <div>
 <ol class="steps2">
 <li><a href="https://docs.google.com/spreadsheets/d/1Hn2z1SBJA_5WzGfd89hCIz8MGFojVm27w5SGn6r1wu4/copy" target="_blank" rel="noopener"><b>크리스마스트리 실습 시트 사본 만들기</b></a>를 열고 <b>사본 만들기</b>를 누릅니다. 사본의 '실습 안내' 탭에 오늘 순서가 적혀 있습니다.</li>
-<li>사본에서 <b>확장 프로그램 &gt; Apps Script</b>를 엽니다. 기본 <b>Code.gs</b>의 내용을 모두 지우고, 내려받은 Code.gs 전체(아래 상자와 같음)를 붙여 넣습니다.<small>사본에는 <b>Code.gs만</b> 들어 있고 HTML 파일은 없습니다. HTML 파일은 다음 3번에서 직접 만듭니다.</small></li>
-<li>편집기 왼쪽 "파일" 옆 <b>＋</b> &gt; <b>HTML</b>을 누르고 이름에 <b>ChristmasTree</b>만 입력하고 Enter를 누릅니다(.html은 저절로 붙습니다). 기본 내용을 지우고 ChristmasTree.html 전체를 붙여 넣은 뒤 <b>저장</b>(Ctrl+S)합니다.<small>내려받은 <b>ChristmasTree.html.md</b>를 메모장(맥은 텍스트 편집기)으로 열고, <code>```html</code> 다음 줄부터 마지막 <code>```</code> 바로 위 줄까지만 복사합니다. <code>```</code> 줄은 넣지 않습니다. 아래 <b>ChristmasTree.html 코드</b> 상자의 <b>복사</b> 버튼을 써도 됩니다. md 파일은 글꼴이 파일 안에 들어 있는 원본이고, 복사 상자는 글꼴을 네이버 웹폰트에서 불러오는 가벼운 버전입니다. 어느 쪽을 붙여도 화면은 같습니다.</small></li>
+<li>사본에서 <b>확장 프로그램 &gt; Apps Script</b>를 엽니다. 기본 <b>Code.gs</b>의 내용을 모두 지우고, 아래 <b>Code.gs 코드</b> 토글을 열어 <b>복사</b>한 내용을 붙여 넣은 뒤 <b>저장</b>(Ctrl+S)합니다.<small>사본에는 <b>Code.gs만</b> 들어 있고 HTML 파일은 없습니다. HTML 파일은 다음 3번에서 직접 만듭니다.</small></li>
+<li>편집기 왼쪽 "파일" 옆 <b>＋</b> &gt; <b>HTML</b>을 누르고 이름에 <b>ChristmasTree</b>만 입력하고 Enter를 누릅니다(.html은 저절로 붙습니다). 기본 내용을 지우고, 아래 <b>ChristmasTree.html 코드</b> 토글을 열어 <b>복사</b>한 내용을 붙여 넣은 뒤 <b>저장</b>(Ctrl+S)합니다.<small>복사 버튼을 누르면 코드 전체가 한 번에 복사됩니다. 마우스로 긁어서 고르면 앞뒤가 빠지기 쉬우니 복사 버튼을 씁니다.</small></li>
 <li>오른쪽 위 <b>배포 &gt; 새 배포</b> &gt; 톱니바퀴 &gt; <b>웹 앱</b>. 실행은 <b>나</b>, 액세스 권한은 <b>나만</b>으로 두고 <b>배포</b>를 누릅니다.<small class="helplk"><a href="#wkDeploy">어렵다면 이미지로 살펴보기</a></small></li>
 <li>받은 <b>웹 앱 URL</b>을 새 탭에서 엽니다. 트리가 흔들리고, <b>흔들림 멈추기</b> 버튼으로 멈췄다 다시 흔들 수 있으면 성공입니다.</li>
 </ol>
-<div class="code"><div class="ch"><span>Code.gs · 미니 실습</span><button type="button" class="btn cp">복사</button></div><pre>/** 웹 앱 주소를 열면 ChristmasTree.html을 표시합니다. */
+<p style="margin:14px 0 6px"><b>붙여 넣을 코드</b> 토글을 열고 오른쪽 위 <b>복사</b>를 누르면 코드 전체가 복사됩니다. Apps Script 편집기에서 같은 이름의 파일에 붙여 넣습니다.</p>
+<details class="wk" id="xmasGs"><summary><span class="al">G</span>Code.gs 코드<small>2번에서 붙여 넣기 · 6줄</small></summary><div class="wkb"><p>Apps Script 편집기의 <b>Code.gs</b> 파일에 붙여 넣습니다. 기본으로 들어 있는 <code>function myFunction() { }</code>는 지우고 붙입니다.</p><div class="code"><div class="ch"><span>Code.gs · 전체 복사</span><button type="button" class="btn cp">복사</button></div><pre>/** 웹 앱 주소를 열면 ChristmasTree.html을 표시합니다. */
 function doGet() {
   return HtmlService.createHtmlOutputFromFile(&#x27;ChristmasTree&#x27;)
     .setTitle(&#x27;Merry Christmas&#x27;)
     .addMetaTag(&#x27;viewport&#x27;, &#x27;width=device-width, initial-scale=1&#x27;);
 }</pre></div>
-<details class="wk" id="xmasCode"><summary><span class="al">H</span>ChristmasTree.html 코드<small>펼쳐서 복사 · 약 290줄</small></summary><div class="wkb"><div class="code"><div class="ch"><span>ChristmasTree.html · 전체 복사</span><button type="button" class="btn cp">복사</button></div><pre>&lt;!doctype html&gt;
+</div></details>
+<details class="wk" id="xmasCode"><summary><span class="al">H</span>ChristmasTree.html 코드<small>3번에서 붙여 넣기 · 약 290줄</small></summary><div class="wkb"><p>3번에서 만든 <b>ChristmasTree</b> HTML 파일에 붙여 넣습니다. 새 HTML 파일에 미리 들어 있는 기본 코드는 모두 지우고 붙입니다.</p><div class="code"><div class="ch"><span>ChristmasTree.html · 전체 복사</span><button type="button" class="btn cp">복사</button></div><pre>&lt;!doctype html&gt;
 &lt;html lang=&quot;ko&quot;&gt;
 &lt;head&gt;
   &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -476,7 +477,7 @@ function doGet() {
 </div></details>
 
 <p class="ok"><b>바꿔 보기</b> ChristmasTree 파일에서 Ctrl+F로 <code>4.9s</code>를 찾아 <code>3s</code>로 바꾸면 흔들림이 빨라집니다. 이미 받은 주소에 반영하려면 저장한 뒤 <b>배포 &gt; 배포 관리</b> &gt; 연필 모양 &gt; 버전 <b>새 버전</b> &gt; 배포를 누릅니다.</p>
-<div class="warn" id="xmasErr"><b>"ChristmasTree(이)라는 이름의 HTML 파일을 찾을 수 없습니다"가 뜬다면</b><br>Apps Script 프로젝트 안에 <b>ChristmasTree</b> HTML 파일이 없거나 이름이 다른 것입니다. 아래 순서로 고칩니다.<ol style="margin:8px 0 0;padding-left:1.3em"><li>편집기 왼쪽 파일 목록을 봅니다. <b>Code.gs</b>만 있다면 위 3번대로 <b>＋ &gt; HTML</b>로 ChristmasTree 파일을 만들고, ChristmasTree.html 코드(md 파일의 코드 부분 또는 복사 상자)를 붙여 넣은 뒤 저장합니다.</li><li>파일이 있는데도 오류가 나면 이름을 봅니다. <b>christmastree</b>(소문자), <b>Christmas Tree</b>(띄어쓰기), <b>ChristmasTree.html.html</b>은 모두 다른 이름입니다. 파일 이름 옆 ⋮ &gt; 이름 바꾸기로 <b>ChristmasTree</b>로 고칩니다.</li><li><b>배포 &gt; 배포 관리</b> &gt; 연필 모양 &gt; 버전 <b>새 버전</b> &gt; 배포를 누릅니다. 파일을 만들기 전에 배포했다면, 새 버전으로 배포해야 같은 주소에서 트리가 열립니다.</li></ol><div class="scr" role="img" aria-label="Apps Script 편집기 파일 목록: 파일 옆 더하기, HTML 메뉴, 이름 칸에 ChristmasTree" style="margin:8px 0"><div class="ub"><i></i><i></i><i></i><span>script.google.com</span></div><div class="bd"><div class="row"><b>파일</b><span class="bt g hit">＋</span></div><div class="dd"><span>스크립트</span><span class="hit">HTML</span></div><div class="row"><span class="lb">새 파일 이름</span><span class="fld hit">ChristmasTree</span></div><div class="row"><span class="ok2">Code.gs</span><span class="ok2">ChristmasTree.html</span><span class="gray">← 왼쪽 목록에 두 파일이 보이면 완료</span></div></div></div></div>
+<div class="warn" id="xmasErr"><b>"ChristmasTree(이)라는 이름의 HTML 파일을 찾을 수 없습니다"가 뜬다면</b><br>Apps Script 프로젝트 안에 <b>ChristmasTree</b> HTML 파일이 없거나 이름이 다른 것입니다. 아래 순서로 고칩니다.<ol style="margin:8px 0 0;padding-left:1.3em"><li>편집기 왼쪽 파일 목록을 봅니다. <b>Code.gs</b>만 있다면 위 3번대로 <b>＋ &gt; HTML</b>로 ChristmasTree 파일을 만들고, <b>ChristmasTree.html 코드</b> 토글에서 복사한 내용을 붙여 넣은 뒤 저장합니다.</li><li>파일이 있는데도 오류가 나면 이름을 봅니다. <b>christmastree</b>(소문자), <b>Christmas Tree</b>(띄어쓰기), <b>ChristmasTree.html.html</b>은 모두 다른 이름입니다. 파일 이름 옆 ⋮ &gt; 이름 바꾸기로 <b>ChristmasTree</b>로 고칩니다.</li><li><b>배포 &gt; 배포 관리</b> &gt; 연필 모양 &gt; 버전 <b>새 버전</b> &gt; 배포를 누릅니다. 파일을 만들기 전에 배포했다면, 새 버전으로 배포해야 같은 주소에서 트리가 열립니다.</li></ol><div class="scr" role="img" aria-label="Apps Script 편집기 파일 목록: 파일 옆 더하기, HTML 메뉴, 이름 칸에 ChristmasTree" style="margin:8px 0"><div class="ub"><i></i><i></i><i></i><span>script.google.com</span></div><div class="bd"><div class="row"><b>파일</b><span class="bt g hit">＋</span></div><div class="dd"><span>스크립트</span><span class="hit">HTML</span></div><div class="row"><span class="lb">새 파일 이름</span><span class="fld hit">ChristmasTree</span></div><div class="row"><span class="ok2">Code.gs</span><span class="ok2">ChristmasTree.html</span><span class="gray">← 왼쪽 목록에 두 파일이 보이면 완료</span></div></div></div></div>
 <p class="ok">HTML 파일 이름은 반드시 <b>ChristmasTree</b>입니다. 이름이 다르면 Code.gs의 <code>createHtmlOutputFromFile('ChristmasTree')</code>가 파일을 찾지 못해 웹 앱이 열리지 않습니다. 글꼴: 네이버 나눔스퀘어 ExtraBold (<a href="https://hangeul.naver.com/font">네이버 글꼴 및 라이선스 안내</a>). 출처: Google, <a href="https://developers.google.com/apps-script/guides/web">Web Apps</a>, <a href="https://developers.google.com/apps-script/guides/html">HTML Service</a> (2026년 12월 9일 확인).</p>
 </div>
 <figure class="gsfig"><a href="files/mini/ChristmasTree.html" target="_blank" rel="noopener" class="wimg" style="display:block"><picture><source media="(max-width:600px)" srcset="img/s2/xmas_m.jpg"><img src="img/s2/xmas.jpg" alt="Merry Christmas 제목과 흔들림 멈추기 버튼, 짙은 초록 바탕에 점자 문자로 그린 크리스마스트리" loading="lazy" width="1600" height="1025"></picture></a><figcaption>결과 예시: 웹 앱 주소를 열면 점자 문자로 그린 트리가 물결처럼 흔들립니다. 그림을 누르면 미리 보기가 새 탭에서 열립니다.</figcaption></figure>
