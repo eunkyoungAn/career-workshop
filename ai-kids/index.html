@@ -15,7 +15,7 @@
 <body>
 <nav aria-label="섹션"><div class="in">
 <a class="brand" href="index.html" aria-label="홈으로">우리 아이 AI 학습자료</a>
-<span class="sw"><a href="#finder">맞춤 찾기</a><a class="pg" href="index.html" aria-current="page">1회기</a><a class="pg" href="session2.html">2회기</a></span>
+<span class="sw"><a href="#finder">맞춤 찾기</a><a class="pg" href="index.html" aria-current="page">1회기</a><a class="pg" href="session2.html">2회기</a><button type="button" class="pg" id="selfBtn" aria-haspopup="dialog">개인학습</button></span>
 </div></nav>
 
 <header class="band paper" id="finder">
@@ -333,5 +333,15 @@ $('endChk').addEventListener('change',e=>{const i=+e.target.dataset.i;ec=e.targe
 render();
 }
 </script>
+<dialog id="selfDlg" class="selfdlg" aria-labelledby="selfT">
+<div class="selfhd"><h2 id="selfT">개인학습</h2><button type="button" class="selfx" aria-label="닫기">닫기</button></div>
+<p class="selfp">혼자서 이어서 공부할 수 있는 자료입니다. 누르면 새 창에서 바로 열립니다.</p>
+<ol class="selfls">
+<li><a href="https://eunkyoungan.github.io/career-workshop/travel/" target="_blank" rel="noopener"><b>AI활용 여행콘텐츠 기획실무 1회기</b><span>MCP 이해, 여행 계획과 콘텐츠 기획안 만들기</span></a></li>
+<li><a href="https://eunkyoungan.github.io/-/agent-lab/" target="_blank" rel="noopener"><b>업무 에이전트 실습실</b><span>Claude 기본 이해부터 업무 에이전트 설계·실습까지</span></a></li>
+<li><a href="https://eunkyoungan.github.io/-/ai-auto-lab/" target="_blank" rel="noopener"><b>AI 활용 스마트 문서작성</b><span>Gemini와 Apps Script로 메일 일괄 발송, 시트로 카드뉴스 만들기</span></a></li>
+</ol>
+</dialog>
+<script>(()=>{const d=document.getElementById('selfDlg');document.getElementById('selfBtn').addEventListener('click',()=>d.showModal());d.querySelector('.selfx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})})();</script>
 </body>
 </html>
