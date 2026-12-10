@@ -106,6 +106,25 @@ footer{background:var(--yel);padding:16px 0;font-size:14px}
 .spin{display:inline-block;width:16px;height:16px;border:3px solid var(--soft);border-top-color:var(--red);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:6px}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.chick{width:64px;height:64px}header h1{padding-right:70px}}
+/* 오답노트 인쇄: 화면에서는 숨기고, 인쇄 단추를 눌렀을 때만 이 종이 한 벌을 찍습니다. */
+#wnSheet{display:none}
+.wnp h2{font-size:24px;margin:0 0 4px}
+.wnp .who{display:flex;gap:24px;font-size:15px;margin:0 0 6px}
+.wnp .lead{font-size:14px;color:#5a5f6b;margin:0 0 14px}
+.wnp-item{border:1.5px solid #bbb;border-radius:10px;padding:12px 14px;margin:0 0 12px;break-inside:avoid;page-break-inside:avoid}
+.wnp-item .hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:#5a5f6b;margin-bottom:4px}
+.wnp-item .num{font-weight:700;color:#1b1d24;font-size:15px}
+.wnp-item .why{border:1px solid #999;border-radius:99px;padding:0 8px;color:#1b1d24}
+.wnp-item .qq{margin:0;white-space:pre-wrap;font-size:16px}
+.wnp-item .lb{font-size:13px;font-weight:700;margin:10px 0 4px}
+.wnp-item .box{border:1px dashed #999;border-radius:8px;height:92px}
+.wnp-item .box.sm{height:64px}
+.wnp-item .line{border-bottom:1px solid #999;height:26px}
+.wnp-item .ans{margin:4px 0 0;white-space:pre-wrap;font-size:15px}
+.wnp-item ol{margin:4px 0 0;padding-left:1.3em}.wnp-item ol li{margin-bottom:8px}
+.wnp-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px;padding:10px 12px;border:1.5px dashed var(--gold);border-radius:12px;background:#fffdf3}
+.wnp-btns span{font-size:14px;color:var(--mute);flex:1 1 220px}
+@media print{body.pwn>*:not(#wnSheet){display:none!important}body.pwn #wnSheet{display:block;padding:0 8px}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 @media print{header,footer,.demo,.noprint,.step:not(.printme){display:none!important}.printme{border:0;padding:0}.printme .sheet:not(.pick){display:none}.two{grid-template-columns:1fr}.sheet{border:0}}
 </style>
@@ -190,14 +209,15 @@ footer{background:var(--yel);padding:16px 0;font-size:14px}
 <div id="scoreOut"></div>
 </section>
 
-<section class="step noprint"><h2><span class="no">6</span>오답노트와 비슷한 문제 추천</h2>
-<p class="muted">5단계에서 X로 채점한 문항이 틀린 이유와 함께 '오답노트' 탭에 쌓입니다. 학생 기호를 고르면 오답과, 문제은행에서 고른 비슷한 문제(검수완료만)를 보여 줍니다.</p>
+<section class="step noprint"><h2><span class="no">6</span>오답노트 보고 인쇄하기</h2>
+<p class="muted">5단계에서 X로 채점한 문항이 틀린 이유와 함께 '오답노트' 탭에 쌓입니다. 학생 기호를 고르면 오답과, 문제은행에서 고른 비슷한 문제(검수완료만)를 보여 주고, 종이 오답노트로 인쇄할 수 있습니다.</p>
 <div class="row"><label class="f">학생 기호<select id="wnStudent"></select></label><button class="btn main" type="button" id="wnLoad">오답노트 보기</button></div>
 <div id="wnMsg" aria-live="polite"></div>
 <div id="wnOut"></div>
 </section>
 
 </div></main>
+<div id="wnSheet"></div>
 
 <footer><div class="in">커리어캐쳐 · 과외 교사용 레벨 테스트 문제집 만들기 · 내 계정에서만 작동하는 개인용 웹앱</div></footer>
 
@@ -400,12 +420,37 @@ function renderResult(r){
  ]));
 }
 
+/* ---------- 오답노트 인쇄 ----------
+ * mode 'solve': 다시 풀기용(문제와 풀이 칸만, 정답 없음) / 'answer': 정답·해설용
+ * notes = [{meta, why, note, question, choices, answer, explanation, recs:[{question, choices, answer, explanation}]}] */
+function wnPrint(mode,title,who,notes){
+ var solve=mode==='solve';var s=$('wnSheet');s.innerHTML='';
+ var wrap=el('div',{cls:'wnp'},[el('h2',{text:title+(solve?' · 다시 풀기':' · 정답과 해설')}),
+  el('div',{cls:'who'},[el('span',{text:who}),el('span',{text:'날짜: __________'})]),
+  el('p',{cls:'lead',text:solve?'틀렸던 문제를 다시 풀어 봅니다. 풀이 과정을 칸 안에 쓰고, 다 풀면 어디에서 틀렸었는지 한 줄로 적어 보세요.':'다시 풀기 종이와 번호가 같습니다. 아이가 다 푼 뒤에 함께 확인합니다.'})]);
+ notes.forEach(function(n,i){
+  var kids=[el('div',{cls:'hd'},[el('span',{cls:'num',text:(i+1)+'번'}),el('span',{cls:'why',text:'지난번 틀린 이유: '+(n.why||'미기록')}),n.meta?el('span',{text:n.meta}):null]),
+   el('p',{cls:'qq',text:n.question}),n.choices?el('p',{cls:'qq',text:n.choices}):null];
+  if(solve){kids.push(el('p',{cls:'lb',text:'다시 풀기'}),el('div',{cls:'box'}),el('p',{cls:'lb',text:'어디에서 틀렸었나요? (한 줄)'}),el('div',{cls:'line'}))}
+  else{kids.push(el('p',{cls:'ans'},[el('b',{text:'정답 '}),n.answer||'-']),el('p',{cls:'ans'},[el('b',{text:'해설 '}),n.explanation||'-']));if(n.note)kids.push(el('p',{cls:'ans'},[el('b',{text:'메모 '}),n.note]))}
+  if(n.recs&&n.recs.length){kids.push(el('p',{cls:'lb',text:'비슷한 문제'}));
+   kids.push(el('ol',null,n.recs.map(function(r){return el('li',null,solve?[el('p',{cls:'qq',text:r.question}),r.choices?el('p',{cls:'qq',text:r.choices}):null,el('div',{cls:'box sm'})]
+    :[el('p',{cls:'qq',text:r.question}),el('p',{cls:'ans'},[el('b',{text:'정답 '}),r.answer||'-']),el('p',{cls:'ans'},[el('b',{text:'해설 '}),r.explanation||'-'])])})))}
+  wrap.appendChild(el('div',{cls:'wnp-item'},kids))});
+ s.appendChild(wrap);document.body.classList.add('pwn');window.print();
+}
+window.addEventListener('afterprint',function(){document.body.classList.remove('pwn')});
+function wnButtons(onSolve,onAnswer,hint){var a=el('button',{type:'button',cls:'btn main',text:'오답노트 인쇄(다시 풀기용)'}),b=el('button',{type:'button',cls:'btn',text:'정답·해설 인쇄'});
+ a.addEventListener('click',onSolve);b.addEventListener('click',onAnswer);return el('div',{cls:'wnp-btns'},[a,b,el('span',{text:hint})])}
+function wnData(d){return d.notes.map(function(n){return {meta:n.level+' · '+n.area+' · '+n.id,why:n.why,note:n.note,question:n.question,answer:n.answer,explanation:n.explanation,recs:n.recs||[]}})}
+
 /* ---------- 오답노트 ---------- */
 function loadStudents(sel){call('getWrongNotes','',function(d){var s=$('wnStudent');opts(s,d.students||[],(d.students||[]).length?null:'아직 오답 기록이 없습니다');if(sel&&(d.students||[]).indexOf(sel)>=0)s.value=sel},function(){})}
 function renderNotes(d){var out=$('wnOut');out.innerHTML='';
  if(!d.notes.length){out.appendChild(el('p',{cls:'muted',text:'이 학생의 오답 기록이 없습니다.'}));return}
  out.appendChild(el('p',null,[el('b',{text:d.student+' · 오답 '+d.notes.length+'개 '})]));
  out.appendChild(el('div',{cls:'chips'},Object.keys(d.byWhy).map(function(k){return el('span',{cls:'chip',text:k+' '+d.byWhy[k]})})));
+ out.appendChild(wnButtons(function(){wnPrint('solve','오답노트','학생 기호: '+d.student,wnData(d))},function(){wnPrint('answer','오답노트',d.student+' · 교사용',wnData(d))},'이 학생의 오답 '+d.notes.length+'개와 추천 문제를 종이로 뽑습니다. 다시 풀기용에는 정답이 나오지 않습니다.'));
  var list=el('div',{cls:'list'});
  d.notes.forEach(function(n){
   var rec;
