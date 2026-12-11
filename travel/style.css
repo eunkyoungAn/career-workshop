@@ -500,3 +500,12 @@ nav button.pg:hover,nav button.pg:focus-visible{background:var(--seasoft)}
 .selfls b{font-size:16px}
 .selfls span{grid-column:2;font-size:14px;color:var(--mute)}
 @media(max-width:600px){nav button.pg{padding:5px 10px}}
+
+.selfnote{margin:0 0 14px;padding:10px 12px;border-left:4px solid var(--ink);background:var(--card);border-radius:0 10px 10px 0;font-size:14px;line-height:1.6;color:var(--ink)}
+.selfnote b{display:block;font-size:14px;margin-bottom:2px}
+/* 맨 아래 보안 안내 */
+.sitefoot{background:var(--card)}
+.fsec{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff;color:var(--ink)}
+.fsec h2{margin:0 0 6px;font-size:17px;font-family:"Noto Sans KR",sans-serif;font-weight:700}
+.fsec ul{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:14px;line-height:1.7}
+.sitefoot .fnote{margin:14px 0 0;font-size:14px;color:var(--mute)}

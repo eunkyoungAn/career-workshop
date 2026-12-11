@@ -476,3 +476,9 @@ details.sub[open]>summary .tg{background:#bfe6ff}details.sub[open]>summary .tg::
 details.sub>summary:hover .tg{background:#bfe6ff}
 details.sub .subb{padding:10px 0 8px}
 .secb .chat+details.sub{border-top:0}
+
+.selfnote{margin:0 0 14px;padding:10px 12px;border-left:4px solid var(--ink);background:#fff;border-radius:0 10px 10px 0;font-size:14px;line-height:1.6;color:var(--ink)}
+.selfnote b{display:block;font-size:14px;margin-bottom:2px}
+.fsec{margin-top:16px;border:1.5px solid var(--ink);border-radius:14px;padding:14px 16px;background:#fff;color:var(--ink)}
+.fsec h2{margin:0 0 6px;font-size:17px}
+.fsec ul{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:14px;line-height:1.7}
