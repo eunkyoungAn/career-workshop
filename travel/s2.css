@@ -207,7 +207,7 @@ footer{font-size:14px}
 /* 개인학습: 상단 버튼과 링크 목록 팝업 */
 .sw button.pg{flex:none;font:inherit;font-size:15px;color:var(--ink);background:none;border:1.5px solid var(--ink);border-radius:8px;padding:6px 12px;margin-block:4px;cursor:pointer}
 .sw button.pg:hover,.sw button.pg:focus-visible{background:var(--sunsoft)}
-.selfdlg{width:min(520px,calc(100vw - 32px));border:2px solid var(--ink);border-radius:16px;padding:20px;background:var(--bg);color:var(--ink)}
+.selfdlg{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:2px solid var(--ink);border-radius:16px;padding:20px;background:var(--bg);color:var(--ink)}
 .selfdlg::backdrop{background:rgba(0,0,0,.45)}
 .selfhd{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .selfhd h2{margin:0;font-size:22px}
