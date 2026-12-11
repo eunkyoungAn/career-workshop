@@ -483,3 +483,20 @@ footer.site a{color:#fff}
  footer.site .in{flex-direction:column;align-items:flex-start}
 }
 .shot img{cursor:zoom-in}
+
+/* 개인학습: 상단 버튼과 링크 목록 팝업 */
+nav button.pg{flex:none;font:inherit;font-size:15px;line-height:inherit;color:var(--ink);background:none;border:1.5px solid var(--ink);border-radius:8px;padding:5px 12px;margin-block:4px;margin-left:4px;cursor:pointer}
+nav button.pg:hover,nav button.pg:focus-visible{background:var(--seasoft)}
+.selfdlg{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:2px solid var(--ink);border-radius:16px;padding:20px;background:var(--bg);color:var(--ink)}
+.selfdlg::backdrop{background:rgba(0,0,0,.45)}
+.selfhd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.selfhd h2{margin:0;font-size:22px;line-height:1.4}
+.selfx{font:inherit;font-size:14px;line-height:1.4;background:none;border:1.5px solid var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.selfp{margin:8px 0 14px;font-size:15px;line-height:1.6;color:var(--mute)}
+.selfls{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.selfls a{counter-increment:s;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:start;line-height:1.5;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.selfls a::before{content:counter(s);grid-row:1/3;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.selfls a:hover,.selfls a:focus-visible{border-color:var(--ink);background:var(--seasoft)}
+.selfls b{font-size:16px}
+.selfls span{grid-column:2;font-size:14px;color:var(--mute)}
+@media(max-width:600px){nav button.pg{padding:5px 10px}}
